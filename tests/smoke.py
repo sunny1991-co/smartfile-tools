@@ -52,11 +52,11 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
         with page.expect_download() as event: page.locator('#result a').click()
         path=d/name;event.value.save_as(path);return path
     page.goto(base)
-    assert page.locator('.tile').count()==55
-    assert page.locator('.tile .tool-icon svg').count()==55
+    assert page.locator('.tile').count()==56
+    assert page.locator('.tile .tool-icon svg').count()==56
     assert page.locator('.tool-group').count()==4
     shapes=page.locator('.tile svg').evaluate_all("(xs)=>xs.map(x=>x.innerHTML)")
-    assert len(set(shapes))==55
+    assert len(set(shapes))==56
     assert page.locator('.category-nav a').count()==4
     page.locator('.category-nav a').first.click()
     assert page.evaluate("location.hash")=='#group-pdf'
@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     search.fill('photo se pdf');assert page.locator('.tile:visible').first.get_attribute('href')=='/tools/image-to-pdf/'
     search.fill('xyz-no-tool');assert page.locator('.tile:visible').count()==0
     expect(page.locator('#search-status')).to_contain_text('No tools found')
-    page.locator('#clear-search').click();assert page.locator('.tile:visible').count()==55
+    page.locator('#clear-search').click();assert page.locator('.tile:visible').count()==56
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     for width in (320,390,768,1280):
         page.set_viewport_size({'width':width,'height':844})
@@ -284,6 +284,24 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     page.locator('#vt-kd').click();assert page.locator('#vt-text').input_value()!='नमस्ते दुनिया। ' and not re.search('[\u0900-\u097F]',page.locator('#vt-text').input_value())
     run();assert get('voice.txt').read_text(encoding='utf-8-sig').strip()!=''
     print('PASS voice typing fallback, fake recognition, punctuation, Kruti Dev and text download')
+    # Video to MP3: a 4 second stereo tone (WAV, plus WebM video when ffmpeg exists) becomes a valid MP3; trim and errors.
+    import wave,math,struct,shutil,subprocess
+    tone=d/'tone.wav'
+    with wave.open(str(tone),'wb') as w:
+        w.setnchannels(2);w.setsampwidth(2);w.setframerate(44100);w.writeframes(b''.join(struct.pack('<hh',int(9000*math.sin(i*2*math.pi*440/44100)),int(9000*math.sin(i*2*math.pi*660/44100))) for i in range(44100*4)))
+    inputs=[tone]
+    if shutil.which('ffmpeg'):
+        vid=d/'clip.webm';subprocess.run(['ffmpeg','-loglevel','error','-f','lavfi','-i','color=c=blue:s=160x120:d=4','-i',str(tone),'-c:v','libvpx','-c:a','libopus','-shortest',str(vid)],check=True);inputs.append(vid)
+    for src in inputs:
+        go('video-to-mp3');page.locator('#files').set_input_files(str(src));run()
+        mp3=get(src.stem+'.mp3').read_bytes();assert (mp3[0]==0xFF and mp3[1]&0xE0==0xE0) or mp3[:3]==b'ID3',mp3[:4]
+        assert 50000<len(mp3)<90000,len(mp3)  # 4 s at 128 kbps is about 64 KB
+        assert 'Length 0:04' in page.locator('#result').inner_text()
+    go('video-to-mp3');page.locator('#files').set_input_files(str(tone));page.locator('#mp3-quality').select_option('64-mono');page.locator('#mp3-start').fill('1');page.locator('#mp3-end').fill('0:03');run()
+    mp3=get('trim.mp3').read_bytes();assert 10000<len(mp3)<22000,len(mp3);assert 'Length 0:02 · 64 kbps mono' in page.locator('#result').inner_text()
+    page.locator('#mp3-start').fill('0:09');page.locator('#mp3-end').fill('');page.locator('button[type=submit]').click();expect(page.locator('#status')).to_contain_text('only 0:04 long')
+    page.locator('#mp3-start').fill('abc');page.locator('button[type=submit]').click();expect(page.locator('#status')).to_contain_text('Write the time')
+    print('PASS video to MP3: WAV and WebM to MP3, mono trim, length and time errors')
     go('resume-maker');page.locator('button[type=submit]').click();assert page.locator('#result a').count()==0
     print('PASS resume and biodata PDF, A4 one page, photo and validation')
     # Scan to PDF + OCR: dark background is trimmed to the paper, pages become a PDF, OCR reads the text (all local files).
@@ -578,9 +596,9 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     hrefs=page.locator('.tile:visible').evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert sorted(hrefs)==['/hi/tools/exam-photo/','/hi/tools/sign-pdf/','/hi/tools/signature/'],hrefs
     page.locator('#clear-search').click()
-    assert page.locator('.tile:visible').count()==55
-    assert page.locator('.tile').count()==55
-    assert page.locator('.tile .tool-icon svg').count()==55
+    assert page.locator('.tile:visible').count()==56
+    assert page.locator('.tile').count()==56
+    assert page.locator('.tile .tool-icon svg').count()==56
     assert page.locator('.tool-group').count()==4
     for slug in ('exam-photo','compress-pdf','id-card','sheet-pdf','unlock-pdf','scan-pdf','pdf-jpg','name-date','sign-pdf','image-text','mask-aadhaar','krutidev-unicode','lock-pdf','typing-test','resume-maker','fd-calculator','rd-calculator','sip-calculator','emi-calculator','gst-calculator','percentage-calculator','income-tax-calculator','upi-qr','amount-in-words','cgpa-calculator','bmi-calculator','pdf-to-word','pdf-to-excel','word-to-pdf','edit-pdf','compress','resize','signature','crop','passport','image-to-pdf','age','convert','inspect','merge-pdf','split-pdf','qr','words','remove-pdf-pages','rotate-pdf','reorder-pdf','watermark-pdf','number-pdf','photo-sheet','photo-studio','background-changer'):
         page.goto(base+'/hi/tools/'+slug+'/')
