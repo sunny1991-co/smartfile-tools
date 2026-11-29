@@ -52,11 +52,11 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
         with page.expect_download() as event: page.locator('#result a').click()
         path=d/name;event.value.save_as(path);return path
     page.goto(base)
-    assert page.locator('.tile').count()==51
-    assert page.locator('.tile .tool-icon svg').count()==51
+    assert page.locator('.tile').count()==55
+    assert page.locator('.tile .tool-icon svg').count()==55
     assert page.locator('.tool-group').count()==4
     shapes=page.locator('.tile svg').evaluate_all("(xs)=>xs.map(x=>x.innerHTML)")
-    assert len(set(shapes))==51
+    assert len(set(shapes))==55
     assert page.locator('.category-nav a').count()==4
     page.locator('.category-nav a').first.click()
     assert page.evaluate("location.hash")=='#group-pdf'
@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     search.fill('photo se pdf');assert page.locator('.tile:visible').first.get_attribute('href')=='/tools/image-to-pdf/'
     search.fill('xyz-no-tool');assert page.locator('.tile:visible').count()==0
     expect(page.locator('#search-status')).to_contain_text('No tools found')
-    page.locator('#clear-search').click();assert page.locator('.tile:visible').count()==51
+    page.locator('#clear-search').click();assert page.locator('.tile:visible').count()==55
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     for width in (320,390,768,1280):
         page.set_viewport_size({'width':width,'height':844})
@@ -239,6 +239,51 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
         rp=PdfReader(get(f'{kind}.pdf'));assert len(rp.pages)==1 and [round(float(x)) for x in rp.pages[0].mediabox[2:]]==[595,842],kind
         im=rp.pages[0]['/Resources']['/XObject']['/Im0'].get_object();assert (im['/Width'],im['/Height'])==(1240,1754),kind
         assert page.locator('#result img.resume-preview').count()==1
+    # Marriage biodata: one A4 PDF plus a JPG, in Hindi with a photo.
+    for theme in ('maroon','simple'):
+        go('marriage-biodata');page.locator('#bd-theme').select_option(theme);page.locator('#bd-lang').select_option('hi')
+        for k,v in (('name','प्रिया शर्मा'),('dob','12-03-1998'),('tob','06:45 AM'),('pob','जयपुर'),('height','5 फुट 4 इंच'),('religion','हिंदू / ब्राह्मण'),('gotra','भारद्वाज'),('education','M.Sc. (Chemistry)'),('occupation','शिक्षिका, केंद्रीय विद्यालय'),('father','श्री रमेश शर्मा'),('mother','श्रीमती सुनीता शर्मा'),('siblings','1 भाई'),('phone','9876543210')):page.locator('#bd-'+k).fill(v)
+        page.locator('#bd-address').fill('12, गांधी नगर, जयपुर');page.locator('#files').set_input_files(str(fixture));run()
+        assert page.locator('#result a').count()==2 and page.locator('#result img.resume-preview').count()==1
+        with page.expect_download() as event: page.locator('#result a').first.click()
+        out=d/f'biodata-{theme}.pdf';event.value.save_as(out);bp=PdfReader(out);assert len(bp.pages)==1 and [round(float(x)) for x in bp.pages[0].mediabox[2:]]==[595,842]
+        with page.expect_download() as event: page.locator('#result a').nth(1).click()
+        out=d/f'biodata-{theme}.jpg';event.value.save_as(out);assert Image.open(out).size==(1240,1754)
+    go('marriage-biodata');page.locator('#bd-top').select_option('custom');expect(page.locator('#bd-top-custom')).to_be_visible()
+    page.locator('button[type=submit]').click();assert page.locator('#result a').count()==0
+    print('PASS marriage biodata PDF and JPG with photo, designs and custom top line')
+    # Land converter: state bigha values, sub units and custom bigha.
+    go('land-converter');page.locator('#ld-state').select_option('up');page.locator('#ld-value').fill('1');page.locator('#ld-unit').select_option('bigha');run()
+    rows=dict(page.locator('#land-result tr').evaluate_all("(rs)=>rs.map(r=>[r.cells[0].textContent,r.cells[1].textContent])"))
+    assert rows['Square feet']=='27,000' and rows['Square yard (gaj)']=='3,000' and rows['Biswa']=='20' and rows['Biswansi']=='400',rows
+    page.locator('#ld-state').select_option('bihar');assert page.locator('#ld-unit option[value=sub]').inner_text()=='Katha'
+    page.locator('#ld-value').fill('2');page.locator('#ld-unit').select_option('acre');run()
+    rows=dict(page.locator('#land-result tr').evaluate_all("(rs)=>rs.map(r=>[r.cells[0].textContent,r.cells[1].textContent])"))
+    assert rows['Square feet']=='87,120' and rows['Hectare']=='0.809371',rows
+    page.locator('#ld-state').select_option('custom');expect(page.locator('#ld-custom')).to_be_visible();page.locator('#ld-custom').fill('10000');page.locator('#ld-value').fill('1');page.locator('#ld-unit').select_option('bigha');run()
+    assert 'In bigha: 1 Bigha, 0 Biswa, 0 Biswansi' in page.locator('#result').inner_text()
+    page.goto(base+'/hi/tools/land-converter/');page.locator('#ld-value').wait_for();assert 'राजस्थान (पक्का बीघा)' in page.locator('#ld-state').inner_text()
+    assert 'किस राज्य में 1 बीघा कितना' in page.locator('.info').inner_text()
+    print('PASS land converter: state bigha, katha units, acre, custom bigha and Hindi table')
+    # Application maker: Hindi and English letters, editable text and A4 PDF.
+    go('application-maker');page.locator('#lt-kind').select_option('school-leave');page.locator('#lt-lang').select_option('hi');page.locator('#lt-gender').select_option('f')
+    page.locator('#lt-name').fill('सीमा');page.locator('#lt-details').fill('कक्षा 8, रोल नंबर 12');page.locator('#lt-org').fill('राजकीय बालिका विद्यालय');page.locator('#lt-reason').fill('बुखार');page.locator('#lt-from').fill('01-12-2026');page.locator('#lt-to').fill('03-12-2026');run()
+    letter=page.locator('#lt-out').input_value();assert letter.startswith('सेवा में,') and 'आपकी आज्ञाकारी शिष्या' in letter and 'की छात्रा' in letter and '01-12-2026 से 03-12-2026 तक' in letter,letter
+    lp=PdfReader(get('application.pdf'));assert len(lp.pages)==1
+    page.locator('#lt-out').fill('To,\nThe Manager\n\nEdited letter');page.get_by_role('button',name='New PDF with my edits').click();expect(page.locator('#status')).to_have_text('New PDF is ready.',timeout=30000);expect(page.locator('#result a')).to_have_count(1)
+    go('application-maker');page.locator('#lt-kind').select_option('bank-atm');page.locator('#lt-lang').select_option('en');assert page.locator('#lt-details-label').inner_text()=='Account number'
+    page.locator('#lt-name').fill('Ravi Kumar');page.locator('#lt-details').fill('1234567890');page.locator('#lt-org').fill('State Bank of India');page.locator('#lt-reason').fill('lost in the market on 28 November');run()
+    letter=page.locator('#lt-out').input_value();assert 'The Branch Manager' in letter and 'account number 1234567890' in letter and 'Yours faithfully' in letter,letter
+    print('PASS application maker Hindi and English letters, edit and PDF')
+    # Voice typing: no speech API in headless Chromium shows the fallback; a fake API fills the box.
+    go('hindi-voice-typing')
+    if page.evaluate("!!(window.SpeechRecognition||window.webkitSpeechRecognition)")==False:assert page.locator('#vt-mic').is_disabled() and 'Chrome' in page.locator('#vt-state').inner_text()
+    page.add_init_script("""window.webkitSpeechRecognition=class{constructor(){window.__rec=this;}start(){setTimeout(()=>{const r=[{0:{transcript:'नमस्ते दुनिया पूर्ण विराम'},isFinal:true}];this.onresult({resultIndex:0,results:r});},10);}stop(){this.onend&&this.onend();}};window.SpeechRecognition=window.webkitSpeechRecognition""")
+    page.reload();page.locator('#vt-mic').wait_for();page.locator('#vt-mic').click();expect(page.locator('#vt-text')).to_have_value(re.compile('नमस्ते दुनिया।'))
+    page.locator('#vt-mic').click();expect(page.locator('#vt-mic')).to_have_attribute('aria-pressed','false')
+    page.locator('#vt-kd').click();assert page.locator('#vt-text').input_value()!='नमस्ते दुनिया। ' and not re.search('[\u0900-\u097F]',page.locator('#vt-text').input_value())
+    run();assert get('voice.txt').read_text(encoding='utf-8-sig').strip()!=''
+    print('PASS voice typing fallback, fake recognition, punctuation, Kruti Dev and text download')
     go('resume-maker');page.locator('button[type=submit]').click();assert page.locator('#result a').count()==0
     print('PASS resume and biodata PDF, A4 one page, photo and validation')
     # Scan to PDF + OCR: dark background is trimmed to the paper, pages become a PDF, OCR reads the text (all local files).
@@ -533,9 +578,9 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     hrefs=page.locator('.tile:visible').evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert sorted(hrefs)==['/hi/tools/exam-photo/','/hi/tools/sign-pdf/','/hi/tools/signature/'],hrefs
     page.locator('#clear-search').click()
-    assert page.locator('.tile:visible').count()==51
-    assert page.locator('.tile').count()==51
-    assert page.locator('.tile .tool-icon svg').count()==51
+    assert page.locator('.tile:visible').count()==55
+    assert page.locator('.tile').count()==55
+    assert page.locator('.tile .tool-icon svg').count()==55
     assert page.locator('.tool-group').count()==4
     for slug in ('exam-photo','compress-pdf','id-card','sheet-pdf','unlock-pdf','scan-pdf','pdf-jpg','name-date','sign-pdf','image-text','mask-aadhaar','krutidev-unicode','lock-pdf','typing-test','resume-maker','fd-calculator','rd-calculator','sip-calculator','emi-calculator','gst-calculator','percentage-calculator','income-tax-calculator','upi-qr','amount-in-words','cgpa-calculator','bmi-calculator','pdf-to-word','pdf-to-excel','word-to-pdf','edit-pdf','compress','resize','signature','crop','passport','image-to-pdf','age','convert','inspect','merge-pdf','split-pdf','qr','words','remove-pdf-pages','rotate-pdf','reorder-pdf','watermark-pdf','number-pdf','photo-sheet','photo-studio','background-changer'):
         page.goto(base+'/hi/tools/'+slug+'/')
