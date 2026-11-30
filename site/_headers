@@ -26,3 +26,11 @@
 /hi/tools/hindi-voice-typing/*
   ! Permissions-Policy
   Permissions-Policy: camera=(), microphone=(self), geolocation=()
+
+/tools/court-judgments/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src https://kaagazkit-faisla.pages.dev; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/hi/tools/court-judgments/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src https://kaagazkit-faisla.pages.dev; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

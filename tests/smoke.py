@@ -52,11 +52,11 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
         with page.expect_download() as event: page.locator('#result a').click()
         path=d/name;event.value.save_as(path);return path
     page.goto(base)
-    assert page.locator('.tile').count()==56
-    assert page.locator('.tile .tool-icon svg').count()==56
+    assert page.locator('.tile').count()==57
+    assert page.locator('.tile .tool-icon svg').count()==57
     assert page.locator('.tool-group').count()==4
     shapes=page.locator('.tile svg').evaluate_all("(xs)=>xs.map(x=>x.innerHTML)")
-    assert len(set(shapes))==56
+    assert len(set(shapes))==57
     assert page.locator('.category-nav a').count()==4
     page.locator('.category-nav a').first.click()
     assert page.evaluate("location.hash")=='#group-pdf'
@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     search.fill('photo se pdf');assert page.locator('.tile:visible').first.get_attribute('href')=='/tools/image-to-pdf/'
     search.fill('xyz-no-tool');assert page.locator('.tile:visible').count()==0
     expect(page.locator('#search-status')).to_contain_text('No tools found')
-    page.locator('#clear-search').click();assert page.locator('.tile:visible').count()==56
+    page.locator('#clear-search').click();assert page.locator('.tile:visible').count()==57
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     for width in (320,390,768,1280):
         page.set_viewport_size({'width':width,'height':844})
@@ -302,6 +302,40 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     page.locator('#mp3-start').fill('0:09');page.locator('#mp3-end').fill('');page.locator('button[type=submit]').click();expect(page.locator('#status')).to_contain_text('only 0:04 long')
     page.locator('#mp3-start').fill('abc');page.locator('button[type=submit]').click();expect(page.locator('#status')).to_contain_text('Write the time')
     print('PASS video to MP3: WAV and WebM to MP3, mono trim, length and time errors')
+    # Court judgment search: fake data host (same JSON shape as the real one), SC name/Hindi/CNR search, HC year and CNR, saved, PDF link.
+    import gzip as _gz, json as _js
+    _sc={"cols":["title","petitioner","respondent","judge","citation","case_id","cnr","date","disposal","desc","path","year"],"rows":[
+        ["RAM LAL versus STATE OF U.P.","RAM LAL","STATE OF U.P.","A. JUDGE","[2020] 1 S.C.R. 1","2020 INSC 5","SCIN010012342020","2020-02-03","Allowed","Bail granted to the accused under section 439","abc_2020_1","2020"],
+        ["SITA DEVI versus UNION OF INDIA","SITA DEVI","UNION OF INDIA","B. JUDGE","","2019 INSC 9","SCIN010099992019","2019-05-06","Dismissed","Service matter pension","def_2019_2","2019"]]}
+    _hc={"cols":["title","judge","cnr","date","disposal","desc","bench","file","year"],"rows":[
+        ["CRL A/1/2024 of MOHAN Vs STATE","C. JUDGE","UPHC010012342024","2024-03-04","Disposed","Criminal appeal","allahabad","mohan.pdf","2024"],
+        ["WRIT/2/2024 of GITA Vs BANK","D. JUDGE","UPHC010055552024","2024-07-08","Allowed","Writ about bank loan","lucknow","gita.pdf","2024"]]}
+    _man={"updated_utc":"2026-11-22T15:31:58+00:00","sc":{"file":"sc.json.gz","count":2,"bytes":100,"years":[2019,2020]},"hc_count":2,
+          "hc":[{"code":"9_13","name":"Allahabad High Court","shards":[{"label":"2024","files":["hc_9_13_2024_1.json.gz"],"count":2,"bytes":200}]}]}
+    _files={"manifest.json":_js.dumps(_man).encode(),"sc.json.gz":_gz.compress(_js.dumps(_sc).encode()),"hc_9_13_2024_1.json.gz":_gz.compress(_js.dumps(_hc).encode())}
+    def _fake(route):
+        name=route.request.url.split('pages.dev/')[1].split('?')[0]
+        if name in _files: route.fulfill(status=200,body=_files[name],headers={"Access-Control-Allow-Origin":"*","Content-Type":"application/gzip" if name.endswith('.gz') else "application/json"})
+        else: route.fulfill(status=404,body=b"",headers={"Access-Control-Allow-Origin":"*"})
+    page.route('https://kaagazkit-faisla.pages.dev/**',_fake)
+    page.goto(base+'/tools/court-judgments/');expect(page.locator('#fj-status')).to_contain_text('Supreme Court: 2')
+    assert page.locator('button[type=submit]').is_hidden()
+    page.locator('#fj-q').fill('राम लाल');page.locator('#fj-q').press('Enter');expect(page.locator('#fj-status')).to_contain_text('1 faisle mile')
+    card=page.locator('.fj-card').first;assert 'RAM LAL' in card.inner_text()
+    assert card.locator('a.button').get_attribute('href')=='https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2020/english/abc_2020_1_EN.pdf'
+    page.locator('#fj-q').fill('pension');page.locator('#fj-go').click();expect(page.locator('#fj-status')).to_contain_text('1 faisle mile');assert 'SITA DEVI' in page.locator('.fj-card').first.inner_text()
+    page.locator('.fj-modes button[data-mode=cnr]').click();page.locator('#fj-q').fill('SCIN 0100 1234 2020');page.locator('#fj-go').click();expect(page.locator('#fj-status')).to_contain_text('1 faisle mile')
+    page.locator('.fj-card button[data-act=save]').first.click();assert page.locator('.fj-card button[data-act=save]').first.inner_text()=='★ Saved'
+    page.locator('.fj-tabs button[data-tab=hc]').click();expect(page.locator('#fj-court')).to_contain_text('Allahabad High Court')
+    page.locator('#fj-q').fill('bank');page.locator('#fj-go').click();expect(page.locator('#fj-status')).to_contain_text('1 faisle mile')
+    assert page.locator('.fj-card a.button').first.get_attribute('href').endswith('year=2024/court=9_13/bench=lucknow/gita.pdf')
+    page.locator('.fj-modes button[data-mode=cnr]').click();page.locator('#fj-q').fill('UPHC010012342024');page.locator('#fj-go').click();expect(page.locator('#fj-status')).to_contain_text('UPHC010012342024 — 1 faisla mila')
+    page.locator('.fj-tabs button[data-tab=saved]').click();expect(page.locator('#fj-status')).to_contain_text('1 saved')
+    page.goto(base+'/hi/tools/court-judgments/');expect(page.locator('#fj-status')).to_contain_text('Supreme Court: 2')
+    assert 'अक्सर पूछे जाने वाले सवाल' in page.locator('.info').inner_text()
+    page.unroute('https://kaagazkit-faisla.pages.dev/**')
+    external[:]=[u for u in external if not u.startswith('https://kaagazkit-faisla.pages.dev/')]
+    print('PASS court judgment search: SC Hindi/name/CNR, HC year/CNR, saved, PDF links, Hindi page')
     go('resume-maker');page.locator('button[type=submit]').click();assert page.locator('#result a').count()==0
     print('PASS resume and biodata PDF, A4 one page, photo and validation')
     # Scan to PDF + OCR: dark background is trimmed to the paper, pages become a PDF, OCR reads the text (all local files).
@@ -596,9 +630,9 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     hrefs=page.locator('.tile:visible').evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert sorted(hrefs)==['/hi/tools/exam-photo/','/hi/tools/sign-pdf/','/hi/tools/signature/'],hrefs
     page.locator('#clear-search').click()
-    assert page.locator('.tile:visible').count()==56
-    assert page.locator('.tile').count()==56
-    assert page.locator('.tile .tool-icon svg').count()==56
+    assert page.locator('.tile:visible').count()==57
+    assert page.locator('.tile').count()==57
+    assert page.locator('.tile .tool-icon svg').count()==57
     assert page.locator('.tool-group').count()==4
     for slug in ('exam-photo','compress-pdf','id-card','sheet-pdf','unlock-pdf','scan-pdf','pdf-jpg','name-date','sign-pdf','image-text','mask-aadhaar','krutidev-unicode','lock-pdf','typing-test','resume-maker','fd-calculator','rd-calculator','sip-calculator','emi-calculator','gst-calculator','percentage-calculator','income-tax-calculator','upi-qr','amount-in-words','cgpa-calculator','bmi-calculator','pdf-to-word','pdf-to-excel','word-to-pdf','edit-pdf','compress','resize','signature','crop','passport','image-to-pdf','age','convert','inspect','merge-pdf','split-pdf','qr','words','remove-pdf-pages','rotate-pdf','reorder-pdf','watermark-pdf','number-pdf','photo-sheet','photo-studio','background-changer'):
         page.goto(base+'/hi/tools/'+slug+'/')

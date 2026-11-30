@@ -1,15 +1,15 @@
 {
  "/": {
-  "h": "ff5e2844219957c4",
-  "d": "2026-11-29"
+  "h": "9e64c4085058d10a",
+  "d": "2026-11-30"
  },
  "/about/": {
   "h": "3ceb6025bf8bc7e5",
   "d": "2026-11-29"
  },
  "/hi/": {
-  "h": "5842a24bf7dc5da4",
-  "d": "2026-11-29"
+  "h": "fdd2deb64e7d2d6d",
+  "d": "2026-11-30"
  },
  "/hi/about/": {
   "h": "5f5e4be5420374ee",
@@ -32,8 +32,8 @@
   "d": "2026-11-29"
  },
  "/hi/tools/application-maker/": {
-  "h": "7017162c3b9befbb",
-  "d": "2026-11-29"
+  "h": "7b5fd2b10286e9af",
+  "d": "2026-11-30"
  },
  "/hi/tools/background-changer/": {
   "h": "5e180224b26994cd",
@@ -58,6 +58,10 @@
  "/hi/tools/convert/": {
   "h": "23968e4228517cea",
   "d": "2026-11-29"
+ },
+ "/hi/tools/court-judgments/": {
+  "h": "eec2d97c5515062b",
+  "d": "2026-11-30"
  },
  "/hi/tools/crop/": {
   "h": "d1b315f42a795771",
@@ -84,8 +88,8 @@
   "d": "2026-11-29"
  },
  "/hi/tools/hindi-voice-typing/": {
-  "h": "7220d56ec8a347af",
-  "d": "2026-11-29"
+  "h": "83c55e3d4ff94021",
+  "d": "2026-11-30"
  },
  "/hi/tools/id-card/": {
   "h": "6d19fa2fe4ff539c",
@@ -112,16 +116,16 @@
   "d": "2026-11-29"
  },
  "/hi/tools/land-converter/": {
-  "h": "13cb761d2ffb5221",
-  "d": "2026-11-29"
+  "h": "f53a626e11f95ca1",
+  "d": "2026-11-30"
  },
  "/hi/tools/lock-pdf/": {
   "h": "725159ce5ba7c389",
   "d": "2026-11-29"
  },
  "/hi/tools/marriage-biodata/": {
-  "h": "40efec66e6962020",
-  "d": "2026-11-29"
+  "h": "4ea9825db6a36d1e",
+  "d": "2026-11-30"
  },
  "/hi/tools/mask-aadhaar/": {
   "h": "2bfa4d5c771859eb",
@@ -232,8 +236,8 @@
   "d": "2026-11-29"
  },
  "/hi/tools/video-to-mp3/": {
-  "h": "deff1f6f69d5f043",
-  "d": "2026-11-29"
+  "h": "daf6032cda565f2d",
+  "d": "2026-11-30"
  },
  "/hi/tools/watermark-pdf/": {
   "h": "fef756f8c21ff527",
@@ -264,8 +268,8 @@
   "d": "2026-11-29"
  },
  "/tools/application-maker/": {
-  "h": "d96ad9a2c7c7be35",
-  "d": "2026-11-29"
+  "h": "0661b86236beceae",
+  "d": "2026-11-30"
  },
  "/tools/background-changer/": {
   "h": "ddc0610dee8ff0b3",
@@ -290,6 +294,10 @@
  "/tools/convert/": {
   "h": "c6a0d5fb0c366926",
   "d": "2026-11-29"
+ },
+ "/tools/court-judgments/": {
+  "h": "877e3688fa1612c6",
+  "d": "2026-11-30"
  },
  "/tools/crop/": {
   "h": "f49ef587a68e87e8",
@@ -316,8 +324,8 @@
   "d": "2026-11-29"
  },
  "/tools/hindi-voice-typing/": {
-  "h": "a743c9b5a4d9fe2f",
-  "d": "2026-11-29"
+  "h": "45d4ff10622bccdb",
+  "d": "2026-11-30"
  },
  "/tools/id-card/": {
   "h": "71ac820e6663bc1f",
@@ -344,16 +352,16 @@
   "d": "2026-11-29"
  },
  "/tools/land-converter/": {
-  "h": "f121c156cc87f2fc",
-  "d": "2026-11-29"
+  "h": "0c29a145dd845cec",
+  "d": "2026-11-30"
  },
  "/tools/lock-pdf/": {
   "h": "cdcc35d91cd39975",
   "d": "2026-11-29"
  },
  "/tools/marriage-biodata/": {
-  "h": "cf64f6303e080eb2",
-  "d": "2026-11-29"
+  "h": "368de2557aef3c12",
+  "d": "2026-11-30"
  },
  "/tools/mask-aadhaar/": {
   "h": "548644e281a34bc6",
@@ -464,8 +472,8 @@
   "d": "2026-11-29"
  },
  "/tools/video-to-mp3/": {
-  "h": "fca9027464b75f31",
-  "d": "2026-11-29"
+  "h": "85e56e6f1234581e",
+  "d": "2026-11-30"
  },
  "/tools/watermark-pdf/": {
   "h": "6f528a9bbecd7d7a",
