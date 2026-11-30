@@ -1,0 +1,482 @@
+{
+ "/": {
+  "h": "ff5e2844219957c4",
+  "d": "2026-11-29"
+ },
+ "/about/": {
+  "h": "3ceb6025bf8bc7e5",
+  "d": "2026-11-29"
+ },
+ "/hi/": {
+  "h": "5842a24bf7dc5da4",
+  "d": "2026-11-29"
+ },
+ "/hi/about/": {
+  "h": "5f5e4be5420374ee",
+  "d": "2026-11-29"
+ },
+ "/hi/privacy/": {
+  "h": "8cb94c0d0d69c773",
+  "d": "2026-11-29"
+ },
+ "/hi/terms/": {
+  "h": "51e0c172968d0582",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/age/": {
+  "h": "4a9436c85b96338d",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/amount-in-words/": {
+  "h": "5dd0167068f02305",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/application-maker/": {
+  "h": "7017162c3b9befbb",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/background-changer/": {
+  "h": "5e180224b26994cd",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/bmi-calculator/": {
+  "h": "5093ca162ca730f2",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/cgpa-calculator/": {
+  "h": "83e64f3fc6a3c459",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/compress-pdf/": {
+  "h": "ff17541eb9828c46",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/compress/": {
+  "h": "751d448b85e11b53",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/convert/": {
+  "h": "23968e4228517cea",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/crop/": {
+  "h": "d1b315f42a795771",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/edit-pdf/": {
+  "h": "5451507020871b0a",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/emi-calculator/": {
+  "h": "6e6717ed1875ed73",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/exam-photo/": {
+  "h": "c3219645bceaaed1",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/fd-calculator/": {
+  "h": "ffa7747c72b68de1",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/gst-calculator/": {
+  "h": "0fbe64499488ab1d",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/hindi-voice-typing/": {
+  "h": "7220d56ec8a347af",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/id-card/": {
+  "h": "6d19fa2fe4ff539c",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/image-text/": {
+  "h": "da84efae47ea458e",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/image-to-pdf/": {
+  "h": "256838ef4385e8f7",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/income-tax-calculator/": {
+  "h": "7b9e5bd077cd5954",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/inspect/": {
+  "h": "cc132cda30cae238",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/krutidev-unicode/": {
+  "h": "723e444412a0c0d9",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/land-converter/": {
+  "h": "13cb761d2ffb5221",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/lock-pdf/": {
+  "h": "725159ce5ba7c389",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/marriage-biodata/": {
+  "h": "40efec66e6962020",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/mask-aadhaar/": {
+  "h": "2bfa4d5c771859eb",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/merge-pdf/": {
+  "h": "c665703463eb2a6f",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/name-date/": {
+  "h": "b436a5dcb74da484",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/number-pdf/": {
+  "h": "77555e0f6811eed2",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/passport/": {
+  "h": "770763503e15fe68",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/pdf-jpg/": {
+  "h": "653fcd38128a6255",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/pdf-to-excel/": {
+  "h": "b3ee27fb2e57077e",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/pdf-to-word/": {
+  "h": "1cb9f11c8645c478",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/percentage-calculator/": {
+  "h": "ddf51278f513dd8b",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/photo-sheet/": {
+  "h": "d1bbdd88e2f70e4d",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/photo-studio/": {
+  "h": "910a2200ddbfdcdf",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/qr/": {
+  "h": "d9d778b4e0d7d583",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/rd-calculator/": {
+  "h": "6d7193ec13a83646",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/remove-pdf-pages/": {
+  "h": "75346a460b2375eb",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/reorder-pdf/": {
+  "h": "ce29565f6b04f527",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/resize/": {
+  "h": "a19c318baeb6ee2e",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/resume-maker/": {
+  "h": "3cd3ff1c28020e81",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/rotate-pdf/": {
+  "h": "0fae1cd3dfb58b49",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/scan-pdf/": {
+  "h": "fa8b342c5c83cbc0",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/sheet-pdf/": {
+  "h": "74f8cad8c156a6c9",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/sign-pdf/": {
+  "h": "11850ad3a1521c74",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/signature/": {
+  "h": "8f50f1840a87f6b3",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/sip-calculator/": {
+  "h": "d5f654bdfb792786",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/split-pdf/": {
+  "h": "8b1e06707d48a245",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/typing-test/": {
+  "h": "132677a9d369735d",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/unlock-pdf/": {
+  "h": "62cb3707aa46fb8a",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/upi-qr/": {
+  "h": "162bdbe44e9a5efc",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/video-to-mp3/": {
+  "h": "deff1f6f69d5f043",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/watermark-pdf/": {
+  "h": "fef756f8c21ff527",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/word-to-pdf/": {
+  "h": "d427bb22f437565f",
+  "d": "2026-11-29"
+ },
+ "/hi/tools/words/": {
+  "h": "f43b90cc7893e14d",
+  "d": "2026-11-29"
+ },
+ "/privacy/": {
+  "h": "81e7f2061e9b3b4a",
+  "d": "2026-11-29"
+ },
+ "/terms/": {
+  "h": "0ebe0bfd94e0825d",
+  "d": "2026-11-29"
+ },
+ "/tools/age/": {
+  "h": "649b90c00e1e3dc0",
+  "d": "2026-11-29"
+ },
+ "/tools/amount-in-words/": {
+  "h": "a895f5ae9f4153e8",
+  "d": "2026-11-29"
+ },
+ "/tools/application-maker/": {
+  "h": "d96ad9a2c7c7be35",
+  "d": "2026-11-29"
+ },
+ "/tools/background-changer/": {
+  "h": "ddc0610dee8ff0b3",
+  "d": "2026-11-29"
+ },
+ "/tools/bmi-calculator/": {
+  "h": "ba299cf61c38378d",
+  "d": "2026-11-29"
+ },
+ "/tools/cgpa-calculator/": {
+  "h": "b33f9a416ea34e1f",
+  "d": "2026-11-29"
+ },
+ "/tools/compress-pdf/": {
+  "h": "bf375cf23661f73b",
+  "d": "2026-11-29"
+ },
+ "/tools/compress/": {
+  "h": "eb24470a15fbe17c",
+  "d": "2026-11-29"
+ },
+ "/tools/convert/": {
+  "h": "c6a0d5fb0c366926",
+  "d": "2026-11-29"
+ },
+ "/tools/crop/": {
+  "h": "f49ef587a68e87e8",
+  "d": "2026-11-29"
+ },
+ "/tools/edit-pdf/": {
+  "h": "e1e1409ed906eaa4",
+  "d": "2026-11-29"
+ },
+ "/tools/emi-calculator/": {
+  "h": "94180e3176f4784e",
+  "d": "2026-11-29"
+ },
+ "/tools/exam-photo/": {
+  "h": "9500fc83eff9c94d",
+  "d": "2026-11-29"
+ },
+ "/tools/fd-calculator/": {
+  "h": "b3839ee6c58690f7",
+  "d": "2026-11-29"
+ },
+ "/tools/gst-calculator/": {
+  "h": "5c859544f07aee5e",
+  "d": "2026-11-29"
+ },
+ "/tools/hindi-voice-typing/": {
+  "h": "a743c9b5a4d9fe2f",
+  "d": "2026-11-29"
+ },
+ "/tools/id-card/": {
+  "h": "71ac820e6663bc1f",
+  "d": "2026-11-29"
+ },
+ "/tools/image-text/": {
+  "h": "ce021459258584b6",
+  "d": "2026-11-29"
+ },
+ "/tools/image-to-pdf/": {
+  "h": "21390b00e7bcd172",
+  "d": "2026-11-29"
+ },
+ "/tools/income-tax-calculator/": {
+  "h": "04c49dd2f141790e",
+  "d": "2026-11-29"
+ },
+ "/tools/inspect/": {
+  "h": "35c224191205b2e9",
+  "d": "2026-11-29"
+ },
+ "/tools/krutidev-unicode/": {
+  "h": "6773a6ab4554e300",
+  "d": "2026-11-29"
+ },
+ "/tools/land-converter/": {
+  "h": "f121c156cc87f2fc",
+  "d": "2026-11-29"
+ },
+ "/tools/lock-pdf/": {
+  "h": "cdcc35d91cd39975",
+  "d": "2026-11-29"
+ },
+ "/tools/marriage-biodata/": {
+  "h": "cf64f6303e080eb2",
+  "d": "2026-11-29"
+ },
+ "/tools/mask-aadhaar/": {
+  "h": "548644e281a34bc6",
+  "d": "2026-11-29"
+ },
+ "/tools/merge-pdf/": {
+  "h": "549e47fe79fb3d02",
+  "d": "2026-11-29"
+ },
+ "/tools/name-date/": {
+  "h": "f2bd179523299ec8",
+  "d": "2026-11-29"
+ },
+ "/tools/number-pdf/": {
+  "h": "07570c774ced82b7",
+  "d": "2026-11-29"
+ },
+ "/tools/passport/": {
+  "h": "63d1ee4032d3ad08",
+  "d": "2026-11-29"
+ },
+ "/tools/pdf-jpg/": {
+  "h": "5e99ceb3a3c1a9ef",
+  "d": "2026-11-29"
+ },
+ "/tools/pdf-to-excel/": {
+  "h": "614a05bb0997ed0d",
+  "d": "2026-11-29"
+ },
+ "/tools/pdf-to-word/": {
+  "h": "2619bb8dc2c0484f",
+  "d": "2026-11-29"
+ },
+ "/tools/percentage-calculator/": {
+  "h": "13b10c395dd8e651",
+  "d": "2026-11-29"
+ },
+ "/tools/photo-sheet/": {
+  "h": "8090e173f2df5cdb",
+  "d": "2026-11-29"
+ },
+ "/tools/photo-studio/": {
+  "h": "40d148c5de28ec90",
+  "d": "2026-11-29"
+ },
+ "/tools/qr/": {
+  "h": "b033d9e4cec8ed98",
+  "d": "2026-11-29"
+ },
+ "/tools/rd-calculator/": {
+  "h": "067ec7f37874d545",
+  "d": "2026-11-29"
+ },
+ "/tools/remove-pdf-pages/": {
+  "h": "d0c7051fb187ea0c",
+  "d": "2026-11-29"
+ },
+ "/tools/reorder-pdf/": {
+  "h": "0f509b6c68b4dbc4",
+  "d": "2026-11-29"
+ },
+ "/tools/resize/": {
+  "h": "0d2963cbcb811b87",
+  "d": "2026-11-29"
+ },
+ "/tools/resume-maker/": {
+  "h": "1ef275a5bcc44b00",
+  "d": "2026-11-29"
+ },
+ "/tools/rotate-pdf/": {
+  "h": "9cdee953d82726ab",
+  "d": "2026-11-29"
+ },
+ "/tools/scan-pdf/": {
+  "h": "9bc5b3a55fe76d05",
+  "d": "2026-11-29"
+ },
+ "/tools/sheet-pdf/": {
+  "h": "d638cbd5de560a5a",
+  "d": "2026-11-29"
+ },
+ "/tools/sign-pdf/": {
+  "h": "84fc2a4276f4ad8d",
+  "d": "2026-11-29"
+ },
+ "/tools/signature/": {
+  "h": "26ba245111cf0416",
+  "d": "2026-11-29"
+ },
+ "/tools/sip-calculator/": {
+  "h": "347040ff1f8c2955",
+  "d": "2026-11-29"
+ },
+ "/tools/split-pdf/": {
+  "h": "2f37c30d8a14f9ec",
+  "d": "2026-11-29"
+ },
+ "/tools/typing-test/": {
+  "h": "684b6bf66c31edf8",
+  "d": "2026-11-29"
+ },
+ "/tools/unlock-pdf/": {
+  "h": "4ae17ead39708a80",
+  "d": "2026-11-29"
+ },
+ "/tools/upi-qr/": {
+  "h": "8de5d3395046e960",
+  "d": "2026-11-29"
+ },
+ "/tools/video-to-mp3/": {
+  "h": "fca9027464b75f31",
+  "d": "2026-11-29"
+ },
+ "/tools/watermark-pdf/": {
+  "h": "6f528a9bbecd7d7a",
+  "d": "2026-11-29"
+ },
+ "/tools/word-to-pdf/": {
+  "h": "f3dc9041133d0bf3",
+  "d": "2026-11-29"
+ },
+ "/tools/words/": {
+  "h": "3393a5e6807306e5",
+  "d": "2026-11-29"
+ }
+}

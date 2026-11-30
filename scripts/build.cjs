@@ -40,7 +40,16 @@ function pages(catalog,origin="",contact="",verification=""){
  page("/hi/terms/","उपयोग की शर्तें","स्वतंत्र मुफ्त टूल्स की शर्तें।",'<h1>उपयोग की शर्तें</h1><section class="info"><p>ये टूल सामान्य सुविधा के लिए हैं। मूल फाइल रखें और परिणाम जांचें। आधिकारिक स्वीकृति, लगातार उपलब्धता या पूरी गुणवत्ता की गारंटी नहीं है। कानून के तहत जिन अधिकारों को सीमित नहीं किया जा सकता वे बने रहेंगे।</p><p>केवल वे फाइलें इस्तेमाल करें जिनके लिए आपके पास अनुमति है।</p></section>');
  page("/hi/about/","हमारे बारे में","KaagazKit की जानकारी।",'<h1>हमारे बारे में</h1><section class="info"><p>KaagazKit इक्कीस स्वतंत्र मुफ्त ब्राउज़र टूल्स का संग्रह है। इसका किसी सरकारी संस्था या परीक्षा बोर्ड से संबंध नहीं है।</p></section>'+(contact?`<section class="info"><h2>संपर्क</h2><p>समस्या या सुझाव के लिए <a href="mailto:${esc(contact)}">${esc(contact)}</a> पर ईमेल करें।</p></section>`:'<p>लॉन्च से पहले संचालक की संपर्क जानकारी और होस्टिंग नीति की समीक्षा जरूरी है।</p>'));
  files["site/robots.txt"]="User-agent: *\n"+(origin?`Allow: /\nSitemap: ${origin}/sitemap.xml\n`:"Disallow: /\n");
- if(origin)files["site/sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(files).filter(k=>k.endsWith("index.html")).map(k=>`<url><loc>${esc(origin+k.slice(4,-10))}</loc></url>`).join("")+"</urlset>\n";
+ if(origin){
+  /* lastmod = the day a page's text last really changed (scripts/lastmod.json keeps a fingerprint per page, so
+     rebuilding does not move the date). LASTMOD_WRITE=1 saves new dates; other builds use "today" for changed pages. */
+  const crypto=require("node:crypto"),lmFile=path.join(__dirname,"lastmod.json"),today=new Date().toISOString().slice(0,10);
+  let lm={};try{lm=JSON.parse(fs.readFileSync(lmFile,"utf8"));}catch(e){lm={};}
+  const norm=h=>h.split(origin).join("").replace(/<meta name="(google-site-verification|robots)"[^>]*>/g,"").replace(/mailto:[^"<]+|[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,"");
+  const out={},urls=Object.keys(files).filter(k=>k.endsWith("index.html")).map(k=>{const u=k.slice(4,-10),h=crypto.createHash("sha256").update(norm(files[k])).digest("hex").slice(0,16),old=lm[u];out[u]=old&&old.h===h?old:{h,d:today};return `<url><loc>${esc(origin+u)}</loc><lastmod>${out[u].d}</lastmod></url>`;});
+  if(process.env.LASTMOD_WRITE==="1")fs.writeFileSync(lmFile,JSON.stringify(Object.fromEntries(Object.keys(out).sort().map(k=>[k,out[k]])),null,1)+"\n");
+  files["site/sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.join("")+"</urlset>\n";
+ }
  return files;
 }
 require('./vendor.cjs');
