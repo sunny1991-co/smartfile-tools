@@ -52,11 +52,11 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
         with page.expect_download() as event: page.locator('#result a').click()
         path=d/name;event.value.save_as(path);return path
     page.goto(base)
-    assert page.locator('.tile').count()==56
-    assert page.locator('.tile .tool-icon svg').count()==56
+    assert page.locator('.tile').count()==57
+    assert page.locator('.tile .tool-icon svg').count()==57
     assert page.locator('.tool-group').count()==4
     shapes=page.locator('.tile svg').evaluate_all("(xs)=>xs.map(x=>x.innerHTML)")
-    assert len(set(shapes))==56
+    assert len(set(shapes))==57
     assert page.locator('.category-nav a').count()==4
     page.locator('.category-nav a').first.click()
     assert page.evaluate("location.hash")=='#group-pdf'
@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     search.fill('photo se pdf');assert page.locator('.tile:visible').first.get_attribute('href')=='/tools/image-to-pdf/'
     search.fill('xyz-no-tool');assert page.locator('.tile:visible').count()==0
     expect(page.locator('#search-status')).to_contain_text('No tools found')
-    page.locator('#clear-search').click();assert page.locator('.tile:visible').count()==56
+    page.locator('#clear-search').click();assert page.locator('.tile:visible').count()==57
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     for width in (320,390,768,1280):
         page.set_viewport_size({'width':width,'height':844})
@@ -320,7 +320,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     with page.expect_download() as event: page.locator('#result a').first.click()
     out=d/'scan.pdf';event.value.save_as(out);r=PdfReader(out);assert len(r.pages)==2
     with page.expect_download() as event: page.locator('#result a').nth(1).click()
-    assert event.value.suggested_filename=='kaagazkit-scan-text.txt'
+    assert event.value.suggested_filename=='exam-adda-scan-text.txt'
     pw,ph=r.pages[0].images[0].image.size;assert abs(pw/ph-1000/900)<.06,(pw,ph)
     text=page.locator('#ocr-text').input_value();assert 'SMARTFILE' in text and '2026' in text and '2027' in text,text
     assert 'background trimmed on 2' in page.locator('#result').inner_text()
@@ -585,7 +585,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
         if slug=='watermark-pdf':page.locator('#watermark').fill('DRAFT')
         page.locator('button[type=submit]').click();expect(page.locator('#status')).to_have_class('error',timeout=30000);assert page.locator('#result a').count()==0
     print('PASS PDF remove, reorder, rotate, watermark, page numbers, invalid selection and encrypted rejection')
-    for value in ('https://example.com/smartfile','नमस्ते KaagazKit'):
+    for value in ('https://example.com/smartfile','नमस्ते Exam Adda'):
         go('qr');page.locator('#qr-text').fill(value);run();decoded=zxingcpp.read_barcode(Image.open(get('code.png')));assert decoded is not None and decoded.text==value,decoded
     print('PASS PDF merge/extract, invalid range, encrypted rejection and independently decoded QR')
     go('age');page.locator('#birth').fill('2000-02-29');page.locator('#asof').fill('2023-02-28');run();assert '23 years, 0 months, 0 days' in page.locator('#result').inner_text()
@@ -596,11 +596,11 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     hrefs=page.locator('.tile:visible').evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert sorted(hrefs)==['/hi/tools/exam-photo/','/hi/tools/sign-pdf/','/hi/tools/signature/'],hrefs
     page.locator('#clear-search').click()
-    assert page.locator('.tile:visible').count()==56
-    assert page.locator('.tile').count()==56
-    assert page.locator('.tile .tool-icon svg').count()==56
+    assert page.locator('.tile:visible').count()==57
+    assert page.locator('.tile').count()==57
+    assert page.locator('.tile .tool-icon svg').count()==57
     assert page.locator('.tool-group').count()==4
-    for slug in ('exam-photo','compress-pdf','id-card','sheet-pdf','unlock-pdf','scan-pdf','pdf-jpg','name-date','sign-pdf','image-text','mask-aadhaar','krutidev-unicode','lock-pdf','typing-test','resume-maker','fd-calculator','rd-calculator','sip-calculator','emi-calculator','gst-calculator','percentage-calculator','income-tax-calculator','upi-qr','amount-in-words','cgpa-calculator','bmi-calculator','pdf-to-word','pdf-to-excel','word-to-pdf','edit-pdf','compress','resize','signature','crop','passport','image-to-pdf','age','convert','inspect','merge-pdf','split-pdf','qr','words','remove-pdf-pages','rotate-pdf','reorder-pdf','watermark-pdf','number-pdf','photo-sheet','photo-studio','background-changer'):
+    for slug in ('exam-photo','compress-pdf','id-card','sheet-pdf','unlock-pdf','scan-pdf','pdf-jpg','name-date','sign-pdf','image-text','mask-aadhaar','krutidev-unicode','lock-pdf','typing-test','resume-maker','fd-calculator','rd-calculator','sip-calculator','emi-calculator','gst-calculator','percentage-calculator','income-tax-calculator','upi-qr','amount-in-words','cgpa-calculator','bmi-calculator','pdf-to-word','pdf-to-excel','word-to-pdf','edit-pdf','compress','resize','signature','crop','passport','image-to-pdf','age','convert','inspect','merge-pdf','split-pdf','qr','words','remove-pdf-pages','rotate-pdf','reorder-pdf','watermark-pdf','number-pdf','photo-sheet','photo-studio','background-changer','mock-test'):
         page.goto(base+'/hi/tools/'+slug+'/')
         assert page.locator('html').get_attribute('lang')=='hi'
         assert page.locator('#fields label').count()>0

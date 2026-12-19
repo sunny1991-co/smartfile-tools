@@ -1,4 +1,4 @@
-"""Tell Bing/Yandex (IndexNow) which KaagazKit pages changed. Run by .github/workflows/indexnow.yml after a push to main.
+"""Tell Bing/Yandex (IndexNow) which Exam Adda pages changed. Run by .github/workflows/indexnow.yml after a push to main.
 
 Changed pages = entries of scripts/lastmod.json whose date differs from the previous commit (all pages with --all).
 Waits until the live site serves the new sitemap dates, so search engines see the new version. Google does not use IndexNow.
@@ -26,7 +26,7 @@ def lastmod(rev):
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "KaagazKit-IndexNow/1.0", "Cache-Control": "no-cache"})
+    req = urllib.request.Request(url, headers={"User-Agent": "ExamAdda-IndexNow/1.0", "Cache-Control": "no-cache"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.status, r.read().decode("utf-8", "replace")
 
