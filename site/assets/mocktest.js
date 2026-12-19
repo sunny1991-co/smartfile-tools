@@ -1,22 +1,24 @@
-/* Mock test: exam MCQs from the KaagazKit question bank (the owner-approved questions of the quiz videos).
+/* Mock test: exam MCQs from the Exam Adda question bank (the owner-approved questions of the quiz videos).
    Picks a test, scores it (optional negative marking) and keeps the history on this device only. */
 (function(root){
 "use strict";
 const SUBJECTS=["ca","gk","computer","science","math","reasoning"];
-const HISTORY_KEY="kaagazkit-mock-test-v1";
+const HISTORY_KEY="exam-adda-mock-test-v1";
 /* The bank, checked again here: a bad item is skipped, never shown. */
 function clean(raw){const out={subjects:{},updated:"",days:[]};if(!raw||typeof raw!=="object"||!Array.isArray(raw.days))return out;const str=(x,n)=>typeof x==="string"?x.slice(0,n):"";
 for(const k of SUBJECTS)out.subjects[k]=str(raw.subjects&&raw.subjects[k],40)||k;out.updated=/^\d{4}-\d\d-\d\d$/.test(raw.updated)?raw.updated:"";const seen=new Set();
 for(const d of raw.days.slice(0,90)){if(!d||!/^\d{4}-\d\d-\d\d$/.test(d.date))continue;const day={date:d.date,topics:{},questions:[]};
-for(const k of SUBJECTS){const t=d.topics&&d.topics[k];if(t&&typeof t==="object")day.topics[k]={name:str(t.name,80),lesson:(Array.isArray(t.lesson)?t.lesson:[]).filter(x=>typeof x==="string"&&x.trim()).slice(0,10).map(x=>x.slice(0,300))};}
+for(const k of SUBJECTS){const t=d.topics&&d.topics[k];if(t&&typeof t==="object")day.topics[k]=lessonOf(t);}
 for(const q of Array.isArray(d.questions)?d.questions:[]){if(!q||!SUBJECTS.includes(q.s)||typeof q.q!=="string"||!q.q.trim()||!Array.isArray(q.o)||q.o.length!==4||!q.o.every(o=>typeof o==="string"&&o.trim())||!Number.isInteger(q.a)||q.a<0||q.a>3)continue;const id=str(q.id,20)||(d.date+"-"+day.questions.length);if(seen.has(id))continue;seen.add(id);
 const item={id,s:q.s,q:q.q.slice(0,400),o:q.o.map(o=>o.slice(0,120)),a:q.a,e:str(q.e,400),t:str(q.t,80),h:str(q.h,200),date:d.date};if(q.src&&typeof q.src.url==="string"&&/^https:\/\/[^\s"<>]+$/.test(q.src.url))item.src={name:str(q.src.name,60),url:q.src.url.slice(0,500)};day.questions.push(item);}
 if(day.questions.length)out.days.push(day);}
 out.days.sort((a,b)=>a.date<b.date?1:-1);return out;}
-function bank(){return clean(root.KaagazQuizBank);}
+function bank(){return clean(root.ExamAddaQuizBank);}
 function all(b){return b.days.flatMap(d=>d.questions);}
-/* Topics with questions, newest first: [{subject, name, date, lesson, count}]. */
-function topics(b){const map=new Map();for(const d of b.days)for(const q of d.questions){if(!q.t)continue;const key=q.s+"|"+q.t;if(!map.has(key)){const t=d.topics[q.s];map.set(key,{subject:q.s,name:q.t,date:d.date,lesson:t&&t.name===q.t?t.lesson:[],count:0});}map.get(key).count++;}return [...map.values()];}
+/* A topic's checked facts (up to 12) and, for each, the same made easy ("" when none). */
+function lessonOf(t){const L=Array.isArray(t.lesson)?t.lesson:[],E=Array.isArray(t.easy)?t.easy:[],lesson=[],easy=[];L.forEach((x,i)=>{if(typeof x!=="string"||!x.trim()||lesson.length>=12)return;lesson.push(x.slice(0,300));easy.push(typeof E[i]==="string"?E[i].slice(0,300):"");});return{name:typeof t.name==="string"?t.name.slice(0,80):"",lesson,easy};}
+/* Topics with questions, newest first: [{subject, name, date, lesson, easy, count}]. */
+function topics(b){const map=new Map();for(const d of b.days)for(const q of d.questions){if(!q.t)continue;const key=q.s+"|"+q.t;if(!map.has(key)){const t=d.topics[q.s];map.set(key,{subject:q.s,name:q.t,date:d.date,lesson:t&&t.name===q.t?t.lesson:[],easy:t&&t.name===q.t?t.easy:[],count:0});}map.get(key).count++;}return [...map.values()];}
 /* Seeded shuffle (the same test for the same seed). */
 function shuffle(list,seed){let s=0;for(const c of String(seed))s=(s*31+c.charCodeAt(0))>>>0;const rnd=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 /* mode: today (the newest day, all subjects in order), subject, topic, wrong (questions you got wrong before). */

@@ -1,4 +1,4 @@
-/* Hindi voice typing with the browser's own speech recognition (Chrome / Edge). KaagazKit sends nothing itself;
+/* Hindi voice typing with the browser's own speech recognition (Chrome / Edge). Exam Adda sends nothing itself;
    the browser's speech service turns the voice into text (in Chrome that service is run by Google). */
 (function(root){
 "use strict";

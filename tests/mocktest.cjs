@@ -17,6 +17,8 @@ const m1=M.pick(bank,{mode:'subject',subject:'math',count:8,seed:'a'}),m2=M.pick
 assert.equal(m1.questions.length,8);assert.ok(m1.questions.every(q=>q.s==='math'));assert.deepEqual(m1.questions.map(q=>q.id),m2.questions.map(q=>q.id));
 // Topic: its lesson comes with it (first the knowledge, then the questions).
 const t=M.topics(bank).find(x=>x.subject==='math');assert.ok(t.lesson.length>=3);
+const gk=M.topics(bank).find(x=>x.subject==='gk');assert.equal(gk.easy.length,gk.lesson.length);assert.equal(gk.easy[0],'आसान भाषा 0');
+const odd=M.clean({version:1,days:[{date:'2026-12-20',topics:{gk:{name:'X',lesson:['a',5,'b'],easy:['ea','eb','ec']}},questions:[{id:'q1',s:'gk',q:'Q?',o:['1','2','3','4'],a:0,e:'',t:'X'}]}]});assert.deepEqual([odd.days[0]?.topics.gk.lesson,odd.days[0]?.topics.gk.easy],[['a','b'],['ea','ec']]);
 const tp=M.pick(bank,{mode:'topic',topic:'math|'+t.name,count:20});assert.ok(tp.questions.length>=1&&tp.questions.every(q=>q.t===t.name));assert.deepEqual(tp.lesson,t.lesson);
 // Score: 2 right, 1 wrong, 1 skipped; negative marking 1/4.
 const qs=today.questions.slice(0,4),ans=[qs[0].a,qs[1].a,(qs[2].a+1)%4,-1];

@@ -10,7 +10,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'site')))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}'
-bank_js='globalThis.KaagazQuizBank='+json.dumps(FIXTURE,ensure_ascii=False)+';'
+bank_js='globalThis.ExamAddaQuizBank='+json.dumps(FIXTURE,ensure_ascii=False)+';'
 with sync_playwright() as p:
     args={'headless':True}
     if os.getenv('CHROMIUM_PATH'): args['executable_path']=os.environ['CHROMIUM_PATH']
@@ -83,6 +83,7 @@ with sync_playwright() as p:
     page.locator('#mt-topic').select_option(gk)
     expect(page.locator('#mt-lesson')).to_have_attribute('open','')
     assert page.locator('#mt-lesson-list li').count()>=4
+    assert page.locator('#mt-lesson-list li .mt-easy').first.inner_text().startswith('In simple words: आसान भाषा 0')
     topic=page.locator('#mt-topic').input_value().split('|')[1]
     page.locator('#mt-start').click()
     assert topic in page.locator('#mt-pos').inner_text()
