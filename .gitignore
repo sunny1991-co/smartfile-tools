@@ -5,3 +5,4 @@ __pycache__/
 site/assets/vendor/
 preview-output/
 site/sw.js
+site/assets/quiz-bank.js

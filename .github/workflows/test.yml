@@ -21,9 +21,11 @@ jobs:
       - run: node --check site/assets/background.js && node --check site/assets/background-worker.js
       - run: node tests/static.cjs
       - run: node tests/launch.cjs
+      - run: node --check site/assets/mocktest.js && node tests/mocktest.cjs
       - run: pip install -r tests/requirements.txt
       - run: python -m playwright install --with-deps chromium
       - run: python tests/smoke.py
+      - run: python tests/mocktest_browser.py
       - run: python tests/performance.py
       - run: sudo apt-get install -y poppler-utils
       - run: python tests/quality.py
