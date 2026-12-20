@@ -3,7 +3,7 @@ name: Quiz question bank
 # A changed bank is committed to main, and Cloudflare Pages then publishes it on the mock test page.
 on:
   schedule:
-    - cron: '23 1,7,13,19 * * *'
+    - cron: '23 * * * *'          # hourly: a day's questions reach the mock test within an hour of approval (owner, 20 Dec: "wha question nahi khul rahe")
   workflow_dispatch:
 permissions:
   contents: write
