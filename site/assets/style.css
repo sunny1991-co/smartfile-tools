@@ -94,3 +94,5 @@ nav a.language{border:1px solid var(--line);border-radius:8px;padding:2px 10px;c
 .mt-review .mt-right{font-weight:700;color:#137a4b}
 .mt-review .mt-why{color:#334155}
 .mt-easy{display:block;margin-top:4px;color:#18569f;font-size:.92em}
+nav a.mock-link{background:#145fbd;color:#fff;border-radius:8px;padding:2px 10px;font-weight:750}nav a.mock-link:hover{background:#0c4791;text-decoration:none}nav a.youtube{background:#c4302b;color:#fff;border-radius:8px;padding:2px 10px;font-weight:750}nav a.youtube:hover{background:#a12621;text-decoration:none}
+.exam-band{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}.exam-cta{flex:1 1 260px;display:flex;flex-direction:column;gap:2px;border-radius:14px;padding:12px 16px;color:#fff;box-shadow:0 2px 8px #17233c14}.exam-cta:hover{text-decoration:none;filter:brightness(.93)}.exam-cta b{font-size:17px}.exam-cta span{font-size:13.5px;opacity:.92}.exam-cta.mock{background:linear-gradient(120deg,#145fbd,#007c77)}.exam-cta.yt{background:linear-gradient(120deg,#c4302b,#e0533a)}.exam-cta.mock b::before{content:"📝 "}.exam-cta.yt b::before{content:"▶ "}
