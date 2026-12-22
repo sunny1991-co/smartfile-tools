@@ -18,7 +18,9 @@ with sync_playwright() as p:
     errors=[];external=[]
     def context(with_bank=True):
         ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block')
-        if with_bank: ctx.route('**/assets/quiz-bank.js',lambda r:r.fulfill(status=200,content_type='text/javascript',body=bank_js))
+        # The site now ships real questions, so the empty case serves an empty bank instead of the shipped file.
+        body=bank_js if with_bank else 'globalThis.ExamAddaQuizBank={"days":[]};'
+        ctx.route('**/assets/quiz-bank.js',lambda r:r.fulfill(status=200,content_type='text/javascript',body=body))
         page=ctx.new_page()
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('request',lambda r:external.append(r.url) if not r.url.startswith((base,'data:','blob:')) else None)
@@ -27,7 +29,7 @@ with sync_playwright() as p:
         q=page.locator('#mt-question').inner_text();a=ANSWER[q]['a']
         page.locator('.mt-option').nth(a if right else (a+1)%4).click()
 
-    # Empty bank (as shipped until the first approved quiz): no test can start.
+    # Empty bank (no approved quiz yet): no test can start.
     ctx,page=context(False)
     page.goto(base+'/tools/mock-test/')
     expect(page.locator('#mt-info')).to_contain_text('Questions are coming soon')
