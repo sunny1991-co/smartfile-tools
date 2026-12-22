@@ -7,11 +7,11 @@ site=ROOT/'site'
 output=ROOT/'preview-output'
 output.mkdir(exist_ok=True)
 pages=list(site.rglob('index.html'))
-assert len(pages)==110
+assert len(pages)>=110,len(pages)  # grows with every new tool (122 on 22 Dec); never fewer
 assert all('noindex, nofollow' in p.read_text(encoding='utf-8') for p in pages)
 assert 'Disallow: /' in (site/'robots.txt').read_text()
 assert not (site/'sitemap.xml').exists()
-assert len(list((output/'screenshots').glob('*.png')))==6
+assert len(list((output/'screenshots').glob('*.png')))>=6  # 6 from smoke.py plus the mock test result
 for p in site.rglob('*'):
     assert not p.is_symlink(),p
 files=sorted(p for p in site.rglob('*') if p.is_file())
@@ -31,4 +31,4 @@ with ZipFile(zip_path,'w',ZIP_DEFLATED) as z:
 with ZipFile(zip_path) as z:assert z.testzip() is None
 report={'commit':os.getenv('GITHUB_SHA','local'),'pages':len(pages),'files':len(files),'zip_sha256':hashlib.sha256(zip_path.read_bytes()).hexdigest(),'preview_only':True,'ads':False,'public_launch':False}
 (output/'preview-manifest.json').write_text(json.dumps(report,indent=2)+'\n')
-print('PASS packaged local preview with 110 pages, 6 screenshots and ZIP integrity',report)
+print(f'PASS packaged local preview with {len(pages)} pages, screenshots and ZIP integrity',report)
