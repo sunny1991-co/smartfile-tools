@@ -7,7 +7,7 @@ site=ROOT/'site'
 output=ROOT/'preview-output'
 output.mkdir(exist_ok=True)
 pages=list(site.rglob('index.html'))
-assert len(pages)==110
+assert len(pages)>=110,len(pages)  # grows with every new tool (122 on 22 Dec); never fewer
 assert all('noindex, nofollow' in p.read_text(encoding='utf-8') for p in pages)
 assert 'Disallow: /' in (site/'robots.txt').read_text()
 assert not (site/'sitemap.xml').exists()
