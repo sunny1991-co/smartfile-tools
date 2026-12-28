@@ -1,5 +1,5 @@
-/* The "learn" page: a lesson shown as pictures and read aloud line by line with the phone's or browser's own Hindi voice
-   (speechSynthesis). Without a Hindi voice the lines move on by themselves, silently. Nothing is recorded or saved. */
+/* The "learn" page: a lesson shown as pictures and taught aloud: with our recording when the chapter has one (lesson-voice.js),
+   else line by line with the phone's or browser's own Hindi voice (speechSynthesis). Without a Hindi voice the lines move on by themselves, silently. Nothing is recorded or saved. */
 (function(root){
 "use strict";
 const $=id=>document.getElementById(id),synth=root.speechSynthesis;
@@ -39,24 +39,30 @@ function picture(i,box,credit){const p=lesson.parts[i],f=(root.SmartLessonPhotos
 /* The whole chapter in large letters: every part with its picture and lines. A tap on a line reads from there. */
 function whole(){$("ln-title").textContent=`${lesson.icon} ${lesson.name}`;$("ln-lines").replaceChildren(...lesson.parts.map((p,i)=>{const a=node("article","ln-part"),pic=node("div","ln-picture"),credit=node("p","ln-credit"),ol=node("ol");picture(i,pic,credit);
  ol.append(...p.lines.map((t,j)=>{const li=node("li"),b=node("button","",root.SmartLessons.shown(t));li.dataset.at=i+"-"+j;b.type="button";b.addEventListener("click",()=>{halt();part=i;row=j;show();play();});li.append(b);return li;}));a.append(node("h4","",`${i+1}. ${p.title}`),pic,credit,ol);return a;}));}
-function halt(){turn++;clearTimeout(timer);if(playing&&synth)synth.cancel();current=null;playing=false;button();}
+function halt(){turn++;clearTimeout(timer);if(audio)audio.pause();if(playing&&synth)synth.cancel();current=null;playing=false;button();}
 function forward(mine){if(mine!==turn)return;const p=lesson.parts[part];if(row<p.lines.length-1){row++;mark();}else if(part<lesson.parts.length-1){part++;row=0;show();}else{halt();part=0;row=0;show();note(H("Lesson finished. Now try the questions below.","पाठ पूरा हुआ। अब नीचे के सवाल करके देखो।"));return;}say(mine);}
 function silent(mine){timer=setTimeout(()=>forward(mine),1600+lesson.parts[part].lines[row].length*65/Number($("ln-speed").value));}
-let mute=false;
-function say(mine){if(mine!==turn)return;const v=voice();if(v===false||mute){note(noVoice());silent(mine);return;}
+let mute=false,audio=null,ahead=null,broken=false; /* ahead: fetches the next line early; broken: the recording cannot be played now, as offline */
+const recorded=()=>!broken&&!!lesson&&(root.SmartLessonVoice||{})[lesson.id];
+const clip=(i,j)=>`/assets/voice/${lesson.id}-${i+1}-${j+1}.mp3?v=${recorded()[i][0]}`;
+/* Plays our recording of the current line. If it cannot play, the phone's voice goes on from here. */
+function record(mine){const a=audio=audio||new root.Audio(),lines=lesson.parts[part].lines.length,fail=()=>{if(mine!==turn||broken)return;broken=true;a.pause();say(mine);};
+ a.onended=()=>forward(mine);a.onerror=fail;a.src=clip(part,row);a.defaultPlaybackRate=a.playbackRate=Number($("ln-speed").value)/0.95;const p=a.play();if(p)p.catch(e=>{if(e.name!=="AbortError")fail();});
+ const next=row<lines-1?[part,row+1]:part<lesson.parts.length-1?[part+1,0]:null;if(next){ahead=ahead||new root.Audio();ahead.preload="auto";ahead.src=clip(...next);}}
+function say(mine){if(mine!==turn)return;if(recorded()){record(mine);return;}const v=voice();if(v===false||mute){note(noVoice());silent(mine);return;}
  const u=new root.SpeechSynthesisUtterance(root.SmartLessons.spoken(lesson.parts[part].lines[row]));current=u;u.lang="hi-IN";if(v)u.voice=v;u.rate=Number($("ln-speed").value);let begun=false,over=false;
  const quiet=()=>{if(over||mine!==turn)return;over=true;mute=true;synth.cancel();note(noVoice());silent(mine);};
  clearTimeout(timer);timer=setTimeout(()=>{if(!begun)quiet();},6000);
  u.onstart=()=>{begun=true;clearTimeout(timer);};
  u.onend=()=>{if(over||mine!==turn)return;over=true;clearTimeout(timer);timer=setTimeout(()=>forward(mine),350);};
  u.onerror=quiet;synth.speak(u);}
-function play(){halt();waiting=false;mute=false;note();playing=true;button();if(synth)synth.cancel();say(++turn);}
+function play(){halt();waiting=false;mute=false;broken=false;note();playing=true;button();if(synth)synth.cancel();say(++turn);}
 function move(step){const was=playing;halt();part=Math.max(0,Math.min(lesson.parts.length-1,part+step));row=0;show();if(was)play();}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function questions(){quiz=lesson.quiz.map(q=>({q:q[0],right:q[1],why:q[5],options:shuffle(q.slice(1,5))}));const make=(n,t,c)=>{const e=document.createElement(n);if(t)e.textContent=t;if(c)e.className=c;return e;};
  const title=make("h3",H("Check yourself","अब तुम बताओ"));title.lang=hindi?"hi":"en";
  $("ln-quiz").replaceChildren(title,...quiz.map((q,i)=>{const f=make("fieldset","","ln-q");f.append(make("legend",`${i+1}. ${q.q}`));for(const o of q.options){const l=make("label"),r=make("input");r.type="radio";r.name=`ln-q${i}`;r.value=o;l.append(r,make("span",o));f.append(l);}const why=make("p","","ln-why");why.hidden=true;f.append(why);return f;}));}
-function open(id,focus){halt();lesson=root.SmartLessons.LESSONS.find(l=>l.id===id)||root.SmartLessons.LESSONS.find(l=>l.id==="delhi-sultanate");part=0;row=0;note(voice()===false?noVoice():"");locate(lesson.id);$("tool-form").classList.remove("ln-none");menu();
+function open(id,focus){halt();lesson=root.SmartLessons.LESSONS.find(l=>l.id===id)||root.SmartLessons.LESSONS.find(l=>l.id==="delhi-sultanate");part=0;row=0;broken=false;note(voice()===false&&!recorded()?noVoice():"");locate(lesson.id);$("tool-form").classList.remove("ln-none");menu();
  $("ln-points").hidden=!lesson.points.length;whole();$("ln-points").replaceChildren(...lesson.points.map(t=>{const li=document.createElement("li");li.textContent=t;return li;}));$("ln-trick").textContent=`🧠 ${lesson.trick}`;$("result").replaceChildren();$("status").textContent="";show();questions();button();if(focus)document.querySelector(".ln-stage").scrollIntoView({block:"start"});}
 const ready=k=>root.SmartLessons.LESSONS.find(l=>l.id===k[0]);
 const choice=(name,small,on,click)=>{const b=document.createElement("button"),n=document.createElement("b"),s=document.createElement("small");b.type="button";n.textContent=name;s.textContent=small;b.append(n,s);b.setAttribute("aria-pressed",String(on));b.addEventListener("click",click);return b;};

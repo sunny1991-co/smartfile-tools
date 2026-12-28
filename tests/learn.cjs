@@ -27,3 +27,7 @@ for(const [q,id] of [['संधि क्या है','sandhi'],['sandhi kya 
 for(const q of ['क्या है','zxqv blorp','बिरयानी बनाने की विधि'])assert.equal(T.answer(q,LESSONS),null,q);
 assert.equal(T.answer('200 का 15%').sum[2],'जवाब 30 है।');assert.equal(T.answer('200 ka 15%').sum[2],'जवाब 30 है।');assert.match(T.answer('12 x 5 kitna hota hai').sum[0],/= 60।/);assert.match(T.answer('5/0').sum[0],/भाग नहीं/);
 console.log(`PASS ${LESSONS.length} lessons, ${lines} spoken lines, ${asked} questions`);
+/* Recordings: every part of a recorded chapter has a file for every line. */
+{const fs=require('node:fs'),assert=require('node:assert/strict');require('../site/assets/lesson-voice.js');const all=[...LESSONS,...require('../scripts/chapters.cjs').read()];
+for(const [id,parts] of Object.entries(globalThis.SmartLessonVoice)){const l=all.find(l=>l.id===id);assert.ok(l,id);assert.equal(parts.length,l.parts.length,id);parts.forEach(([v,n],i)=>{assert.equal(n,l.parts[i].lines.length,id+(i+1));for(let j=1;j<=n;j++)assert.ok(fs.statSync(`${__dirname}/../site/assets/voice/${id}-${i+1}-${j}.mp3`).size>4e3,`${id}-${i+1}-${j}`);});}
+console.log('PASS recorded chapters: '+Object.keys(globalThis.SmartLessonVoice).length);}

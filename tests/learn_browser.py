@@ -68,6 +68,17 @@ with sync_playwright() as p:
         ctx.close()
     print('PASS without a voice the lesson says so and still runs')
 
+    # A chapter with a recording: it plays (not the phone's voice), the line follows it, a tapped line starts there, and the next part comes by itself.
+    ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block');page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+    page.add_init_script(fake(HINDI)+"const A=window.Audio;window.Audio=function(){const a=new A();window.heard=window.heard||a;return a;};");page.goto(base+'/hi/tools/learn/#ratio')
+    page.locator('#ln-play').click();page.wait_for_function("heard.src.includes('ratio-1-1.')&&heard.currentTime>0.3");assert not said(page)
+    page.evaluate('heard.playbackRate=16');page.wait_for_function("heard.src.includes('ratio-1-2.')&&!heard.paused");expect(page.locator('.ln-part').nth(0).locator('li').nth(1)).to_have_attribute('aria-current','true')
+    page.locator('.ln-part').nth(0).locator('li button').nth(2).click();page.wait_for_function("heard.src.includes('ratio-1-3.')&&heard.currentTime>0.1")
+    page.evaluate('heard.playbackRate=16');page.wait_for_function("heard.src.includes('ratio-2-1.')&&heard.currentTime>0.1");expect(page.locator('#ln-pos')).to_contain_text('हिस्सा 2/4')
+    page.locator('#ln-play').click();assert page.evaluate('heard.paused') and not said(page)
+    page.route('**/assets/voice/**',lambda r:r.abort());page.locator('#ln-prev').click();page.locator('#ln-play').click();page.wait_for_function('said.length>1');assert said(page)[0][0].startswith('राम के पास')  # no recording: the phone's voice
+    ctx.close();print('PASS recorded lecture: plays, follows the lines, falls back to the phone\'s voice')
+
     # Forms box: days are counted from the phone's own date, closed forms go, and "practice paper" opens that exam.
     ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block',timezone_id='Asia/Kolkata');page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
     page.clock.set_fixed_time('2026-12-28T10:00:00+05:30');page.goto(base+'/hi/');expect(page.locator('.form-state')).to_have_text(['7 दिन बाकी','13 दिन बाकी','8 दिन बाद खुलेगा'])
