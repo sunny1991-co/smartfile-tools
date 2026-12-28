@@ -28,7 +28,7 @@ with sync_playwright() as p:
     said=lambda page:page.evaluate('window.said')
 
     ctx,page=opened('/hi/tools/learn/',fake(HINDI))
-    expect(page.locator('#ln-topics button')).to_have_count(5);expect(page.locator('#ln-pos')).to_have_text('हिस्सा 1/6 · विजयनगर साम्राज्य')
+    expect(page.locator('#ln-subjects button')).to_have_count(3);expect(page.locator('#ln-topics button')).to_have_count(2);expect(page.locator('#ln-topics')).to_contain_text('अध्याय 2');expect(page.locator('#ln-pos')).to_have_text('हिस्सा 1/6 · विजयनगर साम्राज्य')
     page.locator('#ln-play').click();expect(page.locator('#ln-play')).to_contain_text('रोकें')
     page.clock.run_for(900);assert said(page)[0][1]=='phone';assert 'तेरह सौ छत्तीस' in said(page)[1][0],said(page)
     page.locator('#ln-play').click();n=len(said(page));page.clock.run_for(3000);assert len(said(page))==n  # stopped means stopped
@@ -39,7 +39,8 @@ with sync_playwright() as p:
     page.locator('#ln-next').click();page.locator('#ln-lines button').nth(2).click();page.clock.run_for(10)
     assert said(page)[-1][0]=='यहां के खंडहर यूनेस्को की विश्व धरोहर हैं।';expect(page.locator('#ln-lines li').nth(2)).to_have_attribute('aria-current','true')
     page.locator('#ln-speed').select_option('0.75');page.clock.run_for(10);assert said(page)[-1][2]==0.75;page.locator('#ln-play').click()
-    page.locator('[data-topic=percentage]').click();expect(page.locator('#ln-pos')).to_contain_text('प्रतिशत')
+    page.locator('[data-subject="विज्ञान"]').click();page.locator('[data-topic=inventions]').click();expect(page.locator('#ln-pos')).to_contain_text('आविष्कार')
+    page.locator('[data-subject="गणित"]').click();expect(page.locator('#ln-topics button')).to_have_count(1);expect(page.locator('#ln-pos')).to_contain_text('प्रतिशत')
     assert page.url.endswith('#percentage')
     # Questions: 3 right, 1 wrong, 1 left out.
     for i,a in enumerate(['30','25%','₹600','₹200']):page.locator('.ln-q').nth(i).get_by_text(a,exact=True).click()

@@ -1,7 +1,8 @@
 /* The lessons: complete, no repeated or missing options, and every line readable by a Hindi voice. */
 const assert=require('node:assert/strict');
-const {LESSONS,spoken,shown}=require('../site/assets/lessons.js');
+const {LESSONS,SUBJECTS,spoken,shown}=require('../site/assets/lessons.js');
 assert.equal(new Set(LESSONS.map(l=>l.id)).size,LESSONS.length);let lines=0,asked=0;
+assert.deepEqual([...new Set(LESSONS.map(l=>l.subject))].sort(),SUBJECTS.map(s=>s[0]).sort());
 for(const l of LESSONS){
  assert.match(l.id,/^[a-z-]+$/);for(const k of ['name','en','subject','icon','trick'])assert(l[k],l.id+' '+k);
  assert.equal(l.parts.length,6,l.id);assert(l.points.length>=5);assert.equal(l.quiz.length,5);

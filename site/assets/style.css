@@ -107,10 +107,12 @@ nav a.mock-link{background:#145fbd;color:#fff;border-radius:8px;padding:2px 10px
 
 .exam-cta.learn{background:linear-gradient(120deg,#7c3aed,#be185d)}.exam-cta.learn b::before{content:"📖 "}
 /* Learn page: a lesson as moving pictures with a voice */
+.ln-step{margin:4px 0 -4px;font-size:17px}
+.ln-subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ln-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
-.ln-topics button{font:inherit;display:grid;justify-items:center;gap:2px;padding:10px 8px;border:2px solid var(--line);border-radius:14px;background:white;color:var(--ink);cursor:pointer;line-height:1.35}
-.ln-topics button span{font-size:26px}.ln-topics small{color:var(--muted)}
-.ln-topics button[aria-pressed=true]{border-color:#7c3aed;background:#f5f0ff}
+.ln-subjects button,.ln-topics button{font:inherit;display:grid;justify-items:center;gap:2px;padding:10px 8px;border:2px solid var(--line);border-radius:14px;background:white;color:var(--ink);cursor:pointer;line-height:1.35}
+.ln-subjects button span,.ln-topics button span{font-size:26px}.ln-subjects small,.ln-topics small{color:var(--muted)}
+.ln-subjects button[aria-pressed=true],.ln-topics button[aria-pressed=true]{border-color:#7c3aed;background:#f5f0ff}
 .ln-stage{background:#17233c;border-radius:18px;overflow:hidden;color:#fff;max-width:760px;width:100%;justify-self:center;scroll-margin-top:12px}
 .ln-pos{margin:0;padding:8px 14px;font-size:14px;color:#dbe4f0}
 .ln-picture{overflow:hidden;aspect-ratio:400/225;background:#eef6ff}
