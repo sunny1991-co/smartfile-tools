@@ -120,8 +120,6 @@ const LESSONS=[
  trick:"25 का 16% = 16 का 25%: जो आसान लगे, वही करो",
  quiz:[["200 का 15% कितना है?","30","15","20","45","10% = 20 और 5% = 10, कुल 30।"],["1/4 कितने प्रतिशत है?","25%","50%","20%","40%","100 का चौथाई 25 होता है।"],["₹500 का दाम 20% बढ़ा, नया दाम?","₹600","₹520","₹550","₹700","500 का 20% = 100, इसलिए 600।"],["₹800 की चीज़ पर 25% छूट, कितने में मिलेगी?","₹600","₹775","₹500","₹200","छूट 200, इसलिए 600।"],["100 को 10% बढ़ाकर फिर 10% घटाया, क्या मिला?","99","100","101","90","100 → 110 → 99।"]]}
 ];
-/* Subjects in the order they are shown; a subject's chapters are its lessons, in the order above. */
-const SUBJECTS=[["इतिहास","History","🏛️"],["विज्ञान","Science","🔬"],["गणित","Maths","💯"]];
-root.SmartLessons={LESSONS,SUBJECTS,shown,spoken};
+root.SmartLessons={LESSONS,shown,spoken};
 if(typeof module!=="undefined"&&module.exports)module.exports=root.SmartLessons;
 })(typeof globalThis!=="undefined"?globalThis:this);
