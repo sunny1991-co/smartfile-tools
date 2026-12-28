@@ -69,3 +69,7 @@ The mock test opens on full exam papers (site/assets/papers.js): RRB NTPC, Group
 
 ## Name: Exam Adda
 The site is called Exam Adda, the same name as our YouTube quiz channel (it was KaagazKit; the separate KaagazKit Advocate app keeps its name). The address stays smartfile-tools.pages.dev so search rankings are kept. Home pages carry WebSite structured data (name Exam Adda, other names ExamAdda and एग्ज़ाम अड्डा) so search engines can show the name. The site has no links to the channel (owner, 28 Dec 2026). Every quiz video's description links back to the mock test. Download names now start with exam-adda-; saved browser data keys were not changed.
+
+## Learn page (/tools/learn/, /hi/tools/learn/)
+
+site/assets/lessons.js holds the lessons: 6 parts each (title, 4 spoken lines, a drawing), points to remember, a memory trick and 5 questions. site/assets/learn.js plays them: the device's own Hindi voice reads line by line (speechSynthesis), the pictures change by themselves, and without a Hindi voice the lesson runs silently. Nothing is sent by the site or stored. To add a lesson, copy one entry in LESSONS; tests/learn.cjs checks its shape, that every year has its spoken form in YEARS and that no sign (= × %) reaches the voice. tests/learn_browser.py plays a whole lesson with a stand-in voice.

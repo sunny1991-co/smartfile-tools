@@ -23,10 +23,12 @@ jobs:
       - run: node tests/launch.cjs
       - run: node --check site/assets/mocktest.js && node tests/mocktest.cjs
       - run: node --check site/assets/papers.js && node tests/papers.cjs
+      - run: node --check site/assets/learn.js && node tests/learn.cjs
       - run: pip install -r tests/requirements.txt
       - run: python -m playwright install --with-deps chromium
       - run: python tests/smoke.py
       - run: python tests/mocktest_browser.py
+      - run: python tests/learn_browser.py
       - run: python tests/performance.py
       - run: sudo apt-get install -y poppler-utils
       - run: python tests/quality.py
