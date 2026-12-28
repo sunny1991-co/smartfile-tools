@@ -66,7 +66,7 @@ def main():
                 cdp.send('Network.setCacheDisabled',{'cacheDisabled':True})
                 cdp.send('Network.emulateNetworkConditions',{'offline':False,'latency':150,'downloadThroughput':200000,'uploadThroughput':100000})
                 start=perf_counter();page.goto(origin,wait_until='load',timeout=15000)
-                expect(page.locator('.tile').first).to_be_visible()
+                expect(page.locator('.folders summary').first).to_be_visible()
                 elapsed=perf_counter()-start
                 assert elapsed<5,('homepage seconds',elapsed)
                 sizes=page.evaluate("performance.getEntriesByType('resource').map(x=>({name:x.name,bytes:x.transferSize}))")

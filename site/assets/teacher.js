@@ -16,17 +16,17 @@ function sum(q){const t=q.replace(/[०-९]/g,d=>"०१२३४५६७८�
  m=t.match(/^\D*?(\d+(?:\.\d+)?)\s*([+\-−x*×÷\/])\s*(\d+(?:\.\d+)?)\D*$/i);if(!m)return null;const a=Number(m[1]),b=Number(m[3]),o=/[x*×]/i.test(m[2])?"×":/[÷\/]/.test(m[2])?"÷":m[2]==="+"?"+":"−";if(o==="÷"&&!b)return ["किसी संख्या को 0 से भाग नहीं दे सकते।"];
  return [`${fix(a)} ${o} ${fix(b)} = ${fix(o==="×"?a*b:o==="÷"?a/b:o==="+"?a+b:a-b)}।`];}
 /* Other names people search by. */
-const ALSO={"plant-food":"photosynthesis prakash sanshleshan","diseases":"bimari disease","interest":"byaj sud","area":"kshetrafal perimeter","profit-loss":"labh hani munafa nuksan","time-distance":"speed chal train","computer-memory":"ram rom memory"};
+const ALSO={"important-days":"teacher day children day yoga day womens day diwas jayanti","plant-food":"photosynthesis prakash sanshleshan","diseases":"bimari disease","interest":"byaj sud","area":"kshetrafal perimeter","profit-loss":"labh hani munafa nuksan","time-distance":"speed chal train","computer-memory":"ram rom memory"};
 let index=null,made=0;
 /* One entry a part: the words of its title, text, chapter name and chapter questions, by key; and its text as a run of keys. */
 function build(lessons){index=[];made=lessons.length;for(const l of lessons)l.parts.forEach((part,i)=>{const e={l,part,i,at:new Map(),run:""},put=(text,field)=>{const found=list(text);for(const x of found){const m=e.at.get(x.k)||{words:new Set()};m.words.add(x.w);m[field]=true;e.at.set(x.k,m);}return found;};
- put([l.name,l.en,l.id.replace(/-/g," "),ALSO[l.id]||""].join(" "),"name");put(part.title,"title");e.run=" "+put([part.title,...part.lines,part.board||""].join(" "),"body").map(x=>x.k).join(" ")+" ";for(const q of l.quiz)put(q[0]+" "+q[1],"quiz");index.push(e);});}
+ put([l.name,l.en,l.id.replace(/-/g," ")].join(" "),"name");put(ALSO[l.id]||"","title");put(part.title,"title");e.run=" "+put([part.title,...part.lines,part.board||""].join(" "),"body").map(x=>x.k).join(" ")+" ";for(const q of l.quiz)put(q[0]+" "+q[1],"quiz");index.push(e);});}
 /* {sum} or {part, lessons}; null when too little of the question is found. */
 function answer(q,lessons){const s=sum(q);if(s)return {sum:s};if(!index||made!==lessons.length)build(lessons);const ks=list(q);
  for(let i=0;i<ks.length-1;i++){const k=ks[i].k+ks[i+1].k;if(index.some(e=>e.at.has(k)))ks.splice(i,2,{w:ks[i].w,k});} // "taj mahal" = ताजमहल
  if(!ks.length)return null;
  const get=(e,x)=>{const m=e.at.get(x.k);return m&&[...m.words].some(w=>same(x.w,w))?m:null;},rare=ks.map(x=>Math.log((index.length+1)/(index.filter(e=>get(e,x)).length+.5))),total=rare.reduce((a,b)=>a+b,0);
- const found=index.map(e=>{let hit=0,score=e.i?0:.3;ks.forEach((x,i)=>{const m=get(e,x);if(!m)return;hit+=rare[i]*(m.body||m.name?1:.5);score+=rare[i]*((m.title?2:0)+(m.body?1.5:0)+(m.name?1.2:0)+(m.quiz?.6:0)+(m.words.has(x.w)?1.5:0));if(i&&e.run.includes(` ${ks[i-1].k} ${x.k} `))score+=2*rare[i];});return {e,hit,score};}).filter(x=>x.hit>=total*.6).sort((a,b)=>b.score-a.score);
+ const found=index.map(e=>{let hit=0,score=e.i?0:.3;ks.forEach((x,i)=>{const m=get(e,x);if(!m)return;hit+=rare[i]*(m.body||m.name||m.title?1:.5);score+=rare[i]*((m.title?2:0)+(m.body?1.5:0)+(m.name?1.2:0)+(m.quiz?.6:0)+(m.words.has(x.w)?1.5:0));if(i&&e.run.includes(` ${ks[i-1].k} ${x.k} `))score+=2*rare[i];});return {e,hit,score};}).filter(x=>x.hit>=total*.6).sort((a,b)=>b.score-a.score);
  if(!found.length)return null;return {part:found[0].e.part,lessons:[...new Set(found.filter(x=>x.score>=found[0].score*.75).map(x=>x.e.l))].slice(0,2)};}
 root.SmartTeacher={answer,key};
 if(typeof module!=="undefined"&&module.exports)module.exports=root.SmartTeacher;

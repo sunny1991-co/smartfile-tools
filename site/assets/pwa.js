@@ -1,5 +1,7 @@
 (function pwa(){
 "use strict";
+/* Back: to the page the visitor came from when it is ours, otherwise (and without JavaScript) to the home page. */
+for(const back of document.querySelectorAll(".back"))back.addEventListener("click",e=>{let ours=false;try{ours=new URL(document.referrer).origin===location.origin;}catch(_){}if(ours&&history.length>1&&!location.hash){e.preventDefault();history.back();}});
 /* Offline cache and install button. The service worker only stores this site's own files. */
 if(!("serviceWorker" in navigator))return;
 const local=location.hostname==="127.0.0.1"||location.hostname==="localhost";

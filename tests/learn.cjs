@@ -4,8 +4,10 @@ const COURSES=require('../site/assets/courses.js');
 const {LESSONS,spoken,shown}=require('../site/assets/lessons.js');
 LESSONS.push(...require('../scripts/chapters.cjs').build());
 assert.equal(new Set(LESSONS.map(l=>l.id)).size,LESSONS.length);let lines=0,asked=0;
-const listed=new Set();for(const c of COURSES){const ids=c.subjects.flatMap(s=>s.chapters.map(k=>k[0]));assert.equal(new Set(ids).size,ids.length,c.id);ids.forEach(i=>listed.add(i));for(const s of c.subjects)assert(s.name.length===2&&s.chapters.every(k=>k.length===2&&k[1]));}
+const listed=new Set();for(const c of COURSES){const ids=c.subjects.flatMap(s=>s.chapters.map(k=>k[0]));assert.equal(new Set(ids).size,ids.length,c.id);ids.forEach(i=>listed.add(i));for(const s of c.subjects)assert(s.name.length===2&&s.chapters.every(k=>(k.length===2||k.length===3)&&k[1]));}
 for(const l of LESSONS)assert(listed.has(l.id),l.id+' is in no course');
+// No chapter is left without a text (or a page to open).
+for(const c of COURSES)for(const s of c.subjects)for(const k of s.chapters)assert(k[2]||LESSONS.some(l=>l.id===k[0]),'no text yet: '+k[0]);
 for(const l of LESSONS){
  assert.match(l.id,/^[a-z-]+$/);for(const k of ['name','en','subject','icon','trick'])assert(l[k],l.id+' '+k);
  const own=!!l.parts[0].art;assert.equal(l.parts.length,own?6:4,l.id);if(own)assert(l.points.length>=5);assert.equal(l.quiz.length,own?5:3,l.id);
@@ -21,7 +23,7 @@ for(const l of LESSONS){
 }
 // "Ask the teacher": real questions, in Hindi and in Roman letters, open the right chapter; nonsense gets no answer.
 const T=require('../site/assets/teacher.js');
-for(const [q,id] of [['संधि क्या है','sandhi'],['sandhi kya hai','sandhi'],['samas kise kahte hain','samas'],['ताजमहल किसने बनवाया','mughal'],['taj mahal kisne banvaya','mughal'],['विटामिन C की कमी से क्या होता है','diseases'],['vitamin ki kami','diseases'],['malaria kaise hota hai','diseases'],['औसत कैसे निकालें','average'],['RAM kya hai','computer-memory'],['computer kya hai','computer-intro'],['कुतुब मीनार किसने बनवाई','delhi-sultanate'],['संविधान कब लागू हुआ','constitution'],['photosynthesis','plant-food'],['पानी के पर्यायवाची','paryayvachi'],['dandi march kab hua','freedom-struggle'],['lal kila kisne banaya','mughal'],['byaj kaise nikale','interest']]){const a=T.answer(q,LESSONS);assert(a&&a.lessons[0].id===id,q+' → '+(a?a.lessons.map(l=>l.id)+' '+a.part.title:'none'));}
+for(const [q,id] of [['संधि क्या है','sandhi'],['sandhi kya hai','sandhi'],['samas kise kahte hain','samas'],['ताजमहल किसने बनवाया','mughal'],['taj mahal kisne banvaya','mughal'],['विटामिन C की कमी से क्या होता है','diseases'],['vitamin ki kami','diseases'],['malaria kaise hota hai','diseases'],['औसत कैसे निकालें','average'],['RAM kya hai','computer-memory'],['computer kya hai','computer-intro'],['कुतुब मीनार किसने बनवाई','delhi-sultanate'],['संविधान कब लागू हुआ','constitution'],['photosynthesis','plant-food'],['असम की राजधानी','states-capitals'],['godan kisne likha','books-authors'],['rashtriya pashu kaun hai','national-symbols'],['teacher day kab hai','important-days'],['apna parichay kaise de','introduce'],['ghabrahat kaise kam kare','nervous'],['पानी के पर्यायवाची','paryayvachi'],['dandi march kab hua','freedom-struggle'],['lal kila kisne banaya','mughal'],['byaj kaise nikale','interest']]){const a=T.answer(q,LESSONS);assert(a&&a.lessons[0].id===id,q+' → '+(a?a.lessons.map(l=>l.id)+' '+a.part.title:'none'));}
 for(const q of ['क्या है','zxqv blorp','बिरयानी बनाने की विधि'])assert.equal(T.answer(q,LESSONS),null,q);
 assert.equal(T.answer('200 का 15%').sum[2],'जवाब 30 है।');assert.equal(T.answer('200 ka 15%').sum[2],'जवाब 30 है।');assert.match(T.answer('12 x 5 kitna hota hai').sum[0],/= 60।/);assert.match(T.answer('5/0').sum[0],/भाग नहीं/);
 console.log(`PASS ${LESSONS.length} lessons, ${lines} spoken lines, ${asked} questions`);
