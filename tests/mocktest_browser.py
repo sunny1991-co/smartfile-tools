@@ -24,6 +24,7 @@ with sync_playwright() as p:
         ctx.route('**/assets/quiz-bank.js',lambda r:r.fulfill(status=200,content_type='text/javascript',body=body))
         page=ctx.new_page()
         page.on('pageerror',lambda e:errors.append(str(e)))
+        page.on('dialog',lambda d:d.accept())
         page.on('request',lambda r:external.append(r.url) if not r.url.startswith((base,'data:','blob:')) else None)
         return ctx,page
     def answer(page,right):
@@ -35,6 +36,9 @@ with sync_playwright() as p:
     def choose(page,step):  # from anywhere on the page: back to the first icons, then this one
         while not page.locator('#mt-home').is_visible(): page.locator('.back').first.click()
         page.locator(step).click()
+
+    def wait(page,minutes):  # jump to the last half minute, then let the clock tick to the end
+        page.clock.fast_forward((minutes*60-30)*1000);page.clock.run_for(31000)
 
     # Empty bank (no approved quiz yet): no test can start.
     ctx,page=context(False)
@@ -140,7 +144,6 @@ with sync_playwright() as p:
     print('PASS Hindi mock test')
     # Full exam papers: the page opens on them, with each exam's own pattern, clock and marking.
     ctx,page=context();page.clock.install()
-    page.on('dialog',lambda d:d.accept())
     page.goto(base+'/hi/tools/mock-test/')
     expect(page.locator('#mt-exams button')).to_have_count(12);assert page.locator('#mt-list').is_hidden() and page.locator('button[type=submit]').is_hidden()
     page.screenshot(path=str(shots/'hindi-mock-exams.png'),full_page=True)
@@ -161,7 +164,7 @@ with sync_playwright() as p:
     page.locator('.mt-option').first.click()
     page.locator('#mt-sections button').nth(1).click();expect(page.locator('#mt-pos')).to_contain_text('सवाल 39/150 · सामान्य हिंदी')
     page.screenshot(path=str(shots/'hindi-exam-paper.png'),full_page=True)
-    page.clock.run_for(120*60*1000+1000)
+    wait(page,120)
     expect(page.locator('#mt-timer')).to_have_text('समय पूरा। परिणाम नीचे है।')
     assert '/ 300' in page.locator('#mt-result').inner_text()
     assert page.locator('#mt-secs tr').count()==4 and page.locator('#mt-review li').count()==150
@@ -183,7 +186,7 @@ with sync_playwright() as p:
     ctx.close()
     print('PASS exam papers: pattern, sections, 2 hour clock, marks out of 300, revise and Hindi by subject')
     # Timed parts: SSC CGL opens one subject at a time; the clock or the button moves on, never back.
-    ctx,page=context();page.clock.install();page.on('dialog',lambda d:d.accept())
+    ctx,page=context();page.clock.install()
     page.goto(base+'/hi/tools/mock-test/');choose(page,'[data-exam=ssc-cgl]');page.locator('.mt-more summary').click()
     expect(page.locator('#mt-pattern')).to_contain_text('4 हिस्से, हर एक 15 मिनट')
     page.locator('[data-paper="0"]').click()
