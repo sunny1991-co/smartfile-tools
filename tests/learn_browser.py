@@ -33,7 +33,7 @@ with sync_playwright() as p:
     expect(items).to_have_count(5);assert page.locator('.ln-stage').is_hidden() and page.locator('button[type=submit]').is_hidden() and page.locator('.help p').first.is_hidden()
     page.goto(base+'/hi/tools/learn/#board');expect(page.locator('#ln-courses b')).to_have_text(['Class 10','Class 11','Class 12'])
     tap('class-x');expect(h1).to_have_text('Class 10');expect(page.locator('#ln-courses b')).to_have_text(['विज्ञान','गणित','सामाजिक विज्ञान','हिंदी','अंग्रेज़ी']);assert page.locator('#ln-courses a').count()==1
-    tap('class-ten');expect(items).to_have_count(13);assert page.locator('#ln-courses a').count()==3 and page.evaluate('document.documentElement.scrollWidth')<=390
+    tap('class-ten');expect(items).to_have_count(13);assert page.locator('#ln-courses a').count()==4 and page.evaluate('document.documentElement.scrollWidth')<=390
     tap('class-ten.3');expect(h1).to_have_text('धातु और अधातु');expect(items).to_have_count(9);tap('rust-alloys');expect(page.locator('#ln-pos')).to_be_visible();assert page.locator('#ln-after').is_hidden()
     for name in ('धातु और अधातु','Class 10 विज्ञान','Class 10','10-12 CBSE बोर्ड'):back();expect(h1).to_have_text(name)
     tap('class-xii');expect(page.locator('#ln-courses span.ln-tile')).to_have_count(5);page.go_back();expect(h1).to_have_text('10-12 CBSE बोर्ड');back();page.wait_for_url('**/hi/')
@@ -41,16 +41,18 @@ with sync_playwright() as p:
     page.goto(base+'/hi/tools/learn/#percentage');expect(h1).to_contain_text('प्रतिशत');back();expect(h1).to_have_text('गणित');back();expect(h1).to_have_text('SSC GD कांस्टेबल')
     page.goto(base+'/hi/tools/learn/#prep');expect(items).to_have_count(8);tap('ssc-gd.3');expect(items).to_have_count(36);assert page.locator('#ln-courses a').count()==36;tap('vijayanagar')
     expect(page.locator('#ln-pos')).to_have_text('हिस्सा 1/6 · विजयनगर साम्राज्य')
-    page.locator('#ln-play').click();expect(page.locator('#ln-play')).to_contain_text('रोकें')
-    page.clock.run_for(900);assert said(page)[0][1]=='phone';assert 'तेरह सौ छत्तीस' in said(page)[1][0],said(page)
-    page.locator('#ln-play').click();n=len(said(page));page.clock.run_for(3000);assert len(said(page))==n  # stopped means stopped
-    page.locator('#ln-play').click();page.clock.run_for(20000)
+    # The lecture runs as a video over the whole page; on the board behind, what is said stays written.
+    page.locator('#ln-big').click();expect(page.locator('#ln-play')).to_contain_text('रोकें');box=page.locator('.ln-wide').bounding_box();assert box['width']>=390 and box['height']>=844,box
+    expect(page.locator('#ln-written li')).to_have_count(1)
+    page.clock.run_for(1500);assert said(page)[0][1]=='phone';assert 'तेरह सौ छत्तीस' in said(page)[1][0],said(page)
+    page.locator('#ln-play').click();n=len(said(page));expect(page.locator('#ln-written li')).to_have_count((n-1)%4+1);page.clock.run_for(3000);assert len(said(page))==n  # stopped means stopped
+    page.locator('#ln-play').click();page.clock.run_for(45000)
     lines=[t for t,_,_ in said(page)];assert len(set(lines))==24,len(set(lines))  # the whole lesson, by itself
-    expect(page.locator('#ln-note')).to_contain_text('पाठ पूरा हुआ');expect(page.locator('#ln-play')).to_contain_text('लेक्चर चलाओ')
+    expect(page.locator('.ln-wide')).to_have_count(0);expect(page.locator('#ln-note')).to_contain_text('पाठ पूरा हुआ');expect(page.locator('#ln-play')).to_contain_text('लेक्चर चलाओ')
     print('PASS lesson plays to the end by itself with the phone\'s Hindi voice; stop works')
     page.locator('#ln-next').click();page.locator('.ln-part').nth(1).locator('li button').nth(2).click();page.clock.run_for(10)
     assert said(page)[-1][0]=='यहां के खंडहर यूनेस्को की विश्व धरोहर हैं।';expect(page.locator('.ln-part').nth(1).locator('li').nth(2)).to_have_attribute('aria-current','true')
-    page.locator('#ln-speed').select_option('0.75');page.clock.run_for(10);assert said(page)[-1][2]==0.75;page.locator('#ln-play').click()
+    page.locator('#ln-speed').select_option('0.7');page.clock.run_for(10);assert said(page)[-1][2]==0.7;page.locator('#ln-play').click()
     page.locator('#ln-after').click();expect(h1).not_to_contain_text('विजयनगर');expect(page.locator('#ln-pos')).to_contain_text('हिस्सा 1/')
     page.goto(base+'/hi/tools/learn/#percentage');expect(page.locator('#ln-pos')).to_contain_text('प्रतिशत')
     # Questions: 3 right, 1 wrong, 1 left out.
@@ -62,8 +64,8 @@ with sync_playwright() as p:
     page.locator('#ln-answer .button').click();assert 'विद्या और आलय' in ' '.join(t for t,_,_ in said(page)[-3:])
     page.locator('.ln-more').first.click();expect(page.locator('#ln-title')).to_contain_text('संधि')
     # A doubt during the lecture: it waits, answers in the same box, and goes on.
-    page.locator('#ln-play').click();expect(page.locator('#ln-play')).to_contain_text('रोकें');page.locator('#ln-question').click();expect(page.locator('#ln-play')).to_contain_text('लेक्चर चलाओ')
-    page.locator('#ln-question').fill('200 ka 15%');page.locator('#ln-askgo').click();expect(page.locator('#ln-answer')).to_contain_text('30');page.get_by_text('लेक्चर आगे चलाओ').click();expect(page.locator('#ln-play')).to_contain_text('रोकें');page.locator('#ln-play').click()
+    page.locator('#ln-play').click();expect(page.locator('#ln-play')).to_contain_text('रोकें');page.locator('#ln-doubt').click();expect(page.locator('#ln-question')).to_be_focused();expect(page.locator('#ln-play')).to_contain_text('लेक्चर चलाओ')
+    page.locator('#ln-question').fill('200 ka 15%');page.locator('#ln-askgo').click();expect(page.locator('#ln-answer')).to_contain_text('30');page.get_by_text('लेक्चर आगे चलाओ').click();expect(page.locator('#ln-play')).to_contain_text('रोकें');expect(page.locator('.ln-wide')).to_be_visible();page.locator('#ln-close').click();expect(page.locator('.ln-wide')).to_have_count(0);expect(page.locator('#ln-play')).to_contain_text('लेक्चर चलाओ')
     expect(page.locator('#ln-title')).to_contain_text('संधि');page.screenshot(path=str(shots/'hindi-learn-chapter.png'),full_page=True)
     page.locator('#ln-question').fill('बिरयानी की विधि');page.locator('#ln-askgo').click();expect(page.locator('#ln-answer')).to_contain_text('नहीं है')
     wide=page.evaluate('''()=>{const bad=[],W=()=>document.documentElement.scrollWidth>390;for(const c of SmartCourses){for(const id of [c.id,...c.subjects.map((s,i)=>c.id+'.'+(i+1))]){SmartLearn.route(id);if(W()||!document.querySelector('#ln-courses a'))bad.push(id);}}for(const l of SmartLessons.LESSONS){SmartLearn.route(l.id);if(document.querySelectorAll('.ln-part').length!==l.parts.length||W())bad.push(l.id);}return bad;}''');assert not wide,wide
@@ -82,7 +84,7 @@ with sync_playwright() as p:
     page.add_init_script(fake(HINDI)+"const A=window.Audio;window.Audio=function(){const a=new A();window.heard=window.heard||a;return a;};");page.goto(base+'/hi/tools/learn/#ratio')
     page.locator('#ln-play').click();page.wait_for_function("heard.src.includes('ratio-1-1.')&&heard.currentTime>0.3");assert not said(page)
     page.evaluate('heard.playbackRate=16');page.wait_for_function("heard.src.includes('ratio-1-2.')&&!heard.paused");expect(page.locator('.ln-part').nth(0).locator('li').nth(1)).to_have_attribute('aria-current','true')
-    page.locator('.ln-part').nth(0).locator('li button').nth(2).click();page.wait_for_function("heard.src.includes('ratio-1-3.')&&heard.currentTime>0.1")
+    page.keyboard.press('Escape');expect(page.locator('.ln-wide')).to_have_count(0);page.locator('.ln-part').nth(0).locator('li button').nth(2).click();page.wait_for_function("heard.src.includes('ratio-1-3.')&&heard.currentTime>0.1")
     page.evaluate('heard.playbackRate=16');page.wait_for_function("heard.src.includes('ratio-2-1.')&&heard.currentTime>0.1");expect(page.locator('#ln-pos')).to_contain_text('हिस्सा 2/4')
     page.locator('#ln-play').click();assert page.evaluate('heard.paused') and not said(page)
     page.route('**/assets/voice/**',lambda r:r.abort());page.locator('#ln-prev').click();page.locator('#ln-play').click();page.wait_for_function('said.length>1');assert said(page)[0][0].startswith('राम के पास')  # no recording: the phone's voice
