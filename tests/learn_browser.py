@@ -28,6 +28,10 @@ with sync_playwright() as p:
     said=lambda page:page.evaluate('window.said')
 
     ctx,page=opened('/hi/tools/learn/',fake(HINDI))
+    # First only the courses, as icons; Back returns to them.
+    expect(page.locator('[data-course]')).to_have_count(5);assert page.locator('#ln-course').is_hidden() and page.locator('.ln-stage').is_hidden() and page.locator('button[type=submit]').is_hidden()
+    page.locator('[data-course=class-ten]').click();expect(page.locator('#ln-pos')).to_be_visible();page.locator('.back').first.click();expect(page.locator('#ln-courses')).to_be_visible();assert page.locator('.ln-stage').is_hidden()
+    page.locator('[data-course=ssc-gd]').click();page.locator('#ln-subjects button').nth(2).click()
     expect(page.locator('#ln-course option')).to_have_count(5);expect(page.locator('#ln-subjects button')).to_have_count(4)
     expect(page.locator('#ln-topics button')).to_have_count(36);expect(page.locator('#ln-topics button:enabled')).to_have_count(36);page.locator('[data-topic=vijayanagar]').click()
     expect(page.locator('#ln-pos')).to_have_text('हिस्सा 1/6 · विजयनगर साम्राज्य')
@@ -81,7 +85,7 @@ with sync_playwright() as p:
 
     # Forms box: days are counted from the phone's own date, closed forms go, and "practice paper" opens that exam.
     ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block',timezone_id='Asia/Kolkata');page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
-    page.clock.set_fixed_time('2026-12-28T10:00:00+05:30');page.goto(base+'/hi/');assert page.locator('.form-card').first.is_hidden();page.locator('.forms summary').click();expect(page.locator('.form-state')).to_have_text(['7 दिन बाकी','13 दिन बाकी','8 दिन बाद खुलेगा'])
+    page.clock.set_fixed_time('2026-12-28T10:00:00+05:30');page.goto(base+'/hi/tools/mock-test/');expect(page.locator('[data-exam=up-police-constable] .open')).to_have_text('फॉर्म खुला है');expect(page.locator('[data-exam=rrb-group-d] .open')).to_have_count(0);page.goto(base+'/hi/');assert page.locator('.dash>a').count()==5 and 'SSC' not in page.locator('.dash>a').all_inner_texts().__str__();assert page.locator('.form-card').first.is_hidden();page.locator('.forms summary').click();expect(page.locator('.form-state')).to_have_text(['7 दिन बाकी','13 दिन बाकी','8 दिन बाद खुलेगा'])
     page.locator('.form-card').nth(1).get_by_text('अभ्यास पेपर').click();expect(page.locator('#mt-exam')).to_have_value('up-police-constable')
     page.locator('.forms summary').click();page.locator('.form-card').nth(2).get_by_text('अभ्यास पेपर').click();expect(page.locator('#mt-exam')).to_have_value('rrb-group-d')
     page.clock.set_fixed_time('2027-01-05T10:00:00+05:30');page.goto(base+'/tools/learn/');expect(page.locator('.form-state')).to_have_text(['5 days left','29 days left'])
@@ -89,7 +93,7 @@ with sync_playwright() as p:
     print('PASS forms box: days left, closed forms hidden, practice paper link')
 
     # Pictures of every part, for a person to look at; nothing may be wider than the phone.
-    ctx,page=opened('/hi/tools/learn/',fake(HINDI));page.screenshot(path=str(shots/'hindi-learn.png'),full_page=True)
+    ctx,page=opened('/hi/tools/learn/#ssc-gd',fake(HINDI));page.screenshot(path=str(shots/'hindi-learn.png'),full_page=True)
     assert page.evaluate('document.documentElement.scrollWidth')<=390
     assert not errors,errors;assert not external,external
     page.evaluate('''()=>{const S=SmartLessons;document.body.innerHTML='<div id=sheet></div>';const d=document.getElementById('sheet');d.style.cssText='display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:6px;background:#fff';
