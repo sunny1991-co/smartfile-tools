@@ -33,7 +33,7 @@ with sync_playwright() as p:
     expect(items).to_have_count(5);assert page.locator('.ln-stage').is_hidden() and page.locator('button[type=submit]').is_hidden() and page.locator('.help p').first.is_hidden()
     page.goto(base+'/hi/tools/learn/#board');expect(page.locator('#ln-courses b')).to_have_text(['Class 10','Class 11','Class 12'])
     tap('class-x');expect(h1).to_have_text('Class 10');expect(page.locator('#ln-courses b')).to_have_text(['विज्ञान','गणित','सामाजिक विज्ञान','हिंदी','अंग्रेज़ी']);assert page.locator('#ln-courses a').count()==1
-    tap('class-ten');expect(items).to_have_count(13);assert page.locator('#ln-courses a').count()==4 and page.evaluate('document.documentElement.scrollWidth')<=390
+    tap('class-ten');expect(items).to_have_count(13);assert page.locator('#ln-courses a').count()==5 and page.evaluate('document.documentElement.scrollWidth')<=390
     tap('class-ten.3');expect(h1).to_have_text('धातु और अधातु');expect(items).to_have_count(9);tap('rust-alloys');expect(page.locator('#ln-pos')).to_be_visible();assert page.locator('#ln-after').is_hidden()
     for name in ('धातु और अधातु','Class 10 विज्ञान','Class 10','10-12 CBSE बोर्ड'):back();expect(h1).to_have_text(name)
     tap('class-xii');expect(page.locator('#ln-courses span.ln-tile')).to_have_count(5);page.go_back();expect(h1).to_have_text('10-12 CBSE बोर्ड');back();page.wait_for_url('**/hi/')
