@@ -28,7 +28,7 @@ with sync_playwright() as p:
     said=lambda page:page.evaluate('window.said')
 
     ctx,page=opened('/hi/tools/learn/',fake(HINDI))
-    expect(page.locator('#ln-course option')).to_have_count(4);expect(page.locator('#ln-subjects button')).to_have_count(4)
+    expect(page.locator('#ln-course option')).to_have_count(5);expect(page.locator('#ln-subjects button')).to_have_count(4)
     expect(page.locator('#ln-topics button')).to_have_count(36);expect(page.locator('#ln-topics button:enabled')).to_have_count(36);page.locator('[data-topic=vijayanagar]').click()
     expect(page.locator('#ln-pos')).to_have_text('हिस्सा 1/6 · विजयनगर साम्राज्य')
     page.locator('#ln-play').click();expect(page.locator('#ln-play')).to_contain_text('रोकें')
