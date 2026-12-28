@@ -70,7 +70,7 @@ const BOARD={"class-x":["Class 10",[["🔬","Science","विज्ञान","c
 const MARKS={"ssc-gd":["🧮","🧩","🌍","✍️"]},lecs=n=>hindi?`${n} लेक्चर`:`${n} lecture${n===1?"":"s"}`,byId=x=>root.SmartCourses.find(c=>c.id===x);
 function picking(on){$("tool-form").classList.toggle("ln-pick",on);}
 function heading(t){document.querySelector("main h1").textContent=t;}
-/* One item of a list: an icon tile, or a row with a number. Without an address it is not ready. */
+/* One item of a list: a tile or a row, always with a picture. Without an address it is not ready. */
 function item(cls,mark,name,small,to){const b=node(to?"a":"span",cls),i=node("span","",mark);i.setAttribute("aria-hidden","true");b.append(i,node("b","",name));if(small)b.append(node("small","",small));if(to){b.href=to;if(to[0]==="#")b.addEventListener("click",()=>trail.push(root.location.hash.slice(1)));}return b;}
 /* What an address shows: [heading, items, as rows?]; null = it is a lecture. A subject is "course.2"; a course with one step less opens its rows directly. */
 function list(id){const L=hindi?1:0,soon=H("Coming soon","जल्द आएगा"),tile=(...x)=>item("ln-tile",...x),row=(...x)=>item("ln-row",...x),tests=`${hindi?"/hi":""}/tools/mock-test/`;
@@ -80,8 +80,8 @@ function list(id){const L=hindi?1:0,soon=H("Coming soon","जल्द आएग
  if(BOARD[id])return [BOARD[id][0],BOARD[id][1].map(([i,en,hn,to])=>tile(i,H(en,hn),to?lecs(all(byId(to))):soon,to&&"#"+to))];
  if(id==="prep"){const c=byId("ssc-gd");return [H("Exam preparation","परीक्षा की तैयारी"),[courseTile(c),...c.subjects.map((s,i)=>tile(MARKS["ssc-gd"][i],s.name[L],lecs(s.chapters.filter(ready).length),`#ssc-gd.${i+1}`)),tile("📝",H("Mock tests","मॉक टेस्ट"),"",tests),tile("📰",H("Current affairs","करंट अफेयर्स"),"",tests+"#week"),tile("🔁",H("Revise mistakes","गलतियां दोहराएं"),"",tests+"#wrong")]];}
  const [cid,n]=id.split("."),c=byId(cid);if(!c)return null;const bare=t=>t.replace(/^\d+\. /,"");
- if(!n||!c.subjects[n-1])return [c.name[L],[...c.subjects.map((s,i)=>row((MARKS[cid]||[])[i]||i+1,bare(s.name[L]),lecs(s.chapters.filter(ready).length),`#${cid}.${i+1}`)),...(c.soon||[]).map((s,i)=>row(c.subjects.length+i+1,s[L],soon))],true];
- const s=c.subjects[n-1];return [bare(s.name[L]),s.chapters.map((k,i)=>{const l=ready(k);return row(i+1,l&&!hindi?l.en:k[1],l||k[2]?"":soon,k[2]?`${hindi?"/hi":""}/tools/${k[2]}`:l&&"#"+k[0]);}),true];}
+ if(!n||!c.subjects[n-1])return [c.name[L],[...c.subjects.map((s,i)=>row((MARKS[cid]||[])[i]||ready(s.chapters.find(ready)).icon,s.name[L],lecs(s.chapters.filter(ready).length),`#${cid}.${i+1}`)),...(c.soon||[]).map((s,i)=>row("🔒",`${c.subjects.length+i+1}. ${s[L]}`,soon))],true];
+ const s=c.subjects[n-1];return [bare(s.name[L]),s.chapters.map((k,i)=>{const l=ready(k);return row(l?l.icon:"📰",`${i+1}. ${l&&!hindi?l.en:k[1]}`,l||k[2]?"":soon,k[2]?`${hindi?"/hi":""}/tools/${k[2]}`:l&&"#"+k[0]);}),true];}
 /* Shows a list and nothing else. */
 let trail=[]; /* the lists passed on the way here, for Back */
 function pick([name,items,rows]){halt();lesson=null;$("result").replaceChildren();$("status").textContent="";heading(name);$("ln-courses").className="full "+(rows?"ln-rows":"mt-icons");$("ln-courses").replaceChildren(...items);picking(true);}
