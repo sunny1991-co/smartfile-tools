@@ -52,6 +52,10 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
         with page.expect_download() as event: page.locator('#result a').click()
         path=d/name;event.value.save_as(path);return path
     page.goto(base)
+    # Ten icons; the tools and forms open as views of this page and Back closes them.
+    assert page.locator('.dash a').count()==10 and page.locator('#tools').is_hidden() and page.locator('#forms').is_hidden()
+    page.locator('.dash a[href="#forms"]').click();expect(page.locator('#forms')).to_be_visible();assert page.locator('.dash').is_hidden();page.locator('#forms .back').click();expect(page.locator('.dash')).to_be_visible()
+    page.locator('.dash a[href="#tools"]').click();expect(page.locator('#tools')).to_be_visible();assert page.locator('.dash').is_hidden()
     assert page.locator('.tile').count()==56
     assert page.locator('.tile .tool-icon svg').count()==56
     assert page.locator('.tool-group').count()==6
@@ -251,6 +255,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     page.locator('#ld-state').select_option('custom');expect(page.locator('#ld-custom')).to_be_visible();page.locator('#ld-custom').fill('10000');page.locator('#ld-value').fill('1');page.locator('#ld-unit').select_option('bigha');run()
     assert 'In bigha: 1 Bigha, 0 Biswa, 0 Biswansi' in page.locator('#result').inner_text()
     page.goto(base+'/hi/tools/land-converter/');page.locator('#ld-value').wait_for();assert 'राजस्थान (पक्का बीघा)' in page.locator('#ld-state').inner_text()
+    assert page.locator('.help p').first.is_hidden();page.locator('.help summary').first.click()  # help is folded
     assert 'किस राज्य में 1 बीघा कितना' in page.locator('.info').inner_text()
     print('PASS land converter: state bigha, katha units, acre, custom bigha and Hindi table')
     # Voice typing: no speech API in headless Chromium shows the fallback; a fake API fills the box.
@@ -568,7 +573,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     print('PASS PDF merge/extract, invalid range, encrypted rejection and independently decoded QR')
     go('age');page.locator('#birth').fill('2000-02-29');page.locator('#asof').fill('2023-02-28');run();assert '23 years, 0 months, 0 days' in page.locator('#result').inner_text()
     go('words');page.locator('#text').fill('hello world\nthree');run();assert '3 words' in page.locator('#result').inner_text()
-    page.goto(base+'/hi/')
+    page.goto(base+'/hi/#tools')
     assert page.locator('html').get_attribute('lang')=='hi'
     page.locator('#tool-search').fill('हस्ताक्षर')
     hrefs=page.locator('.tile:visible').evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")

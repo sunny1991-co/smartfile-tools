@@ -7,5 +7,7 @@ for(const c of box.querySelectorAll("[data-last]")){const open=days(c.dataset.op
  if(last<0){c.remove();continue;}
  if(open>0){b.textContent=hi?`${open} दिन बाद खुलेगा`:`Opens in ${open} day${open===1?"":"s"}`;b.classList.add("soon");}
  else{b.textContent=last===0?(hi?"आज आखिरी दिन":"Last day today"):hi?`${last} दिन बाकी`:`${last} day${last===1?"":"s"} left`;if(last<=7)b.classList.add("hurry");}}
-if(!box.querySelector("[data-last]"))box.remove();
+const left=box.querySelectorAll("[data-last]").length,open=left-box.querySelectorAll(".soon").length,tile=document.querySelector('.dash a[href="#forms"]');
+if(tile&&open){const s=document.createElement("small");s.className="badge";s.textContent=hi?`${open} खुले`:`${open} open`;tile.append(s);}
+if(!left){if(box.id)box.querySelector(".form-list").textContent=hi?"अभी कोई खुला फॉर्म हमारी सूची में नहीं है।":"No open form is on our list right now.";else box.remove();}
 })();

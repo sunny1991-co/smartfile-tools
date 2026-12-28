@@ -3,22 +3,19 @@
 (function(root){
 "use strict";
 const $=id=>document.getElementById(id),synth=root.speechSynthesis;
-let listed=false;let hindi=true,course=null,subject=0,lesson=null,part=0,row=0,playing=false,turn=0,timer=0,current=null,quiz=[];
+let hindi=true,course=null,subject=0,lesson=null,part=0,row=0,playing=false,turn=0,timer=0,current=null,quiz=[];
 const H=(e,h)=>hindi?h:e;
 const isHindi=v=>/^hi([-_]|$)/i.test(v.lang||"");
 /* The voice to use; null = let the phone choose (its list is not ready); false = there is no Hindi voice. */
 function voice(){if(!synth||!root.SpeechSynthesisUtterance)return false;const all=synth.getVoices();if(!all.length)return null;const hi=all.filter(isHindi);/* the most human one first: "Natural" and Google voices, then any other */const rank=v=>/natural|neural/i.test(v.name)?0:/google/i.test(v.name)?1:v.localService?2:3;return hi.sort((a,b)=>rank(a)-rank(b))[0]||false;}
-function markup(h){hindi=h;return `<div class="full" id="ln-courses"><h3>${H("What do you want to learn?","क्या पढ़ना है?")}</h3><div class="mt-icons">${root.SmartCourses.map(c=>`<button type="button" data-course="${c.id}"><span aria-hidden="true">${c.icon}</span><b>${c.name[h?1:0]}</b></button>`).join("")}</div></div><label class="full">${H("1. Choose a course","1. कोर्स चुनो")}<select id="ln-course">${root.SmartCourses.map(c=>`<option value="${c.id}">${c.name[h?1:0]}</option>`).join("")}</select></label><p class="full form-note" id="ln-course-note"></p>
-<h3 class="full ln-step">${H("2. Choose a subject","2. विषय चुनो")}</h3><div class="full ln-subjects" id="ln-subjects" role="group" aria-label="${H("Subject","विषय")}"></div>
-<h3 class="full ln-step">${H("3. Choose a chapter","3. अध्याय चुनो")}</h3><div class="full ln-topics" id="ln-topics" role="group" aria-label="${H("Chapter","अध्याय")}"></div>
-<section class="full ln-stage" aria-label="${H("Lesson","पाठ")}"><p class="ln-pos" id="ln-pos"></p><div class="ln-picture" id="ln-picture" lang="hi"></div><div class="ln-bar"><progress id="ln-progress" value="0" max="24" aria-label="${H("Lesson progress","पाठ कितना हुआ")}"></progress></div><p class="ln-caption" id="ln-caption" lang="hi"></p><p class="ln-credit" id="ln-credit"></p></section>
+function markup(h){hindi=h;return `<div class="full" id="ln-courses"></div><section class="full ln-stage" aria-label="${H("Lesson","पाठ")}"><p class="ln-pos" id="ln-pos"></p><div class="ln-picture" id="ln-picture" lang="hi"></div><div class="ln-bar"><progress id="ln-progress" value="0" max="24" aria-label="${H("Lesson progress","पाठ कितना हुआ")}"></progress></div><p class="ln-caption" id="ln-caption" lang="hi"></p><p class="ln-credit" id="ln-credit"></p></section>
 <div class="full ln-controls"><button type="button" id="ln-prev">◀ ${H("Back","पीछे")}</button><button type="button" class="button" id="ln-play"></button><button type="button" id="ln-next">${H("Next","आगे")} ▶</button></div>
-<section class="full ln-ask"><h3><label for="ln-question">🙋 ${H("Any doubt? Ask here","कोई सवाल? यहीं पूछो")}</label></h3><p class="form-note">${H("The lecture waits while you ask. Type a question, such as “sandhi kya hai” or “200 ka 15%”. The answer is looked up in our own chapters on this device. It is not an AI and does not know everything.","पूछते समय लेक्चर रुक जाएगा। सवाल लिखो, जैसे “संधि क्या है” या “200 का 15%”। जवाब हमारे अध्यायों में से इसी फोन पर ढूंढा जाता है। यह AI नहीं है और सब कुछ नहीं जानता।")}</p><div class="ln-askrow"><input id="ln-question" type="text" maxlength="150" autocomplete="off" enterkeyhint="search"><button type="button" class="button" id="ln-askgo">${H("Ask","पूछो")}</button></div><div id="ln-answer" lang="hi" role="status"></div></section>
+<section class="full ln-ask"><h3><label for="ln-question">🙋 ${H("Any doubt? Ask here","कोई सवाल? यहीं पूछो")}</label></h3><p class="form-note">${H("Answers come from our own chapters. This is not an AI.","जवाब हमारे अपने अध्यायों से आता है। यह AI नहीं है।")}</p><div class="ln-askrow"><input id="ln-question" type="text" maxlength="150" autocomplete="off" enterkeyhint="search"><button type="button" class="button" id="ln-askgo">${H("Ask","पूछो")}</button></div><div id="ln-answer" lang="hi" role="status"></div></section>
 <label class="full ln-speed">${H("Voice speed","आवाज़ की रफ्तार")}<select id="ln-speed"><option value="0.75">${H("Slow","धीमी")}</option><option value="0.95" selected>${H("Normal","सामान्य")}</option><option value="1.2">${H("Fast","तेज़")}</option></select></label>
 <p class="full form-note" id="ln-note" role="status"></p>
 <section class="full ln-text"><h3 id="ln-title" lang="hi"></h3><div id="ln-lines" lang="hi"></div></section>
 <section class="full ln-points"><h3>${H("Remember","याद रखो")}</h3><ul id="ln-points" lang="hi"></ul><p id="ln-trick" lang="hi"></p></section>
-<section class="full" id="ln-quiz" lang="hi"></section>`;}
+<section class="full" id="ln-quiz" lang="hi"></section><a class="full ln-after" id="ln-after"></a>`;}
 function note(t=""){$("ln-note").textContent=t;}
 function noVoice(){return H("No Hindi voice was found on this device, so the lesson runs without sound. On Android: Settings → search “Text-to-speech” → Google → install Hindi, then open this page again.","इस फोन या ब्राउज़र में हिंदी आवाज़ नहीं मिली, इसलिए पाठ बिना आवाज़ चलेगा। Android में: सेटिंग्स → “Text-to-speech” खोजें → Google → हिंदी आवाज़ इंस्टॉल करें, फिर यह पेज दोबारा खोलें।");}
 function button(){$("ln-play").textContent=playing?`⏸ ${H("Stop","रोकें")}`:`▶ ${H("Play lecture","लेक्चर चलाओ")}`;$("ln-play").setAttribute("aria-pressed",String(playing));document.querySelector(".ln-stage").classList.toggle("playing",playing);}
@@ -62,39 +59,55 @@ function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Ma
 function questions(){quiz=lesson.quiz.map(q=>({q:q[0],right:q[1],why:q[5],options:shuffle(q.slice(1,5))}));const make=(n,t,c)=>{const e=document.createElement(n);if(t)e.textContent=t;if(c)e.className=c;return e;};
  const title=make("h3",H("Check yourself","अब तुम बताओ"));title.lang=hindi?"hi":"en";
  $("ln-quiz").replaceChildren(title,...quiz.map((q,i)=>{const f=make("fieldset","","ln-q");f.append(make("legend",`${i+1}. ${q.q}`));for(const o of q.options){const l=make("label"),r=make("input");r.type="radio";r.name=`ln-q${i}`;r.value=o;l.append(r,make("span",o));f.append(l);}const why=make("p","","ln-why");why.hidden=true;f.append(why);return f;}));}
-function open(id,focus){halt();picking(false);lesson=root.SmartLessons.LESSONS.find(l=>l.id===id)||root.SmartLessons.LESSONS.find(l=>l.id==="delhi-sultanate");part=0;row=0;broken=false;note(voice()===false&&!recorded()?noVoice():"");locate(lesson.id);$("tool-form").classList.remove("ln-none");menu();
- $("ln-points").hidden=!lesson.points.length;whole();$("ln-points").replaceChildren(...lesson.points.map(t=>{const li=document.createElement("li");li.textContent=t;return li;}));$("ln-trick").textContent=`🧠 ${lesson.trick}`;$("result").replaceChildren();$("status").textContent="";show();questions();button();if(focus)document.querySelector(".ln-stage").scrollIntoView({block:"start"});}
+function open(id){halt();picking(false);lesson=root.SmartLessons.LESSONS.find(l=>l.id===id)||root.SmartLessons.LESSONS.find(l=>l.id==="delhi-sultanate");part=0;row=0;broken=false;note(voice()===false&&!recorded()?noVoice():"");locate(lesson.id);heading(lesson.name);after();
+ $("ln-points").hidden=!lesson.points.length;whole();$("ln-points").replaceChildren(...lesson.points.map(t=>{const li=document.createElement("li");li.textContent=t;return li;}));$("ln-trick").textContent=`🧠 ${lesson.trick}`;$("result").replaceChildren();$("status").textContent="";show();questions();button();}
+/* The next lecture of the same subject. */
+function after(){const all=course.subjects[subject].chapters.filter(ready),k=all[all.findIndex(x=>x[0]===lesson.id)+1],a=$("ln-after");a.hidden=!k;if(k){const l=ready(k);a.href="#"+k[0];a.textContent=`${H("Next lecture","अगला लेक्चर")}: ${hindi?k[1]:l.en} ▶`;}}
 const ready=k=>root.SmartLessons.LESSONS.find(l=>l.id===k[0]);
-const choice=(name,small,on,click)=>{const b=document.createElement("button"),n=document.createElement("b"),s=document.createElement("small");b.type="button";n.textContent=name;s.textContent=small;b.append(n,s);b.setAttribute("aria-pressed",String(on));b.addEventListener("click",click);return b;};
-/* Draws the chosen course: its subjects, and the chosen subject's chapters. */
-function menu(){const L=hindi?1:0,s=course.subjects[subject];$("ln-course").value=course.id;$("ln-course-note").textContent=course.note[L];{const f=document.querySelector(".forms");if(f)f.hidden=course.id!=="ssc-gd";}
- $("ln-subjects").replaceChildren(...course.subjects.map((u,i)=>choice(u.name[L],hindi?`${u.chapters.length} अध्याय · ${u.chapters.filter(k=>k[2]||ready(k)).length} तैयार`:`${u.chapters.length} chapters · ${u.chapters.filter(k=>k[2]||ready(k)).length} ready`,i===subject,()=>{subject=i;first();})));
- $("ln-topics").replaceChildren(...s.chapters.map((k,i)=>{const l=ready(k),b=choice(`${i+1}. ${l&&!hindi?l.en:k[1]}`,l||k[2]?H("Ready ▶","तैयार ▶"):H("Coming soon","जल्द आएगा"),!!l&&l===lesson,()=>{if(k[2]){halt();root.location.href=`${hindi?"/hi":""}/tools/${k[2]}`;}else choose(l.id,true);});b.dataset.topic=k[0];b.disabled=!l&&!k[2];return b;}));}
-/* The first step: the courses as icons, nothing else. */
+/* CBSE board: classes, then subjects. Only what is ready opens; the rest says "coming soon". */
+const OLDER=[["🧲","Physics","भौतिक विज्ञान"],["⚗️","Chemistry","रसायन विज्ञान"],["🧬","Biology","जीव विज्ञान"],["📐","Maths","गणित"],["🔤","English","अंग्रेज़ी"]];
+const BOARD={"class-x":["Class 10",[["🔬","Science","विज्ञान","class-ten"],["📐","Maths","गणित"],["🗺️","Social science","सामाजिक विज्ञान"],["✍️","Hindi","हिंदी"],["🔤","English","अंग्रेज़ी"]]],"class-xi":["Class 11",OLDER],"class-xii":["Class 12",OLDER]};
+const MARKS={"ssc-gd":["🧮","🧩","🌍","✍️"]},lecs=n=>hindi?`${n} लेक्चर`:`${n} lecture${n===1?"":"s"}`,byId=x=>root.SmartCourses.find(c=>c.id===x);
 function picking(on){$("tool-form").classList.toggle("ln-pick",on);}
-function pick(){halt();lesson=null;$("result").replaceChildren();$("status").textContent="";const f=document.querySelector(".forms");if(f)f.hidden=false;picking(true);}
-/* Opens the subject's first ready chapter; with none, only the list shows. */
-function first(){const k=course.subjects[subject].chapters.find(ready);$("tool-form").classList.toggle("ln-none",!k);if(k)choose(k[0],false);else{halt();lesson=null;$("result").replaceChildren();$("status").textContent="";menu();}}
-function choose(id,scroll){open(id,scroll);history.replaceState(null,"","#"+id);}
+function heading(t){document.querySelector("main h1").textContent=t;}
+/* One item of a list: an icon tile, or a row with a number. Without an address it is not ready. */
+function item(cls,mark,name,small,to){const b=node(to?"a":"span",cls),i=node("span","",mark);i.setAttribute("aria-hidden","true");b.append(i,node("b","",name));if(small)b.append(node("small","",small));if(to){b.href=to;if(to[0]==="#")b.addEventListener("click",()=>trail.push(root.location.hash.slice(1)));}return b;}
+/* What an address shows: [heading, items, as rows?]; null = it is a lecture. A subject is "course.2"; a course with one step less opens its rows directly. */
+function list(id){const L=hindi?1:0,soon=H("Coming soon","जल्द आएगा"),tile=(...x)=>item("ln-tile",...x),row=(...x)=>item("ln-row",...x),tests=`${hindi?"/hi":""}/tools/mock-test/`;
+ const all=c=>c.subjects.reduce((n,s)=>n+s.chapters.filter(ready).length,0),courseTile=c=>tile(c.icon,c.name[L],lecs(all(c)),"#"+c.id);
+ if(!id)return [H("Video lectures","वीडियो लेक्चर"),root.SmartCourses.map(courseTile)];
+ if(id==="board")return [H("Class 10-12, CBSE board","10-12 CBSE बोर्ड"),Object.entries(BOARD).map(([to,[name]])=>tile(name.slice(6),name,"","#"+to))];
+ if(BOARD[id])return [BOARD[id][0],BOARD[id][1].map(([i,en,hn,to])=>tile(i,H(en,hn),to?lecs(all(byId(to))):soon,to&&"#"+to))];
+ if(id==="prep"){const c=byId("ssc-gd");return [H("Exam preparation","परीक्षा की तैयारी"),[courseTile(c),...c.subjects.map((s,i)=>tile(MARKS["ssc-gd"][i],s.name[L],lecs(s.chapters.filter(ready).length),`#ssc-gd.${i+1}`)),tile("📝",H("Mock tests","मॉक टेस्ट"),"",tests),tile("📰",H("Current affairs","करंट अफेयर्स"),"",tests+"#week"),tile("🔁",H("Revise mistakes","गलतियां दोहराएं"),"",tests+"#wrong")]];}
+ const [cid,n]=id.split("."),c=byId(cid);if(!c)return null;const bare=t=>t.replace(/^\d+\. /,"");
+ if(!n||!c.subjects[n-1])return [c.name[L],[...c.subjects.map((s,i)=>row((MARKS[cid]||[])[i]||i+1,bare(s.name[L]),lecs(s.chapters.filter(ready).length),`#${cid}.${i+1}`)),...(c.soon||[]).map((s,i)=>row(c.subjects.length+i+1,s[L],soon))],true];
+ const s=c.subjects[n-1];return [bare(s.name[L]),s.chapters.map((k,i)=>{const l=ready(k);return row(i+1,l&&!hindi?l.en:k[1],l||k[2]?"":soon,k[2]?`${hindi?"/hi":""}/tools/${k[2]}`:l&&"#"+k[0]);}),true];}
+/* Shows a list and nothing else. */
+let trail=[]; /* the lists passed on the way here, for Back */
+function pick([name,items,rows]){halt();lesson=null;$("result").replaceChildren();$("status").textContent="";heading(name);$("ln-courses").className="full "+(rows?"ln-rows":"mt-icons");$("ln-courses").replaceChildren(...items);picking(true);}
+/* The list one step up; "" is all lectures, null the home page. */
+function up(id){const [cid,n]=id.split(".");if(n)return cid;if(BOARD[id])return "board";if(id==="class-ten")return "class-x";if(!id||list(id))return null;locate(id);return `${course.id}.${subject+1}`;}
+function route(id){const l=list(id);if(l)pick(l);else open(id);}
+function choose(id){trail.push(root.location.hash.slice(1));history.pushState(null,"","#"+id);open(id);root.scrollTo(0,0);}
 /* The course and subject a chapter belongs to; the open course first. */
 function locate(id){for(const c of [course,...root.SmartCourses]){const i=c?c.subjects.findIndex(s=>s.chapters.some(k=>k[0]===id)):-1;if(i>=0){course=c;subject=i;return;}}}
-function setup(){course=root.SmartCourses[0];$("ln-course").addEventListener("change",()=>{course=root.SmartCourses.find(c=>c.id===$("ln-course").value);subject=Math.max(0,course.subjects.findIndex(s=>s.chapters.some(ready)));first();});
+function setup(){course=root.SmartCourses[0];
  const go=()=>ask($("ln-question").value);$("ln-askgo").addEventListener("click",go);$("ln-question").addEventListener("focus",()=>{if(playing){halt();waiting=true;}});$("ln-question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();go();}});
  $("ln-play").addEventListener("click",()=>playing?halt():play());$("ln-prev").addEventListener("click",()=>move(-1));$("ln-next").addEventListener("click",()=>move(1));$("ln-speed").addEventListener("change",()=>{if(playing)play();});
  root.addEventListener("pagehide",halt);document.addEventListener("visibilitychange",()=>{if(document.hidden)halt();});if(synth&&synth.addEventListener)synth.addEventListener("voiceschanged",()=>{if(!playing&&voice())note();});
- for(const b of document.querySelectorAll("[data-course]"))b.addEventListener("click",()=>{listed=true;root.location.hash=b.dataset.course;root.scrollTo(0,0);});
- /* Back goes to the course icons when the course was chosen there, else to the home page. */
- document.addEventListener("click",e=>{if(!e.target.closest(".back")||!listed||!root.location.hash)return;e.preventDefault();e.stopImmediatePropagation();listed=false;history.pushState(null,"",root.location.pathname);pick();root.scrollTo(0,0);},true);
- const at=()=>{const id=root.location.hash.slice(1),c=root.SmartCourses.find(c=>c.id===id);if(!id)pick();else if(c){course=c;subject=0;picking(false);first();}else open(id,false);};root.addEventListener("hashchange",at);at();}
+ /* Back goes one list up: the one we came from, else the one this belongs to, else the home page. */
+ document.addEventListener("click",e=>{if(!e.target.closest(".back"))return;const to=trail.length?trail.pop():up(root.location.hash.slice(1));if(to===null)return;e.preventDefault();e.stopImmediatePropagation();history.pushState(null,"",root.location.pathname+(to?"#"+to:""));route(to);root.scrollTo(0,0);},true);
+ root.addEventListener("popstate",()=>{if(trail[trail.length-1]===root.location.hash.slice(1))trail.pop();});
+ const at=()=>{route(root.location.hash.slice(1));root.scrollTo(0,0);};root.addEventListener("hashchange",at);at();}
 /* "Ask the teacher": the part of a chapter that fits the question best, found on this device (teacher.js). */
 function read(lines){halt();const v=voice();if(v===false){note(noVoice());return;}synth.cancel();for(const t of lines){const u=new root.SpeechSynthesisUtterance(root.SmartLessons.spoken(t));u.lang="hi-IN";if(v)u.voice=v;u.rate=Number($("ln-speed").value);synth.speak(u);}}
 let waiting=false; /* the lecture stopped for a question */
 function ask(q){const box=$("ln-answer"),more=[];if(waiting){const on=node("button","button","▶ लेक्चर आगे चलाओ");on.type="button";on.addEventListener("click",()=>{play();document.querySelector(".ln-stage").scrollIntoView({block:"start"});});more.push(on);}if(!q.trim()){$("ln-question").focus();return;}const a=root.SmartTeacher.answer(q,root.SmartLessons.LESSONS);
  if(!a){box.replaceChildren(node("p","","इसका जवाब अभी मेरे अध्यायों में नहीं है। सवाल को छोटे और आसान शब्दों में लिखकर देखो।"),...more);return;}
  const lines=a.sum||a.part.lines,listen=node("button","button","🔊 जवाब सुनो");listen.type="button";listen.addEventListener("click",()=>read(lines));const out=[node("h4","",a.sum?"हिसाब":a.part.title)];if(a.part&&a.part.board)out.push(board(a.part.board));out.push(...lines.map(t=>node("p","",root.SmartLessons.shown(t))),listen);
- for(const l of a.lessons||[]){const b=node("button","ln-more",`${l.icon} पूरा अध्याय: ${l.name}`);b.type="button";b.addEventListener("click",()=>choose(l.id,true));out.push(b);}
+ for(const l of a.lessons||[]){const b=node("button","ln-more",`${l.icon} पूरा अध्याय: ${l.name}`);b.type="button";b.addEventListener("click",()=>choose(l.id));out.push(b);}
  box.replaceChildren(...out,...more);}
 /* Marks the questions; returns [right, total, unanswered]. */
 function check(){halt();if(!lesson)return [0,0,0];let right=0,left=0;quiz.forEach((q,i)=>{const f=$("ln-quiz").querySelectorAll("fieldset")[i],r=f.querySelector("input:checked"),why=f.querySelector(".ln-why");if(!r)left++;const ok=!!r&&r.value===q.right;if(ok)right++;f.classList.toggle("good",ok);f.classList.toggle("bad",!ok);why.hidden=false;why.textContent=(ok?"✅ सही! ":r?"❌ ":"⏺ ")+`सही जवाब: ${q.right}। ${q.why}`;});return [right,quiz.length,left];}
-root.SmartLearn={markup,setup,check};
+root.SmartLearn={markup,setup,check,route};
 })(globalThis);
