@@ -1,0 +1,192 @@
+/* Full exam papers for the mock test: each exam's real pattern (questions, time, marks, negative marking) and papers
+   built to it. GK, Hindi, science and computer come from the checked bank (data/paper-bank.txt → paper-bank.js);
+   maths and reasoning are made here from numbers, so the answer is calculated, never typed in.
+   The same exam and paper number always give the same questions (current affairs: the newest approved ones). */
+(function(root){
+"use strict";
+const T=1/3;
+/* mix: questions of each subject in a section. Patterns checked Dec 2026; "note" says what is not in the official notice.
+   A pattern change: edit the row here and the table on the page follows. */
+const EXAMS=[
+{id:"rrb-ntpc",group:"rail",name:["RRB NTPC (CBT 1)","RRB NTPC (CBT 1)"],min:90,mark:1,neg:T,sections:[
+ {name:["General awareness","सामान्य जागरूकता"],mix:{gk:20,science:12,ca:5,computer:3}},{name:["Mathematics","गणित"],mix:{math:30}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:30}}]},
+{id:"rrb-group-d",group:"rail",name:["RRB Group D (CBT)","RRB ग्रुप D (CBT)"],min:90,mark:1,neg:T,sections:[
+ {name:["General science","सामान्य विज्ञान"],mix:{science:25}},{name:["Mathematics","गणित"],mix:{math:25}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:30}},{name:["GK and current affairs","GK और करंट अफेयर्स"],mix:{gk:14,ca:6}}]},
+{id:"rrb-alp",group:"rail",name:["RRB ALP (CBT 1)","RRB ALP, लोको पायलट (CBT 1)"],min:60,mark:1,neg:T,sections:[
+ {name:["Mathematics","गणित"],mix:{math:25}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:25}},{name:["General science","सामान्य विज्ञान"],mix:{science:25}}]},
+{id:"rpf-constable",group:"rail",name:["RPF Constable","RPF कॉन्स्टेबल"],min:90,mark:1,neg:T,sections:[
+ {name:["General awareness","सामान्य जागरूकता"],mix:{gk:34,science:8,ca:5,computer:3}},{name:["Arithmetic","अंकगणित"],mix:{math:35}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:35}}]},
+{id:"up-police-constable",group:"police",name:["UP Police Constable","UP पुलिस कॉन्स्टेबल"],min:120,mark:2,neg:0,sections:[
+ {name:["General knowledge","सामान्य ज्ञान"],mix:{gk:28,science:4,ca:4,computer:2}},{name:["General Hindi","सामान्य हिंदी"],mix:{hindi:37}},{name:["Numerical ability","संख्यात्मक योग्यता"],mix:{math:38}},{name:["Mental aptitude and reasoning","मानसिक अभिरुचि और रीज़निंग"],mix:{reasoning:37}}],
+ note:["Negative marking (0.5) was removed from the 2026 exam. The split between subjects is approximate.","2026 की परीक्षा से नेगेटिव मार्किंग (0.5) हटा दी गई है। विषयों में सवालों का बंटवारा लगभग है।"]},
+{id:"up-police-si",group:"police",name:["UP Police SI (Sub Inspector)","UP पुलिस SI (दारोगा)"],min:120,mark:2.5,neg:0,sections:[
+ {name:["General Hindi","सामान्य हिंदी"],mix:{hindi:40}},{name:["Constitution and GK","संविधान और सामान्य ज्ञान"],mix:{gk:34,science:3,ca:3}},{name:["Numerical and mental ability","संख्यात्मक और मानसिक योग्यता"],mix:{math:40}},{name:["Mental aptitude and reasoning","मानसिक अभिरुचि और रीज़निंग"],mix:{reasoning:40}}],
+ note:["The real paper also asks basic law (moolvidhi); practise it separately.","असली पेपर में मूलविधि (कानून) के सवाल भी आते हैं, उनकी तैयारी अलग से करें।"]},
+{id:"delhi-police-constable",group:"police",name:["Delhi Police Constable","दिल्ली पुलिस कॉन्स्टेबल"],min:90,mark:1,neg:0.25,sections:[
+ {name:["GK and current affairs","GK और करंट अफेयर्स"],mix:{gk:35,science:8,ca:7}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:25}},{name:["Numerical ability","संख्यात्मक योग्यता"],mix:{math:15}},{name:["Computer","कंप्यूटर"],mix:{computer:10}}]},
+{id:"bihar-police-constable",group:"police",name:["Bihar Police Constable","बिहार पुलिस कॉन्स्टेबल"],min:120,mark:1,neg:0,sections:[
+ {name:["General Hindi","सामान्य हिंदी"],mix:{hindi:20}},{name:["GK and current affairs","GK और करंट अफेयर्स"],mix:{gk:30,ca:5}},{name:["General science","सामान्य विज्ञान"],mix:{science:20}},{name:["Mathematics","गणित"],mix:{math:25}}],
+ note:["Some posts (such as Special Branch) have −0.25; check your notification. The split between subjects is approximate, and the real paper also has English.","कुछ पदों (जैसे स्पेशल ब्रांच) में −0.25 है; अपनी अधिसूचना देखें। विषयों का बंटवारा लगभग है, और असली पेपर में अंग्रेज़ी भी आती है।"]},
+{id:"ssc-gd",group:"ssc",name:["SSC GD Constable","SSC GD कॉन्स्टेबल"],min:60,mark:2,neg:0.25,sections:[
+ {name:["Reasoning","रीज़निंग"],mix:{reasoning:20}},{name:["GK and awareness","सामान्य ज्ञान"],mix:{gk:12,science:5,ca:3}},{name:["Elementary mathematics","प्रारंभिक गणित"],mix:{math:20}},{name:["Hindi","हिंदी"],mix:{hindi:20}}]}
+];
+const GROUPS={rail:["Railway","रेलवे"],police:["Police","पुलिस"],ssc:["SSC","SSC"]};
+const MAX_PAPERS=5;
+/* ---- helpers ---- */
+function hash(s){let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return h;}
+function rand(seed){let s=hash(seed);const f=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};
+return{int:(a,b)=>a+Math.floor(f()*(b-a+1)),pick:l=>l[Math.floor(f()*l.length)],shuffle(l){const a=l.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}};}
+/* [question, answer, wrong answers, trick, unit]; wrong ones that repeat or are not positive are replaced by near numbers. */
+function finish(r,[q,a,wrong,e,unit]){const u=unit||"",ans=a+u,out=[];for(const w of wrong){if(typeof w==="number"&&(w<=0||!Number.isInteger(w)))continue;const t=w+u;if(t!==ans&&!out.includes(t))out.push(t);}
+for(let i=0;out.length<3&&typeof a==="number"&&i<99;i++){const d=r.int(1,Math.max(4,Math.round(a/8)))*(i%2?1:-1),t=(a+d)+u;if(a+d>0&&t!==ans&&!out.includes(t))out.push(t);}
+if(out.length<3)throw Error("options: "+q);const o=r.shuffle([ans,...out.slice(0,3)]);return{q,o,a:o.indexOf(ans),e};}
+/* ---- Maths ---- */
+const MATH={
+percent:["प्रतिशत",r=>{const p=r.pick([5,10,15,20,25,30,35,40,45,60,75]),n=r.int(4,60)*20,a=n*p/100;return r.pick([
+ ()=>[`${n} का ${p}% कितना होगा?`,a,[a+n/20,a*2,n-a],`${n} × ${p} ÷ 100 = ${a}`],
+ ()=>[`${a}, ${n} का कितना प्रतिशत है?`,p,[p+5,p*2,100-p],`${a} × 100 ÷ ${n} = ${p}%`,"%"],
+ ()=>[`किसी संख्या का ${p}% ${a} है। वह संख्या क्या है?`,n,[n+20,n-20,n*2],`${a} × 100 ÷ ${p} = ${n}`]])();}],
+percentchange:["प्रतिशत",r=>{const p=r.pick([10,20,25,40,50]),a=r.int(4,40)*20,up=r.pick([true,false]),b=up?a+a*p/100:a-a*p/100;return[`किसी वस्तु का मूल्य ₹${a} से ${up?"बढ़कर":"घटकर"} ₹${b} हो गया। मूल्य में कितने प्रतिशत की ${up?"वृद्धि":"कमी"} हुई?`,p,[p+5,p*2,p-5],`अंतर ${Math.abs(b-a)}; ${Math.abs(b-a)} × 100 ÷ ${a} = ${p}%`,"%"];}],
+election:["प्रतिशत",r=>{const w=r.pick([52,54,55,56,58,60,62,65]),t=r.int(10,90)*100,m=t*(2*w-100)/100;return[`दो उम्मीदवारों के चुनाव में विजेता को ${w}% मत मिले और वह ${m} मतों से जीता। कुल वैध मत कितने थे?`,t,[t+500,t*2,t-300],`मतों का अंतर ${w} − ${100-w} = ${2*w-100}%; ${m} × 100 ÷ ${2*w-100} = ${t}`];}],
+profit:["लाभ और हानि",r=>{const c=r.int(2,40)*100,p=r.pick([10,15,20,25,30,40]),g=c*p/100;return r.pick([
+ ()=>[`₹${c} में खरीदी वस्तु ${p}% लाभ पर बेची गई। विक्रय मूल्य क्या है?`,c+g,[c-g,c+p,c+g+50],`लाभ ${c} × ${p}% = ${g}; ${c} + ${g} = ${c+g}`],
+ ()=>[`₹${c} में खरीदी वस्तु ₹${c-g} में बेची गई। हानि प्रतिशत क्या है?`,p,[p+5,p*2,p+2],`हानि ${g}; ${g} × 100 ÷ ${c} = ${p}%`,"%"],
+ ()=>[`एक वस्तु ₹${c+g} में बेचने पर ${p}% लाभ होता है। क्रय मूल्य क्या है?`,c,[c+g/2,c-g,c+100],`${c+g} × 100 ÷ ${100+p} = ${c}`]])();}],
+discount:["बट्टा (छूट)",r=>{const m=r.int(3,40)*100,d=r.pick([5,10,15,20,25,30]),s=m-m*d/100;return r.pick([
+ ()=>[`₹${m} अंकित मूल्य की वस्तु पर ${d}% छूट है। विक्रय मूल्य क्या है?`,s,[m*d/100,m-d,s+50],`छूट ${m*d/100}; ${m} − ${m*d/100} = ${s}`],
+ ()=>[`₹${m} अंकित मूल्य की वस्तु ₹${s} में बेची गई। छूट का प्रतिशत क्या है?`,d,[d+5,d*2,d+3],`छूट ${m-s}; ${m-s} × 100 ÷ ${m} = ${d}%`,"%"]])();}],
+twodiscount:["बट्टा (छूट)",r=>{const [a,b]=r.pick([[10,20],[20,10],[20,20],[10,10],[30,10],[20,30],[40,10],[50,10],[25,20],[30,20],[40,20],[10,50]]),x=a+b-a*b/100;return[`${a}% और ${b}% की दो क्रमिक छूट किस एक छूट के बराबर हैं?`,x,[a+b,x+3,x-2],`a + b − ab/100 = ${a} + ${b} − ${a*b/100} = ${x}%`,"%"];}],
+si:["साधारण ब्याज",r=>{const p=r.int(2,40)*500,R=r.pick([4,5,6,8,10,12]),t=r.int(2,6),i=p*R*t/100;return r.pick([
+ ()=>[`₹${p} पर ${R}% वार्षिक दर से ${t} वर्ष का साधारण ब्याज क्या होगा?`,i,[i/t,i+p*R/100,i*2],`${p} × ${R} × ${t} ÷ 100 = ${i}`],
+ ()=>[`₹${p} पर ${t} वर्ष का साधारण ब्याज ₹${i} है। वार्षिक दर क्या है?`,R,[R+1,R+2,R*2],`${i} × 100 ÷ (${p} × ${t}) = ${R}%`,"%"],
+ ()=>[`₹${p} पर ${R}% वार्षिक साधारण ब्याज से कितने वर्ष में ब्याज ₹${i} होगा?`,t,[t+1,t+2,t*2],`${i} × 100 ÷ (${p} × ${R}) = ${t} वर्ष`," वर्ष"]])();}],
+ci:["चक्रवृद्धि ब्याज",r=>{const R=r.pick([5,10,20]),p=r.int(1,20)*400,c=p*R*2/100+p*R*R/10000;return r.pick([
+ ()=>[`₹${p} पर ${R}% वार्षिक दर से 2 वर्ष का चक्रवृद्धि ब्याज (वार्षिक संयोजन) क्या होगा?`,c,[p*R*2/100,c+p/100,c*2],`2 साल का साधारण ब्याज ${p*R*2/100} + पहले साल के ब्याज का ब्याज ${p*R*R/10000} = ${c}`],
+ ()=>[`₹${p} पर ${R}% वार्षिक दर से 2 वर्ष के चक्रवृद्धि और साधारण ब्याज का अंतर क्या है?`,p*R*R/10000,[p*R/100,p*R*R/5000,p*R*R/10000+5],`अंतर = P × (R/100)² = ${p*R*R/10000}`]])();}],
+average:["औसत",r=>{const n=r.int(4,9),a=r.int(15,60),x=a+(n+1)*r.int(1,4),b=(n*a+x)/(n+1);return r.pick([
+ ()=>[`${n} संख्याओं का औसत ${a} है। ${x} को जोड़ने पर ${n+1} संख्याओं का औसत क्या होगा?`,b,[b+1,b-1,b+2],`(${n} × ${a} + ${x}) ÷ ${n+1} = ${n*a+x} ÷ ${n+1} = ${b}`],
+ ()=>[`${n} संख्याओं का औसत ${a} है। उनका योग क्या है?`,n*a,[n*a+n,n*a-a,n*a+a],`योग = औसत × संख्या = ${a} × ${n} = ${n*a}`],
+ ()=>{const m=r.int(8,60);return[`पहली ${m} सम प्राकृतिक संख्याओं का औसत क्या है?`,m+1,[m,m+2,2*m],`पहली n सम संख्याओं का औसत = n + 1 = ${m+1}`];}])();}],
+ratio:["अनुपात",r=>{const [x,y]=r.pick([[2,3],[3,5],[3,4],[2,5],[4,5],[5,7],[3,7],[4,7]]),k=r.int(12,150);return r.pick([
+ ()=>[`₹${(x+y)*k} को A और B में ${x}:${y} में बाँटा गया। B को कितने रुपये मिले?`,y*k,[x*k,y*k+k,k],`एक हिस्सा ${(x+y)*k} ÷ ${x+y} = ${k}; B = ${y} × ${k} = ${y*k}`],
+ ()=>[`दो संख्याओं का अनुपात ${x}:${y} और अंतर ${(y-x)*k} है। बड़ी संख्या क्या है?`,y*k,[x*k,(x+y)*k,y*k+k],`${y-x} हिस्से = ${(y-x)*k}, एक हिस्सा ${k}; ${y} × ${k} = ${y*k}`],
+ ()=>{const c=r.int(2,9);return[`${x*c} : ${y*c} :: ${x*k} : ?`,y*k,[x*k+y,y*k+k,(x+y)*k],`${x*c}:${y*c} = ${x}:${y}, इसलिए ${x*k} ÷ ${x} × ${y} = ${y*k}`];}])();}],
+work:["समय और कार्य",r=>{const [a,b]=r.pick([[12,24],[10,15],[20,30],[6,12],[15,30],[12,36],[9,18],[40,60],[21,42],[30,45],[24,48],[30,60],[14,35],[18,36],[36,45]]),t=a*b/(a+b);return r.pick([
+ ()=>[`A एक काम ${a} दिन में और B ${b} दिन में करता है। दोनों मिलकर कितने दिन में करेंगे?`,t,[(a+b)/2,b-a,t+2],`${a} × ${b} ÷ (${a} + ${b}) = ${t} दिन`," दिन"],
+ ()=>[`A और B मिलकर काम ${t} दिन में करते हैं, A अकेला ${a} दिन में। B अकेला कितने दिन में करेगा?`,b,[b-t,a+t,b+5],`${a} × ${t} ÷ (${a} − ${t}) = ${b} दिन`," दिन"]])();}],
+menwork:["समय और कार्य",r=>{const m=r.int(3,15)*2,d=r.int(3,12)*2,f=r.pick([2,3]),n=m*f;if(m*d%n)return MATH.menwork[1](r);return[`${m} आदमी एक काम ${d} दिन में करते हैं। ${n} आदमी वही काम कितने दिन में करेंगे?`,m*d/n,[d*f,m*d/n+2,d-1],`${m} × ${d} = ${m*d}; ÷ ${n} = ${m*d/n} दिन`," दिन"];}],
+pipe:["नल और टंकी",r=>{const [a,b]=r.pick([[10,15],[12,20],[6,10],[8,12],[15,20],[20,30],[10,30],[12,18],[4,6],[18,24],[24,30]]),t=a*b/(b-a);return[`एक नल टंकी को ${a} घंटे में भरता है और दूसरा उसे ${b} घंटे में खाली करता है। दोनों खुले हों तो खाली टंकी कितने घंटे में भरेगी?`,t,[a+b,b-a,t+5],`${a} × ${b} ÷ (${b} − ${a}) = ${t} घंटे`," घंटे"];}],
+train:["चाल, समय और दूरी",r=>{const v=r.pick([36,54,72,90,108]),m=v*5/18,t=r.int(6,24),L=m*t;return r.pick([
+ ()=>[`${L} मीटर लंबी ट्रेन ${v} किमी/घंटा से एक खंभे को कितने सेकंड में पार करेगी?`,t,[t+3,t-2,t*2],`${v} × 5/18 = ${m} मी/से; ${L} ÷ ${m} = ${t}`," सेकंड"],
+ ()=>{const k=r.int(5,20);return[`${L} मीटर लंबी ट्रेन ${v} किमी/घंटा से ${m*k} मीटर लंबे प्लेटफॉर्म को कितने सेकंड में पार करेगी?`,t+k,[t,k,t+k+4],`(${L} + ${m*k}) ÷ ${m} = ${t+k}`," सेकंड"];},
+ ()=>[`${L} मीटर लंबी ट्रेन खंभे को ${t} सेकंड में पार करती है। उसकी चाल कितनी है?`,v,[m,v+18,v-9],`${L} ÷ ${t} = ${m} मी/से; × 18/5 = ${v}`," किमी/घंटा"]])();}],
+speed:["चाल, समय और दूरी",r=>{const [a,b]=r.pick([[40,60],[30,60],[60,90],[20,30],[24,40],[30,70],[45,90],[50,75],[36,45],[60,84]]),h=2*a*b/(a+b),s=r.int(6,16)*5,t=r.int(2,9);return r.pick([
+ ()=>[`एक व्यक्ति ${a} किमी/घंटा से जाता है और उसी रास्ते ${b} किमी/घंटा से लौटता है। पूरी यात्रा की औसत चाल क्या है?`,h,[(a+b)/2,h+4,h-3],`2ab ÷ (a + b) = 2 × ${a} × ${b} ÷ ${a+b} = ${h}`," किमी/घंटा"],
+ ()=>[`एक कार ${s} किमी/घंटा की चाल से ${t} घंटे में कितनी दूरी तय करेगी?`,s*t,[s*(t+1),s*t-s/5,s+t],`दूरी = चाल × समय = ${s} × ${t} = ${s*t}`," किमी"]])();}],
+boat:["नाव और धारा",r=>{const u=r.int(6,20),s=r.int(1,5);return r.pick([
+ ()=>[`नाव की धारा की दिशा में चाल ${u+s} किमी/घंटा और विपरीत दिशा में ${u-s} किमी/घंटा है। शांत जल में नाव की चाल क्या है?`,u,[s,u+s,u+1],`(${u+s} + ${u-s}) ÷ 2 = ${u}`," किमी/घंटा"],
+ ()=>{const t=r.int(2,5);return[`शांत जल में नाव की चाल ${u} और धारा की चाल ${s} किमी/घंटा है। धारा की दिशा में ${t} घंटे में नाव कितनी दूर जाएगी?`,(u+s)*t,[(u-s)*t,u*t,(u+s)*t+t],`(${u} + ${s}) × ${t} = ${(u+s)*t}`," किमी"];}])();}],
+lcmhcf:["LCM और HCF",r=>{const h=r.int(2,12),[x,y]=r.pick([[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[4,7],[5,7],[3,7]]),a=h*x,b=h*y,l=h*x*y;return r.pick([
+ ()=>[`${a} और ${b} का लघुत्तम समापवर्त्य (LCM) क्या है?`,l,[a*b===l?l*2:a*b,h===1?l+1:h,l+a],`HCF ${h}; ${a} × ${b} ÷ ${h} = ${l}`],
+ ()=>[`${a} और ${b} का महत्तम समापवर्तक (HCF) क्या है?`,h,[l,h*2,h+1],`${a} = ${h} × ${x}, ${b} = ${h} × ${y}`],
+ ()=>[`दो संख्याओं का HCF ${h} और LCM ${l} है। एक संख्या ${a} हो तो दूसरी क्या है?`,b,[a+h,l/x+h,l-a],`HCF × LCM = दोनों का गुणनफल; ${h} × ${l} ÷ ${a} = ${b}`]])();}],
+bodmas:["सरलीकरण",r=>{const a=r.int(6,25),b=r.int(3,12),c=r.int(20,150),d=r.int(2,9),k=r.int(3,15);return r.pick([
+ ()=>{const v=a*b+c-k;return[`${a} × ${b} + ${c} − ${d*k} ÷ ${d} = ?`,v,[a*b+c,v+d,v+10],`पहले × और ÷: ${a*b} + ${c} − ${k} = ${v}`];},
+ ()=>{const v=(a+b)*d-k;return[`(${a} + ${b}) × ${d} − ${k} = ?`,v,[a+b*d-k,v+k,v+10],`पहले कोष्ठक: ${a+b} × ${d} = ${(a+b)*d}; − ${k} = ${v}`];}])();}],
+square:["वर्ग और वर्गमूल",r=>{const n=r.int(12,45);return r.pick([
+ ()=>[`√${n*n} का मान क्या है?`,n,[n+2,n-2,n+10],`${n} × ${n} = ${n*n}`],
+ ()=>[`${n} का वर्ग क्या है?`,n*n,[n*n+10,n*n-20,n*(n+1)],`${n} × ${n} = ${n*n}`],
+ ()=>{const c=r.int(5,15);return[`${c*c*c} का घनमूल क्या है?`,c,[c+1,c+2,c-1],`${c} × ${c} × ${c} = ${c*c*c}`];}])();}],
+area:["क्षेत्रफल और परिमाप",r=>{const l=r.int(8,40),b=r.int(4,l-2),s=r.int(6,35),k=r.int(1,6)*7;return r.pick([
+ ()=>[`${l} मीटर लंबे और ${b} मीटर चौड़े आयत का क्षेत्रफल क्या है?`,l*b,[2*(l+b),l*b+l,l+b],`${l} × ${b} = ${l*b}`," वर्ग मीटर"],
+ ()=>[`${l} मीटर लंबे और ${b} मीटर चौड़े आयत का परिमाप क्या है?`,2*(l+b),[l*b,l+b,2*(l+b)+4],`2 × (${l} + ${b}) = ${2*(l+b)}`," मीटर"],
+ ()=>[`एक वर्ग का परिमाप ${4*s} सेमी है। उसका क्षेत्रफल क्या है?`,s*s,[4*s,s*s+s,2*s*s],`भुजा ${4*s} ÷ 4 = ${s}; ${s}² = ${s*s}`," वर्ग सेमी"],
+ ()=>[`${k} सेमी त्रिज्या वाले वृत्त का क्षेत्रफल क्या है? (π = 22/7)`,22*k*k/7,[44*k/7,44*k*k/7,22*k*k/7+22],`22/7 × ${k} × ${k} = ${22*k*k/7}`," वर्ग सेमी"],
+ ()=>[`${k} सेमी त्रिज्या वाले वृत्त की परिधि क्या है? (π = 22/7)`,44*k/7,[22*k*k/7===44*k/7?44*k/7+11:22*k*k/7,22*k/7,44*k/7+4],`2 × 22/7 × ${k} = ${44*k/7}`," सेमी"]])();}],
+volume:["आयतन",r=>{const a=r.int(3,15),l=r.int(6,20),b=r.int(3,12),h=r.int(2,10);return r.pick([
+ ()=>[`${a} सेमी भुजा वाले घन का आयतन क्या है?`,a**3,[6*a*a===a**3?a**3+a:6*a*a,a*a,a**3+a],`${a}³ = ${a**3}`," घन सेमी"],
+ ()=>[`${a} सेमी भुजा वाले घन का संपूर्ण पृष्ठीय क्षेत्रफल क्या है?`,6*a*a,[a**3===6*a*a?6*a*a+a:a**3,4*a*a,6*a],`6 × ${a}² = ${6*a*a}`," वर्ग सेमी"],
+ ()=>[`${l} × ${b} × ${h} सेमी के घनाभ का आयतन क्या है?`,l*b*h,[2*(l*b+b*h+h*l),l*b*h+l,l*b+h],`${l} × ${b} × ${h} = ${l*b*h}`," घन सेमी"]])();}],
+number:["संख्या पद्धति",r=>{const d=r.int(6,19),q=r.int(12,60),m=r.int(1,d-1),n=r.int(10,50);return r.pick([
+ ()=>[`${d*q+m} को ${d} से भाग देने पर शेषफल क्या होगा?`,m,[m+1,d-m===m?m+2:d-m,m+3],`${d} × ${q} = ${d*q}; ${d*q+m} − ${d*q} = ${m}`],
+ ()=>[`1 से ${n} तक की प्राकृतिक संख्याओं का योग क्या है?`,n*(n+1)/2,[n*(n-1)/2,n*(n+1),n*n],`n(n + 1) ÷ 2 = ${n} × ${n+1} ÷ 2 = ${n*(n+1)/2}`],
+ ()=>[`दो संख्याओं का योग ${2*q+d} और अंतर ${d} है। बड़ी संख्या क्या है?`,q+d,[q,q+d+2,2*q],`(${2*q+d} + ${d}) ÷ 2 = ${q+d}`]])();}],
+partner:["साझेदारी",r=>{const [x,y]=r.pick([[2,3],[3,4],[3,5],[4,5],[5,6],[1,2],[1,3],[2,5]]),c=r.int(2,12)*1000,k=r.int(5,60)*20;return[`A ने ₹${x*c} और B ने ₹${y*c} एक साल के लिए लगाए। कुल लाभ ₹${(x+y)*k} में A का हिस्सा कितना है?`,x*k,[y*k,x*k+k,(x+y)*k/2],`अनुपात ${x}:${y}; ${(x+y)*k} × ${x}/${x+y} = ${x*k}`];}],
+age:["आयु संबंधी प्रश्न",r=>{const s=r.int(6,18),k=r.pick([3,4]),y=r.int(3,9);return[`पिता की आयु पुत्र की आयु की ${k} गुनी है और दोनों की आयु का योग ${s*(k+1)} वर्ष है। ${y} वर्ष बाद पुत्र की आयु क्या होगी?`,s+y,[s,s*k+y,s+y+2],`पुत्र ${s*(k+1)} ÷ ${k+1} = ${s}; ${y} वर्ष बाद ${s+y}`," वर्ष"];}]
+};
+/* ---- Reasoning ---- */
+const L=n=>String.fromCharCode(65+((n-1)%26+26)%26),P=c=>c.charCodeAt(0)-64;
+const WORDS="CAT DOG SUN PEN BOOK TREE MILK RAIN FISH BALL STAR LAMP DESK ROSE BAG CUP BUS MAP KING GOLD SHIP HAND BIRD DOOR NOTE FARM WIND COLD RAIL ROAD BANK TEAM GAME PARK".split(" ");
+const DIRS=["उत्तर","पूर्व","दक्षिण","पश्चिम"],DAYS=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+/* word analogies: every pair of a row has the same relation */
+const PAIRS=[["राजधानी",["भारत","नई दिल्ली"],["जापान","टोक्यो"],["नेपाल","काठमांडू"],["फ़्रांस","पेरिस"],["रूस","मॉस्को"],["बांग्लादेश","ढाका"],["चीन","बीजिंग"]],
+["बच्चा",["गाय","बछड़ा"],["कुत्ता","पिल्ला"],["शेर","शावक"],["बकरी","मेमना"],["मुर्गी","चूज़ा"]],
+["काम करने की जगह",["डॉक्टर","अस्पताल"],["शिक्षक","विद्यालय"],["वकील","न्यायालय"],["रसोइया","रसोई"],["किसान","खेत"]],
+["औज़ार",["दर्ज़ी","सुई"],["लेखक","कलम"],["लकड़हारा","कुल्हाड़ी"],["चित्रकार","कूची"],["नाई","कैंची"]],
+["मापने का यंत्र",["तापमान","थर्मामीटर"],["वायुदाब","बैरोमीटर"],["भूकंप","सीस्मोग्राफ"],["धारा","अमीटर"],["दूध की शुद्धता","लैक्टोमीटर"]],
+["विलोम",["दिन","रात"],["गर्म","ठंडा"],["ऊपर","नीचे"],["लाभ","हानि"],["जीत","हार"],["मित्र","शत्रु"]]];
+const ODDS=[["फल",["आम","केला","सेब","अमरूद","अंगूर"],["आलू","गोभी","पालक"]],["ग्रह",["मंगल","शुक्र","बुध","शनि","बृहस्पति"],["चंद्रमा","सूर्य"]],["धातु",["लोहा","ताँबा","सोना","चाँदी","एल्युमिनियम"],["हीरा","कोयला"]],
+["स्तनधारी",["गाय","शेर","व्हेल","चमगादड़","हाथी"],["मगरमच्छ","कौआ","मेंढक"]],["नदी",["गंगा","यमुना","गोदावरी","कावेरी","नर्मदा"],["हिमालय","चिल्का"]],["राज्य",["बिहार","केरल","पंजाब","असम","गुजरात"],["पटना","जयपुर","लखनऊ"]],
+["इनपुट डिवाइस",["माउस","कीबोर्ड","स्कैनर","जॉयस्टिक"],["प्रिंटर","स्पीकर"]],["30 दिन वाला महीना",["अप्रैल","जून","सितंबर","नवंबर"],["जुलाई","मार्च","अगस्त"]],["तार वाला वाद्य यंत्र",["सितार","वीणा","सरोद","गिटार"],["तबला","बाँसुरी"]],["खेल जिसमें गेंद लगती है",["क्रिकेट","फ़ुटबॉल","हॉकी","टेनिस"],["शतरंज","कुश्ती"]]];
+/* relation of the first person to the second, worked out by hand */
+const BLOOD=[["A, B का पिता है और B, C की माता है। A, C का क्या है?","नाना",["दादा","पिता","मामा"],"माता का पिता = नाना"],["A, B का भाई है और B, C का पिता है। A, C का क्या है?","चाचा/ताऊ",["मामा","दादा","भाई"],"पिता का भाई"],
+["A, B की बहन है और B, C की माता है। A, C की क्या है?","मौसी",["बुआ","नानी","चाची"],"माता की बहन = मौसी"],["A, B की बहन है और B, C का पिता है। A, C की क्या है?","बुआ",["मौसी","चाची","दादी"],"पिता की बहन = बुआ"],
+["A, B का भाई है और B, C की माता है। A, C का क्या है?","मामा",["चाचा","नाना","मौसा"],"माता का भाई = मामा"],["A, B की माता है और B, C का पिता है। A, C की क्या है?","दादी",["नानी","बुआ","माता"],"पिता की माता = दादी"],
+["A, B की माता है और B, C की माता है। A, C की क्या है?","नानी",["दादी","मौसी","बुआ"],"माता की माता = नानी"],["A, B का पुत्र है और B, C का पुत्र है। A, C का क्या है?","पोता",["पुत्र","भतीजा","नाती"],"पुत्र का पुत्र = पोता"],
+["एक पुरुष की ओर इशारा करके सीमा ने कहा, 'इनकी माता मेरी माता की इकलौती पुत्री हैं।' सीमा उस पुरुष की क्या है?","माता",["बहन","मौसी","पुत्री"],"माता की इकलौती पुत्री स्वयं सीमा है"],["एक फ़ोटो की ओर इशारा करके राम ने कहा, 'यह मेरे पिता के इकलौते पुत्र का पुत्र है।' फ़ोटो में राम का कौन है?","पुत्र",["भाई","भतीजा","पिता"],"पिता का इकलौता पुत्र स्वयं राम है"],
+["A की पत्नी B है और B का भाई C है। C, A का क्या है?","साला",["जीजा","भाई","देवर"],"पत्नी का भाई = साला"],["A, B का पति है और C, B की बहन है। C, A की क्या है?","साली",["भाभी","ननद","बहन"],"पत्नी की बहन = साली"]];
+/* syllogisms: which conclusions follow */
+const SETS=[["कुत्ते","जानवर","जीव"],["गुलाब","फूल","पौधे"],["कलम","पेंसिल","किताबें"],["लड़के","खिलाड़ी","छात्र"],["कुर्सियाँ","मेज़ें","लकड़ियाँ"],["तोते","पक्षी","प्राणी"]];
+const SYL=[["सभी {a} {b} हैं।","सभी {b} {c} हैं।","सभी {a} {c} हैं।","सभी {c} {a} हैं।",0],["सभी {a} {b} हैं।","कोई {b} {c} नहीं है।","सभी {a} {c} हैं।","कोई {a} {c} नहीं है।",1],["सभी {a} {b} हैं।","सभी {b} {c} हैं।","कुछ {c} {a} हैं।","सभी {a} {c} हैं।",2],["कुछ {a} {b} हैं।","कुछ {b} {c} हैं।","सभी {a} {c} हैं।","सभी {c} {a} हैं।",3],["कुछ {a} {b} हैं।","सभी {b} {c} हैं।","कुछ {a} {c} हैं।","सभी {a} {c} हैं।",0],["सभी {a} {b} हैं।","कुछ {a} {c} हैं।","कोई {b} {c} नहीं है।","कुछ {b} {c} हैं।",1]];
+const REASONING={
+series:["संख्या श्रृंखला",r=>{const a=r.int(2,25),d=r.int(3,14),k=r.int(1,4),m=r.pick([2,3]),s=[],w=r.int(0,5);let why;for(let i=0;i<6;i++)s.push(w===0?a+d*i:w===1?(a%5+2)*m**i:w===2?(a%8+2+i)**2:w===3?a+k*i*(i+1)/2:w===4?(a%4+1+i)**3:(a%6+2+i)**2+1);
+why=[`हर बार ${d} जुड़ता है`,`हर बार ${m} से गुणा`,"लगातार संख्याओं के वर्ग",`अंतर ${k}, ${2*k}, ${3*k}, ${4*k}, ${5*k}`,"लगातार संख्याओं के घन","लगातार वर्ग + 1"][w];const x=s[5],g=x-s[4];return[`श्रृंखला में ? की जगह क्या आएगा? ${s.slice(0,5).join(", ")}, ?`,x,[x+Math.max(1,Math.round(g/5)),x-Math.max(1,Math.round(g/4)),x+Math.max(3,Math.round(g/3))],`${why}, अगली संख्या ${x}`];}],
+letters:["अक्षर श्रृंखला",r=>{const st=r.int(2,5),a=r.int(1,26-st*4),back=r.pick([true,false]);let n=[0,1,2,3,4].map(i=>a+st*i);if(back)n=n.reverse();const x=n[4];return[`श्रृंखला पूरी करें: ${n.slice(0,4).map(L).join(", ")}, ?`,L(x),[L(x+1),L(x-1),L(x+2)],`हर अक्षर ${st} स्थान ${back?"पीछे":"आगे"}, इसलिए ${L(x)}`];}],
+pairs:["अक्षर श्रृंखला",r=>{const s=r.int(1,3),t=r.int(1,3),a=r.int(1,26-4*s),b=r.int(1+4*t,26),f=i=>L(a+s*i)+L(b-t*i);return[`श्रृंखला पूरी करें: ${[0,1,2,3].map(f).join(", ")}, ?`,f(4),[L(a+s*4)+L(b-t*4+1),L(a+s*4+1)+L(b-t*4),L(a+s*3)+L(b-t*4)],`पहला अक्षर +${s}, दूसरा −${t}, इसलिए ${f(4)}`];}],
+code:["कोडिंग-डिकोडिंग",r=>{const [a,b]=r.shuffle(WORDS),k=r.pick([1,2,3,-1,-2]),e=(w,j)=>[...w].map(c=>L(P(c)+j)).join("");return[`यदि ${a} को ${e(a,k)} लिखा जाता है, तो ${b} को क्या लिखा जाएगा?`,e(b,k),[e(b,k>0?k+1:k-1),e(b,-k),[...e(b,k)].reverse().join("")],`हर अक्षर ${Math.abs(k)} स्थान ${k>0?"आगे":"पीछे"}`];}],
+codeopp:["कोडिंग-डिकोडिंग",r=>{const [a,b]=r.shuffle(WORDS),e=w=>[...w].map(c=>L(27-P(c))).join(""),x=e(b);return[`यदि ${a} को ${e(a)} लिखा जाता है, तो ${b} को क्या लिखा जाएगा?`,x,[[...x].map(c=>L(P(c)+1)).join(""),[...x].map(c=>L(P(c)-1)).join(""),[...b].map(c=>L(P(c)+1)).join("")],"हर अक्षर की जगह विपरीत अक्षर (A↔Z, B↔Y; स्थानों का जोड़ 27)"];}],
+codesum:["कोडिंग-डिकोडिंग",r=>{const [a,b]=r.shuffle(WORDS),v=w=>[...w].reduce((s,c)=>s+P(c),0),x=v(b);return[`यदि A = 1, B = 2 … Z = 26 और ${a} = ${v(a)} है, तो ${b} = ?`,x,[x+1,x-2,x+3],[...b].map(c=>P(c)).join(" + ")+` = ${x}`];}],
+position:["वर्णमाला क्रम",r=>{const n=r.int(4,23);return r.pick([()=>[`अंग्रेज़ी वर्णमाला में दाएँ से ${n}वाँ अक्षर कौन-सा है?`,L(27-n),[L(n),L(26-n),L(28-n),L(29-n)],`बाएँ से 27 − ${n} = ${27-n}वाँ = ${L(27-n)}`],()=>[`अंग्रेज़ी वर्णमाला में ${L(n)} का विपरीत अक्षर कौन-सा है?`,L(27-n),[L(26-n),L(28-n),L(29-n)],`${n} + ${27-n} = 27`]])();}],
+rank:["क्रम और रैंकिंग",r=>{const a=r.int(7,25),b=r.int(7,25),n=a+b-1;return r.pick([
+ ()=>[`एक पंक्ति में रवि बाएँ से ${a}वें और दाएँ से ${b}वें स्थान पर है। पंक्ति में कुल कितने लोग हैं?`,n,[n+1,n+2,n-1],`${a} + ${b} − 1 = ${n}`],
+ ()=>[`${n} छात्रों की कक्षा में मोहन ऊपर से ${a}वें स्थान पर है। नीचे से उसका स्थान क्या है?`,b,[b-1,b+1,b+2],`${n} − ${a} + 1 = ${b}`,"वाँ"]])();}],
+facing:["दिशा ज्ञान",r=>{let d=r.int(0,3);const f=DIRS[d],t=[r.pick([1,-1]),r.pick([1,-1]),r.pick([1,-1])];for(const x of t)d=(d+x+4)%4;const g=x=>x>0?"दाएँ":"बाएँ";return[`राधा का मुँह ${f} की ओर है। वह ${g(t[0])}, फिर ${g(t[1])}, फिर ${g(t[2])} मुड़ती है। अब उसका मुँह किस दिशा में है?`,DIRS[d],DIRS.filter(x=>x!==DIRS[d]),"एक दायाँ और एक बायाँ मोड़ आपस में कट जाते हैं; बचे मोड़ से दिशा "+DIRS[d]];}],
+distance:["दिशा ज्ञान",r=>{const [a,b,c]=r.pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25],[15,20,25]]),d=r.int(0,3),t=r.pick(["दाएँ","बाएँ"]),[x,y]=r.shuffle([a,b]);return[`श्याम ${DIRS[d]} की ओर ${x} किमी चलता है, फिर ${t} मुड़कर ${y} किमी चलता है। वह शुरुआती बिंदु से कितनी दूर है?`,c,[a+b,b-a,c+2],`√(${x}² + ${y}²) = √${c*c} = ${c}`," किमी"];}],
+shadow:["दिशा ज्ञान",r=>r.pick([()=>["सूर्योदय के समय एक खंभे की छाया किस दिशा में पड़ेगी?","पश्चिम",["पूर्व","उत्तर","दक्षिण"],"सुबह सूर्य पूर्व में, छाया पश्चिम में"],()=>["सूर्यास्त के समय एक खंभे की छाया किस दिशा में पड़ेगी?","पूर्व",["पश्चिम","उत्तर","दक्षिण"],"शाम को सूर्य पश्चिम में, छाया पूर्व में"],()=>["सुबह सूर्योदय के बाद अमित सूर्य की ओर मुँह करके खड़ा है। उसके दाएँ हाथ पर कौन-सी दिशा है?","दक्षिण",["उत्तर","पश्चिम","पूर्व"],"पूर्व की ओर मुँह हो तो दाएँ दक्षिण, बाएँ उत्तर"]])()],
+blood:["रक्त संबंध",r=>r.pick(BLOOD)],
+analogy:["सादृश्यता",r=>{const g=r.pick(PAIRS),[p,q,...o]=r.shuffle(g.slice(1));return[`${p[0]} : ${p[1]} :: ${q[0]} : ?`,q[1],r.shuffle(o).slice(0,3).map(x=>x[1]),`संबंध: ${g[0]}`];}],
+numanalogy:["सादृश्यता",r=>{const [a,b]=r.shuffle([3,4,5,6,7,8,9,11,12]),f=r.pick([[x=>x*x,"वर्ग"],[x=>x*x+1,"वर्ग + 1"],[x=>x*x-1,"वर्ग − 1"],[x=>x*x+x,"वर्ग + वही संख्या"],[x=>x**3,"घन"]]),x=f[0](b);return[`${a} : ${f[0](a)} :: ${b} : ?`,x,[x+b,x-2,x+3],`संबंध: ${f[1]}; ${b} → ${x}`];}],
+odd:["विषम चुनें",r=>{const g=r.pick(ODDS),x=r.pick(g[2]);return["बाकी तीनों से अलग कौन है?",x,r.shuffle(g[1]).slice(0,3),`बाकी तीनों: ${g[0]}`];}],
+oddnum:["विषम चुनें",r=>{const s=r.shuffle([11,13,17,19,23,29,31,37,41,43,47,53,59]).slice(0,3),x=r.pick([21,27,33,39,51,57,63,69]);return["बाकी तीनों से अलग संख्या कौन-सी है?",String(x),s.map(String),`बाकी अभाज्य हैं, ${x} = 3 × ${x/3}`];}],
+day:["कैलेंडर",r=>{const d=r.int(0,6),n=r.int(10,99),x=DAYS[(d+n)%7];return[`यदि आज ${DAYS[d]} है, तो ${n} दिन बाद कौन-सा दिन होगा?`,x,r.shuffle(DAYS.filter(y=>y!==x)).slice(0,3),`${n} ÷ 7 का शेष ${n%7}; ${DAYS[d]} + ${n%7} = ${x}`];}],
+clock:["घड़ी",r=>{const h=r.int(1,11),m=r.pick([0,20,40]);let a=Math.abs(30*h-5.5*m);if(a>180)a=360-a;return[`${h} बजकर ${m} मिनट पर घड़ी की सुइयों के बीच का (छोटा) कोण कितना होगा?`.replace(" बजकर 0 मिनट पर"," बजे"),a,[a+10,a>20?a-10:a+20,a+30],`|30 × ${h} − 5.5 × ${m}|`+(Math.abs(30*h-5.5*m)>180?", 360 में से घटाकर":"")+` = ${a}°`,"°"];}],
+symbols:["गणितीय संक्रियाएँ",r=>{const a=r.int(4,15),b=r.int(2,9),c=r.int(3,20),d=r.int(2,6),v=a*b+c-d;return[`यदि '+' का अर्थ '×', '−' का अर्थ '+' और '×' का अर्थ '−' हो, तो ${a} + ${b} − ${c} × ${d} = ?`,v,[a+b-c*d,a*b+c+d,v+b],`${a} × ${b} + ${c} − ${d} = ${v}`];}],
+syllogism:["न्याय निगमन",r=>{const [a,b,c]=r.pick(SETS),[p,q,x,y,k]=r.pick(SYL),f=s=>s.replace("{a}",a).replace("{b}",b).replace("{c}",c),o=["केवल निष्कर्ष I सही है","केवल निष्कर्ष II सही है","I और II दोनों सही हैं","न I सही है, न II"];return[`कथन: ${f(p)} ${f(q)} निष्कर्ष: I. ${f(x)} II. ${f(y)}`,o[k],o.filter((_,i)=>i!==k),"कथनों को सच मानकर वेन आरेख बनाइए; "+o[k]];}],
+missing:["लुप्त संख्या",r=>{const f=r.pick([[(x,y)=>x*y,"पहली × दूसरी"],[(x,y)=>x+y,"पहली + दूसरी"],[(x,y)=>x*x+y,"पहली² + दूसरी"],[(x,y)=>2*x+y,"2 × पहली + दूसरी"]]),n=r.shuffle([2,3,4,5,6,7,8,9]),g=i=>`(${n[i]}, ${n[i+1]}, ${f[0](n[i],n[i+1])})`,x=f[0](n[4],n[5]);return[`? की जगह क्या आएगा? ${g(0)}, ${g(2)}, (${n[4]}, ${n[5]}, ?)`,x,[x+2,x-1,x+n[4]],`तीसरी संख्या = ${f[1]} = ${x}`];}]
+};
+const KINDS={math:MATH,reasoning:REASONING};
+/* One made question; its id carries the kind and seed, so "revise mistakes" can make it again. */
+function make(subject,kind,seed){const k=Object.prototype.hasOwnProperty.call(KINDS,subject)&&Object.prototype.hasOwnProperty.call(KINDS[subject],kind)?KINDS[subject][kind]:null;if(!k)return null;const r=rand(subject+kind+seed);return{id:`g:${subject}:${kind}:${seed}`,s:subject,t:k[0],h:"",...finish(r,k[1](r))};}
+/* n made questions: the kinds take turns, and no question repeats in the paper. */
+function made(subject,n,seed){const kinds=rand(seed+subject).shuffle(Object.keys(KINDS[subject])),out=[],seen=new Set();for(let i=0;out.length<n&&i<n*40;i++){const kind=kinds[i%kinds.length],q=make(subject,kind,`${seed}-${i}`),key=q.q+"|"+(/^बाकी तीनों/.test(q.q)?q.o[q.a]:"");if(seen.has(key))continue;seen.add(key);out.push(q);}
+const order=new Map(kinds.map((k,i)=>[k,i]));return out.sort((a,b)=>order.get(a.id.split(":")[2])-order.get(b.id.split(":")[2]));}
+/* The checked bank: {gk:[[question, right, wrong, wrong, wrong, reason], …], …} → questions with their options mixed. */
+let cache=null;
+function bank(){if(cache)return cache;const raw=root.ExamAddaPaperBank||{},out={gk:[],hindi:[],science:[],computer:[]};for(const s of Object.keys(out))for(const x of Array.isArray(raw[s])?raw[s]:[]){const id="p"+hash(x[0]).toString(36),r=rand(id),o=r.shuffle(x.slice(1,5));out[s].push({id,s,t:"",h:"",q:x[0],o,a:o.indexOf(x[1]),e:x[5]});}return cache=out;}
+function find(id){const m=/^g:(math|reasoning):([a-z]+):([\w-]{1,60})$/.exec(id);if(m)return make(m[1],m[2],m[3]);for(const l of Object.values(bank()))for(const q of l)if(q.id===id)return q;return null;}
+const exam=id=>EXAMS.find(x=>x.id===id)||null,total=x=>x.sections.reduce((n,s)=>n+Object.values(s.mix).reduce((a,b)=>a+b,0),0);
+/* How many papers have no bank question in common (at most 5). */
+function papers(x){const b=bank();let n=MAX_PAPERS;for(const s of x.sections)for(const [k,c] of Object.entries(s.mix))if(b[k])n=Math.min(n,Math.floor(b[k].length/c));return n;}
+/* Paper no (1…): {exam, no, questions}, each question with sec = its section's number. ca: approved current affairs, newest first. */
+function build(id,no,ca){const x=exam(id),b=bank();if(!x||!(no>=1&&no<=papers(x)))return null;const used=new Set(),questions=[],take=list=>list.forEach(q=>used.add(q.id));
+const order=s=>rand(`${id}-${s}`).shuffle(b[s]);
+x.sections.forEach((sec,i)=>{const list=[];for(const [s,n] of Object.entries(sec.mix)){let part;
+if(KINDS[s])part=made(s,n,`${id}-${no}`);else if(s==="ca"){part=(ca||[]).slice((no-1)*n,no*n);/* too little news yet: GK that none of this exam's papers uses, else any not in this paper */
+if(part.length<n){const mix=x.sections.reduce((m,y)=>m+(y.mix.gk||0),0),g=order("gk"),rest=g.slice(papers(x)*mix),at=rest.length?(no-1)*n%rest.length:0,spare=[...rest.slice(at),...rest.slice(0,at),...g].filter((q,j,a)=>!used.has(q.id)&&a.indexOf(q)===j);part=part.concat(spare.slice(0,n-part.length));}}
+else part=order(s).slice((no-1)*n,no*n);
+take(part);list.push(...part);}
+const mixed=Object.keys(sec.mix).length>1?rand(`${id}-${no}-${i}`).shuffle(list):list;for(const q of mixed)questions.push({...q,sec:i});});
+return{exam:x,no,questions};}
+root.SmartPapers={EXAMS,GROUPS,KINDS,make,made,bank,find,exam,total,papers,build};
+if(typeof module==="object"&&module.exports)module.exports=root.SmartPapers;
+})(typeof globalThis!=="undefined"?globalThis:this);

@@ -55,7 +55,7 @@ def check_page(path, mode):
             assert p.verification == "bmYnICLK9emGjMVNQUG8j0t86MgFR7ZJU_sR_DEc-Z4", "ownership tag missing"
         if path in ("/about/", "/hi/about/"):
             assert "mailto:" not in text, "an email address is on the About page"   # owner (20 Dec): no email
-            assert "youtube.com/@examaddahindi" in text, "public support contact (YouTube) missing"
+    assert "youtube.com" not in text, (path, "YouTube link is back")   # owner (28 Dec 2026): no YouTube links
     for src in p.scripts:
         assert src and urlsplit(urljoin(ORIGIN+path, src)).netloc == urlsplit(ORIGIN).netloc, (path, src)
     csp = headers.get("Content-Security-Policy","")

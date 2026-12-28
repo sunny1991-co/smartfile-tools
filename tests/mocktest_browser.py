@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 FIXTURE=json.loads((ROOT/'tests'/'fixtures'/'quiz-bank.json').read_text(encoding='utf-8'))
 ANSWER={q['q']:q for d in FIXTURE['days'] for q in d['questions']}
+PAPER={f[0]:f[1] for f in (l.split('|') for l in (ROOT/'data'/'paper-bank.txt').read_text(encoding='utf-8').splitlines() if not l.startswith('//')) if len(f)==6}
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'site')))
@@ -26,18 +27,22 @@ with sync_playwright() as p:
         page.on('request',lambda r:external.append(r.url) if not r.url.startswith((base,'data:','blob:')) else None)
         return ctx,page
     def answer(page,right):
-        q=page.locator('#mt-question').inner_text();a=ANSWER[q]['a']
+        q=page.locator('#mt-question').inner_text()
+        # By subject also asks the exam papers' own questions (data/paper-bank.txt).
+        a=ANSWER[q]['a'] if q in ANSWER else [x.split(') ',1)[1] for x in page.locator('.mt-option').all_inner_texts()].index(PAPER[q])
         page.locator('.mt-option').nth(a if right else (a+1)%4).click()
 
     # Empty bank (no approved quiz yet): no test can start.
     ctx,page=context(False)
     page.goto(base+'/tools/mock-test/')
+    page.locator('[data-mtmode=today]').click()
     expect(page.locator('#mt-info')).to_contain_text('Questions are coming soon')
     expect(page.locator('#mt-start')).to_be_disabled()
     ctx.close()
 
     ctx,page=context()
     page.goto(base+'/tools/mock-test/')
+    page.locator('[data-mtmode=today]').click()
     expect(page.locator('#mt-info')).to_have_text('26 questions of 19 Dec 2026, all subjects.')
     assert not page.locator('#mt-lesson').is_hidden()  # today's topic facts
     assert page.locator('#mt-lesson-list ol').count()==5
@@ -119,6 +124,7 @@ with sync_playwright() as p:
     ctx,page=context()
     page.goto(base+'/hi/tools/mock-test/')
     assert page.locator('html').get_attribute('lang')=='hi'
+    page.locator('[data-mtmode=today]').click()
     expect(page.locator('#mt-info')).to_have_text('19 दिसंबर 2026 के 26 सवाल, सभी विषय।')
     page.locator('#mt-start').click();answer(page,True)
     page.locator('button[type=submit]').click()
@@ -128,6 +134,36 @@ with sync_playwright() as p:
     page.screenshot(path=str(shots/'hindi-mock-test-result.png'),full_page=True)
     ctx.close()
     print('PASS Hindi mock test')
+    # Full exam papers: the page opens on them, with each exam's own pattern, clock and marking.
+    ctx,page=context();page.clock.install()
+    page.on('dialog',lambda d:d.accept())
+    page.goto(base+'/hi/tools/mock-test/')
+    expect(page.locator('#mt-exam option')).to_have_count(9)
+    expect(page.locator('#mt-pattern')).to_contain_text('100 सवाल, 100 अंक')
+    expect(page.locator('#mt-pattern')).to_contain_text('हाँ, हर गलत जवाब पर −1/3')
+    assert page.locator('#mt-neg').is_hidden() and page.locator('#mt-time').is_hidden() and page.locator('#mt-count').is_hidden()
+    page.locator('#mt-exam').select_option('up-police-constable')
+    expect(page.locator('#mt-pattern')).to_contain_text('150 सवाल, 300 अंक')
+    expect(page.locator('#mt-pattern')).to_contain_text('नहीं है')
+    page.screenshot(path=str(shots/'hindi-exam-pattern.png'),full_page=True)
+    page.locator('#mt-paper').select_option('2');page.locator('#mt-start').click()
+    expect(page.locator('#mt-pos')).to_contain_text('सवाल 1/150')
+    expect(page.locator('#mt-timer')).to_contain_text('बचा समय 120:00')
+    page.locator('.mt-option').first.click()
+    page.locator('#mt-sections button').nth(1).click();expect(page.locator('#mt-pos')).to_contain_text('सवाल 39/150 · सामान्य हिंदी')
+    page.screenshot(path=str(shots/'hindi-exam-paper.png'),full_page=True)
+    page.clock.run_for(120*60*1000+1000)
+    expect(page.locator('#mt-timer')).to_have_text('समय पूरा। परिणाम नीचे है।')
+    assert '/ 300' in page.locator('#mt-result').inner_text()
+    assert page.locator('#mt-secs tr').count()==4 and page.locator('#mt-review li').count()==150
+    page.locator('[data-mtmode=wrong]').click();expect(page.locator('#mt-info')).to_contain_text('दोहराने के लिए')
+    n=int(re.search(r'लिए (\d+)',page.locator('#mt-info').inner_text()).group(1));assert n>=149,n
+    page.locator('[data-mtmode=subject]').click();page.locator('#mt-subject').select_option('hindi')
+    expect(page.locator('#mt-info')).to_contain_text('सवाल उपलब्ध')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.locator('a[href*="youtube.com"]').count()==0
+    ctx.close()
+    print('PASS exam papers: pattern, sections, 2 hour clock, marks out of 300, revise and Hindi by subject')
     assert not errors,errors;assert not external,external
     browser.close()
 server.shutdown()
