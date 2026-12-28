@@ -2,19 +2,26 @@
 const assert=require('node:assert/strict');
 const COURSES=require('../site/assets/courses.js');
 const {LESSONS,spoken,shown}=require('../site/assets/lessons.js');
+LESSONS.push(...require('../scripts/chapters.cjs').build());
 assert.equal(new Set(LESSONS.map(l=>l.id)).size,LESSONS.length);let lines=0,asked=0;
 const listed=new Set();for(const c of COURSES){const ids=c.subjects.flatMap(s=>s.chapters.map(k=>k[0]));assert.equal(new Set(ids).size,ids.length,c.id);ids.forEach(i=>listed.add(i));for(const s of c.subjects)assert(s.name.length===2&&s.chapters.every(k=>k.length===2&&k[1]));}
 for(const l of LESSONS)assert(listed.has(l.id),l.id+' is in no course');
 for(const l of LESSONS){
  assert.match(l.id,/^[a-z-]+$/);for(const k of ['name','en','subject','icon','trick'])assert(l[k],l.id+' '+k);
- assert.equal(l.parts.length,6,l.id);assert(l.points.length>=5);assert.equal(l.quiz.length,5);
+ const own=!!l.parts[0].art;assert.equal(l.parts.length,own?6:4,l.id);if(own)assert(l.points.length>=5);assert.equal(l.quiz.length,own?5:3,l.id);
  for(const p of l.parts){
-  assert(p.title&&!/["<>&]/.test(p.title));const art=p.art();assert(!/undefined|NaN|style=|<script/.test(art),p.title);
+  assert(p.title&&!/["<>&]/.test(p.title));if(p.board){const items=p.board.slice(2).split(p.board[0]==='f'?'>':';');assert(items.length<=8&&items.every(x=>x.trim()),l.id+' '+p.title);if(p.board[0]==='r')for(const x of items)assert(/^(\S|.+?\S)=\S/.test(x.trim()),l.id+': '+x);}
+  const art=p.art?p.art():'';assert(!/undefined|NaN|style=|<script/.test(art),p.title);
   // Every opened tag is closed.
   let depth=0;for(const [,close,self] of art.matchAll(/<(\/?)[a-z]+[^>]*?(\/?)>/g)){if(close)depth--;else if(!self)depth++;assert(depth>=0);}assert.equal(depth,0,p.title);
-  assert.equal(p.lines.length,4,p.title);
-  for(const t of p.lines){lines++;const s=spoken(t);assert(!/[\[\]|]/.test(shown(t)+s),t);assert(!/[=×÷→\/%–−+₹]|\b\d{4}\b/.test(s),'not speakable: '+s);assert(s.length<=130,'too long for one breath: '+s);assert(/[।?!]$/.test(t),t);}
+  assert.equal(p.lines.length,p.art?4:3,l.id+' '+p.title);
+  for(const t of p.lines){lines++;const s=spoken(t);assert(!/[\[\]|]/.test(shown(t)+s),t);assert(!/[=×÷→\/%–−+₹]|\b1[1-9]\d\d\b/.test(s),'not speakable: '+s);assert(s.length<=130,'too long for one breath: '+s);assert(/[।?!]$/.test(t),t);}
  }
  for(const q of l.quiz){asked++;assert.equal(q.length,6,q[0]);assert(q.every(Boolean));assert.equal(new Set(q.slice(1,5)).size,4,q[0]);}
 }
+// "Ask the teacher": real questions, in Hindi and in Roman letters, open the right chapter; nonsense gets no answer.
+const T=require('../site/assets/teacher.js');
+for(const [q,id] of [['संधि क्या है','sandhi'],['sandhi kya hai','sandhi'],['samas kise kahte hain','samas'],['ताजमहल किसने बनवाया','mughal'],['taj mahal kisne banvaya','mughal'],['विटामिन C की कमी से क्या होता है','diseases'],['vitamin ki kami','diseases'],['malaria kaise hota hai','diseases'],['औसत कैसे निकालें','average'],['RAM kya hai','computer-memory'],['computer kya hai','computer-intro'],['कुतुब मीनार किसने बनवाई','delhi-sultanate'],['संविधान कब लागू हुआ','constitution'],['photosynthesis','plant-food'],['पानी के पर्यायवाची','paryayvachi'],['dandi march kab hua','freedom-struggle'],['lal kila kisne banaya','mughal'],['byaj kaise nikale','interest']]){const a=T.answer(q,LESSONS);assert(a&&a.lessons[0].id===id,q+' → '+(a?a.lessons.map(l=>l.id)+' '+a.part.title:'none'));}
+for(const q of ['क्या है','zxqv blorp','बिरयानी बनाने की विधि'])assert.equal(T.answer(q,LESSONS),null,q);
+assert.equal(T.answer('200 का 15%').sum[2],'जवाब 30 है।');assert.equal(T.answer('200 ka 15%').sum[2],'जवाब 30 है।');assert.match(T.answer('12 x 5 kitna hota hai').sum[0],/= 60।/);assert.match(T.answer('5/0').sum[0],/भाग नहीं/);
 console.log(`PASS ${LESSONS.length} lessons, ${lines} spoken lines, ${asked} questions`);

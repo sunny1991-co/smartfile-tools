@@ -1,11 +1,13 @@
 /* Lessons of the "learn" page: 5 topics, each with 6 parts (title, lines, picture), points to remember, a memory trick and 5 questions.
    Every line is one spoken sentence. Write [shown|spoken] where the voice should say something other than the text (signs, sums);
-   years are turned into words with YEARS. Question: [question, right, wrong, wrong, wrong, reason]. tests/learn.cjs checks all of it. */
+   spoken() turns years and signs into words. The other chapters are in data/lessons/*.txt → chapters.js. Question: [question, right, wrong, wrong, wrong, reason]. tests/learn.cjs checks all of it. */
 (function(root){
 "use strict";
-const YEARS={1206:"बारह सौ छह",1236:"बारह सौ छत्तीस",1240:"बारह सौ चालीस",1290:"बारह सौ नब्बे",1336:"तेरह सौ छत्तीस",1509:"पंद्रह सौ नौ",1526:"पंद्रह सौ छब्बीस",1529:"पंद्रह सौ उनतीस",1565:"पंद्रह सौ पैंसठ",1796:"सत्रह सौ छियानवे",1876:"अठारह सौ छिहत्तर",1879:"अठारह सौ उनासी",1903:"उन्नीस सौ तीन",1928:"उन्नीस सौ अट्ठाईस"};
+const WORDS="शून्य एक दो तीन चार पांच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उनासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे".split(" ");
+/* 1857 → अठारह सौ सत्तावन */
+const hundreds=n=>`${WORDS[Math.floor(n/100)]} सौ${n%100?" "+WORDS[n%100]:""}`;
 const shown=t=>t.replace(/\[([^|\]]*)\|[^\]]*\]/g,"$1");
-const spoken=t=>t.replace(/\[[^|\]]*\|([^\]]*)\]/g,"$1").replace(/(\d+)%/g,"$1 प्रतिशत").replace(/\b1\d{3}\b/g,y=>YEARS[y]||y);
+const spoken=t=>t.replace(/\[[^|\]]*\|([^\]]*)\]/g,"$1").replace(/₹(\d+)/g,"$1 रुपये").replace(/(\d+)%/g,"$1 प्रतिशत").replace(/(\d+)\/(\d+)/g,"$1 बटा $2").replace(/(\d+):(\d+)/g,"$1 अनुपात $2").replace(/ × /g," गुणा ").replace(/ ÷ /g," भाग ").replace(/ \+ /g," प्लस ").replace(/ − /g," माइनस ").replace(/ = /g," बराबर ").replace(/\b1[1-9]\d\d\b/g,hundreds);
 
 /* ---- Pictures: simple flat drawings, 400 x 225, made from a few shared shapes ---- */
 const el=(n,a,inner="")=>`<${n}${Object.entries(a).map(([k,v])=>` ${k}="${v}"`).join("")}>${inner}</${n}>`;

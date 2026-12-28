@@ -128,7 +128,19 @@ nav a.mock-link{background:#145fbd;color:#fff;border-radius:8px;padding:2px 10px
 .ln-controls button{font:inherit;font-weight:700;min-height:52px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);cursor:pointer;padding:8px}
 .ln-controls .button{background:var(--blue);color:#fff;font-size:18px}.ln-controls button:disabled{opacity:.4;cursor:not-allowed}
 .ln-text h3,.ln-points h3,#ln-quiz h3{margin:4px 0 8px}
-#ln-lines{margin:0;padding-left:26px}#ln-lines button{font:inherit;font-size:17px;line-height:1.7;text-align:left;width:100%;border:0;border-radius:8px;background:none;color:var(--ink);padding:7px 10px;cursor:pointer}
+.ln-text h3{font-size:28px;line-height:1.35}
+.ln-part{margin:0 0 22px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}.ln-part h4{margin:0 0 12px;font-size:24px;line-height:1.4;color:#5b21b6}
+.ln-part .ln-picture{border-radius:12px}.ln-part .ln-credit,.ln-part .ln-credit a{color:var(--muted)}.ln-part .ln-credit{padding-top:6px}
+.ln-part ol{margin:12px 0 0;padding:0;list-style:none}.ln-part li button{font:inherit;font-size:22px;line-height:1.75;text-align:left;width:100%;border:0;border-radius:10px;background:none;color:var(--ink);padding:8px 10px;cursor:pointer;overflow-wrap:anywhere}
+.ln-boardbox{aspect-ratio:auto;padding:14px 10px}.ln-stage .ln-boardbox{min-height:190px;display:grid;align-items:center}
+.ln-board{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;color:#17233c;font-size:20px;font-weight:700;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+.ln-f span{padding:9px 14px;border-radius:12px;background:#fff;border:2px solid #7c3aed}.ln-f span:last-child{background:#dcfce7;border-color:#16a34a}.ln-f i{font-style:normal;color:#7c3aed}
+.ln-c div{flex:1 1 118px;display:grid;gap:4px;padding:12px 8px;border-radius:14px;background:#fff;border-bottom:5px solid #f59e0b}.ln-c b{font-size:26px}.ln-c span{font-size:18px}
+.ln-r{display:grid;gap:6px;justify-content:stretch}.ln-r div{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;background:#fff;text-align:left;border-left:5px solid #2563eb}.ln-r span{font-weight:600}
+.ln-ask{border:2px solid #7c3aed;border-radius:16px;padding:12px 16px;background:#faf7ff}.ln-ask h3{margin:0 0 4px}.ln-askrow{display:flex;gap:8px;margin-top:8px}.ln-askrow input{flex:1;min-width:0;font-size:18px}.ln-askrow .button{margin:0;width:auto}
+#ln-answer:not(:empty){margin-top:12px;font-size:21px;line-height:1.7}#ln-answer h4{margin:0 0 8px;font-size:23px}#ln-answer p{margin:6px 0}#ln-answer .ln-board{padding:12px 8px;border-radius:12px;background:#eef6ff}.ln-more{display:block;font:inherit;font-size:17px;font-weight:700;margin-top:10px;padding:10px 14px;min-height:44px;border:2px solid #7c3aed;border-radius:12px;background:#fff;color:#5b21b6;cursor:pointer;text-align:left}
+.forms{margin:0 0 18px;padding:12px 14px;border:1px solid #f3c98b;border-radius:16px;background:#fffaf0}.forms h2{margin:0 0 8px;font-size:20px}.form-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px}.form-card{padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line)}.form-card h3{margin:4px 0;font-size:17px}.form-card p{margin:3px 0;font-size:15px}
+.form-state{display:inline-block;padding:2px 10px;border-radius:999px;background:#137a4b;color:#fff;font-size:14px}.form-state:empty{display:none}.form-state.hurry{background:#b91c1c}.form-state.soon{background:#145fbd}.form-links{display:flex;flex-wrap:wrap;gap:4px 16px}.form-links a{font-weight:700;display:inline-flex;align-items:center;min-height:36px}
 #ln-lines li.on button{background:#fff3c4;font-weight:700}
 .ln-points{background:#fffdf3;border:1px solid #ecdca4;border-radius:12px;padding:10px 16px}.ln-points ul{margin:0;padding-left:20px;line-height:1.9}.ln-points p{font-weight:700;margin:8px 0 2px}
 .ln-q{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;margin:0 0 12px;padding:8px 14px 12px;min-width:0}.ln-q legend{font-weight:700;padding:0 4px}
