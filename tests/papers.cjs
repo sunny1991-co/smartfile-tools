@@ -1,6 +1,6 @@
 /* Exam papers: patterns, no repeated questions, valid options, and maths/reasoning answers worked out again here. */
 const assert=require('node:assert/strict');
-globalThis.ExamAddaPaperBank=require('../scripts/quiz-bank.cjs').paperBank();
+globalThis.ExamAddaPaperBank=(q=>q.withLessons(q.paperBank()))(require('../scripts/quiz-bank.cjs'));
 const E=require('../site/assets/papers.js'),M=require('../site/assets/mocktest.js');
 const shape=Object.fromEntries(E.EXAMS.map(x=>[x.id,[E.total(x),x.min,x.mark,+x.neg.toFixed(2)]]));
 assert.deepEqual(shape,{'rrb-ntpc':[100,90,1,.33],'rrb-group-d':[100,90,1,.33],'rrb-alp':[75,60,1,.33],'rpf-constable':[120,90,1,.33],'up-police-constable':[150,120,2,0],'up-police-si':[160,120,2.5,0],'delhi-police-constable':[100,90,1,.25],'bihar-police-constable':[100,120,1,0],'ssc-gd':[80,60,2,.25],'ssc-cgl':[100,60,2,.5],'ssc-chsl':[100,60,2,.5],'ssc-mts':[90,90,3,1]});
@@ -17,7 +17,7 @@ for(const x of E.EXAMS){const seen=new Set();assert.ok(E.papers(x)>=4,x.id);
  assert.equal(E.build(x.id,99,ca),null);}
 assert.equal(E.find('g:math:constructor:1'),null);assert.equal(E.find('nope'),null);
 // Every kind, many times: valid options, and the answer checked by a second method.
-const num=s=>Number(String(s).replace(/[^\d.-]/g,''));let checked=0;
+const num=s=>Number(String(s).replace(/[^\d.-]/g,''));let checked=0;const fresh={};
 const again={
  bodmas:q=>Function('return '+q.q.replace(/ = \?/,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-'))(),
  symbols:q=>{const m=/तो (.*) = \?/.exec(q.q)[1];return Function('return '+m.replace(/×/g,'m').replace(/\+/g,'*').replace(/−/g,'+').replace(/m/g,'-'))();},
@@ -43,6 +43,11 @@ assert.deepEqual([m1.marks,m1.max,m1.bySection[0].lost,m1.bySection[2].lost],[4,
 const up=E.build('up-police-constable',1,ca),right=up.questions.map((q,i)=>i<10?q.a:i<13?(q.a+1)%4:-1),r=M.score(up.questions,right,up.exam.neg,up.exam.mark);
 assert.deepEqual([r.marks,r.max,r.correct,r.wrong,r.bySection[0].correct],[20,300,10,3,10]);
 const rr=E.build('rrb-ntpc',1,ca),r2=M.score(rr.questions,rr.questions.map((q,i)=>i<10?q.a:i<13?(q.a+1)%4:-1),rr.exam.neg,1);assert.deepEqual([r2.marks,r2.max],[9,100]);
+// A new paper each time: right shape, no repeat inside it, and no bank question again until all have been shown.
+for(const x of E.EXAMS){let seen=[],n=0;const used=new Set(),pool=Object.fromEntries(Object.entries(E.bank()).map(([k,l])=>[k,l.length]));for(;;n++){const p=E.build(x.id,'new-'+n,ca,seen);assert.equal(p.questions.length,E.total(x));assert.equal(new Set(p.questions.map(q=>q.id)).size,p.questions.length,x.id);p.questions.forEach(valid);
+  const own=p.questions.filter(q=>!q.id.startsWith('g:'));if(own.some(q=>used.has(q.id))||n>20)break;own.forEach(q=>used.add(q.id));seen=seen.concat(own.map(q=>q.id));}assert(n>=1,x.id);fresh[x.id]=n;}
+{const p=E.build('ssc-gd','new-a',ca,[]),q=E.build('ssc-gd','new-b',ca,p.questions.map(x=>x.id)),had=new Set(p.questions.map(x=>x.id));assert(!q.questions.some(x=>had.has(x.id)));assert.equal(E.build('ssc-gd','new-<b>',ca),null);}
 // Revise mistakes finds paper questions again, made ones too.
 const ids=[up.questions[0].id,up.questions[149].id],back=M.pick({days:[]},{mode:'wrong',wrong:ids,extra:ids.map(E.find)});assert.equal(back.questions.length,2);
 console.log(`PASS ${E.EXAMS.length} exam patterns, ${made} papers without repeats, ${checked} answers worked out twice, marks by exam rule`);
+console.log('New papers before a bank question comes again:',JSON.stringify(fresh));

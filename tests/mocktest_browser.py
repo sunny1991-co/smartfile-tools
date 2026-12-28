@@ -1,11 +1,11 @@
 """Browser test of the mock test page, with the question bank from tests/fixtures/quiz-bank.json."""
 from pathlib import Path
-import os, re, json, threading, functools, http.server
+import os, subprocess, re, json, threading, functools, http.server
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 FIXTURE=json.loads((ROOT/'tests'/'fixtures'/'quiz-bank.json').read_text(encoding='utf-8'))
 ANSWER={q['q']:q for d in FIXTURE['days'] for q in d['questions']}
-PAPER={f[0]:f[1] for f in (l.split('|') for l in (ROOT/'data'/'paper-bank.txt').read_text(encoding='utf-8').splitlines() if not l.startswith('//')) if len(f)==6}
+PAPER={q[0]:q[1] for l in json.loads(subprocess.check_output(['node','-e',"const q=require('./scripts/quiz-bank.cjs');console.log(JSON.stringify(q.withLessons(q.paperBank())))"],cwd=ROOT)).values() for q in l}
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'site')))

@@ -29,7 +29,15 @@ const store={d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=Stri
 let h=M.record(store,r,'test',"2026-12-19 10:00");assert.equal(h.tests.length,1);assert.deepEqual(new Set(h.wrong),new Set([qs[2].id,qs[3].id]));
 const again=M.pick(bank,{mode:'wrong',wrong:h.wrong,count:20});assert.equal(again.questions.length,2);
 h=M.record(store,M.score([qs[2]],[qs[2].a],0),'again');assert.deepEqual(h.wrong,[qs[3].id]);
-store.d[M.HISTORY_KEY]='{broken';assert.deepEqual(M.load(store),{tests:[],wrong:[]});M.forget(store);assert.equal(store.getItem(M.HISTORY_KEY),null);
+store.d[M.HISTORY_KEY]='{broken';assert.deepEqual(M.load(store),{tests:[],wrong:[],seen:[]});M.forget(store);assert.equal(store.getItem(M.HISTORY_KEY),null);
 // Weak topics: under 60% right.
 assert.ok(M.weak(M.score(qs,[-1,-1,-1,-1],0)).length>=1);
 console.log('PASS mock test bank checks, today/subject/topic/revise tests, negative marking and device-only history');
+
+{// Week, month and year of current affairs; unseen questions first; a year is kept when the source drops old days.
+const M=require('../site/assets/mocktest.js'),A=require('node:assert/strict'),day=i=>new Date(Date.UTC(2026,11,24)-i*864e5).toISOString().slice(0,10),q=(d,s,n)=>({id:d+s+n,s,q:d+s+n,o:['a','b','c','d'],a:0});
+const mk=(from,to)=>({version:1,days:Array.from({length:to-from},(_,i)=>({date:day(from+i),topics:{},questions:[q(day(from+i),'ca',1),q(day(from+i),'gk',1)]}))}),b=M.clean(M.merge(mk(50,400),mk(0,60)));
+A.deepEqual(['week','month','year'].map(r=>M.affairs(b,r).length),[7,30,365]);A.equal(b.days[0].questions.length,2);A.equal(b.days[100].questions.length,1);
+const mem={},st={getItem:k=>mem[k]??null,setItem:(k,v)=>{mem[k]=v;}};let had=new Set();
+for(let i=0;i<3;i++){const p=M.pick(b,{mode:'month',count:10,seed:i,seen:M.load(st).seen});A.equal(p.questions.length,10);for(const x of p.questions){A(!had.has(x.id));had.add(x.id);}M.see(st,p.questions);}
+A.equal(M.load(st).seen.length,30);M.see(st,[{id:'g:math:si:1'}]);A.equal(M.load(st).seen.length,30);console.log('PASS week, month, year; no repeat before all are seen');}

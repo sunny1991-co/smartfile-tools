@@ -32,7 +32,7 @@ jobs:
         if: steps.get.outputs.ok == 'yes'
         run: |
           node scripts/quiz-bank.cjs --check /tmp/bank.json
-          node -e 'const fs=require("fs");const b=JSON.parse(fs.readFileSync("/tmp/bank.json","utf8"));fs.writeFileSync("data/quiz-bank.json",JSON.stringify(b,null,1)+"\n")'
+          node scripts/quiz-bank.cjs --merge /tmp/bank.json
           node scripts/quiz-bank.cjs
           if git diff --quiet -- data/quiz-bank.json; then echo "No new questions."; exit 0; fi
           git config user.name "github-actions[bot]"

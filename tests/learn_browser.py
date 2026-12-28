@@ -36,7 +36,7 @@ with sync_playwright() as p:
     page.locator('#ln-play').click();n=len(said(page));page.clock.run_for(3000);assert len(said(page))==n  # stopped means stopped
     page.locator('#ln-play').click();page.clock.run_for(20000)
     lines=[t for t,_,_ in said(page)];assert len(set(lines))==24,len(set(lines))  # the whole lesson, by itself
-    expect(page.locator('#ln-note')).to_contain_text('पाठ पूरा हुआ');expect(page.locator('#ln-play')).to_contain_text('सुनो')
+    expect(page.locator('#ln-note')).to_contain_text('पाठ पूरा हुआ');expect(page.locator('#ln-play')).to_contain_text('लेक्चर चलाओ')
     print('PASS lesson plays to the end by itself with the phone\'s Hindi voice; stop works')
     page.locator('#ln-next').click();page.locator('.ln-part').nth(1).locator('li button').nth(2).click();page.clock.run_for(10)
     assert said(page)[-1][0]=='यहां के खंडहर यूनेस्को की विश्व धरोहर हैं।';expect(page.locator('.ln-part').nth(1).locator('li').nth(2)).to_have_attribute('aria-current','true')
@@ -51,10 +51,14 @@ with sync_playwright() as p:
     # Ask the teacher, then open the chapter it names; every chapter of every course opens.
     page.locator('#ln-question').fill('sandhi kya hai');page.keyboard.press('Enter');expect(page.locator('#ln-answer h4')).to_have_text('संधि यानी मेल')
     page.locator('#ln-answer .button').click();assert 'विद्या और आलय' in ' '.join(t for t,_,_ in said(page)[-3:])
-    page.locator('.ln-more').first.click();expect(page.locator('#ln-title')).to_contain_text('संधि');page.screenshot(path=str(shots/'hindi-learn-chapter.png'),full_page=True)
+    page.locator('.ln-more').first.click();expect(page.locator('#ln-title')).to_contain_text('संधि')
+    # A doubt during the lecture: it waits, answers in the same box, and goes on.
+    page.locator('#ln-play').click();expect(page.locator('#ln-play')).to_contain_text('रोकें');page.locator('#ln-question').click();expect(page.locator('#ln-play')).to_contain_text('लेक्चर चलाओ')
+    page.locator('#ln-question').fill('200 ka 15%');page.locator('#ln-askgo').click();expect(page.locator('#ln-answer')).to_contain_text('30');page.get_by_text('लेक्चर आगे चलाओ').click();expect(page.locator('#ln-play')).to_contain_text('रोकें');page.locator('#ln-play').click()
+    expect(page.locator('#ln-title')).to_contain_text('संधि');page.screenshot(path=str(shots/'hindi-learn-chapter.png'),full_page=True)
     page.locator('#ln-question').fill('बिरयानी की विधि');page.locator('#ln-askgo').click();expect(page.locator('#ln-answer')).to_contain_text('नहीं है')
     wide=page.evaluate('''()=>{const bad=[];for(const l of SmartLessons.LESSONS){const c=document.querySelector('#ln-course');for(const o of SmartCourses)if(o.subjects.some(s=>s.chapters.some(k=>k[0]===l.id))){const i=o.subjects.findIndex(s=>s.chapters.some(k=>k[0]===l.id));c.value=o.id;c.dispatchEvent(new Event('change'));document.querySelectorAll('#ln-subjects button')[i].click();document.querySelector('[data-topic='+l.id+']').click();if(document.querySelectorAll('.ln-part').length!==l.parts.length||document.documentElement.scrollWidth>390)bad.push(l.id);break;}}return bad;}''');assert not wide,wide
-    page.locator('#ln-course').select_option('ssc-gd');page.locator('#ln-subjects button').nth(2).click();page.locator('[data-topic=current-affairs]').click();page.wait_for_url('**/hi/tools/mock-test/')
+    page.locator('#ln-course').select_option('ssc-gd');page.locator('#ln-subjects button').nth(2).click();page.locator('[data-topic=current-affairs]').click();page.wait_for_url('**/hi/tools/mock-test/#week');expect(page.locator('#mt-mode')).to_have_value('week')
     ctx.close();print('PASS tap a line, speed, change topic and questions')
 
     for name,script in (('no Hindi voice',fake("[{lang:'en-US',name:'en'}]")),('voice never starts',fake('[]',False))):

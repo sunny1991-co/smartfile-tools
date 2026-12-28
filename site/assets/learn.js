@@ -13,15 +13,15 @@ function markup(h){hindi=h;return `<label class="full">${H("1. Choose a course",
 <h3 class="full ln-step">${H("3. Choose a chapter","3. अध्याय चुनो")}</h3><div class="full ln-topics" id="ln-topics" role="group" aria-label="${H("Chapter","अध्याय")}"></div>
 <section class="full ln-stage" aria-label="${H("Lesson","पाठ")}"><p class="ln-pos" id="ln-pos"></p><div class="ln-picture" id="ln-picture" lang="hi"></div><div class="ln-bar"><progress id="ln-progress" value="0" max="24" aria-label="${H("Lesson progress","पाठ कितना हुआ")}"></progress></div><p class="ln-caption" id="ln-caption" lang="hi"></p><p class="ln-credit" id="ln-credit"></p></section>
 <div class="full ln-controls"><button type="button" id="ln-prev">◀ ${H("Back","पीछे")}</button><button type="button" class="button" id="ln-play"></button><button type="button" id="ln-next">${H("Next","आगे")} ▶</button></div>
+<section class="full ln-ask"><h3><label for="ln-question">🙋 ${H("Any doubt? Ask here","कोई सवाल? यहीं पूछो")}</label></h3><p class="form-note">${H("The lecture waits while you ask. Type a question, such as “sandhi kya hai” or “200 ka 15%”. The answer is looked up in our own chapters on this device. It is not an AI and does not know everything.","पूछते समय लेक्चर रुक जाएगा। सवाल लिखो, जैसे “संधि क्या है” या “200 का 15%”। जवाब हमारे अध्यायों में से इसी फोन पर ढूंढा जाता है। यह AI नहीं है और सब कुछ नहीं जानता।")}</p><div class="ln-askrow"><input id="ln-question" type="text" maxlength="150" autocomplete="off" enterkeyhint="search"><button type="button" class="button" id="ln-askgo">${H("Ask","पूछो")}</button></div><div id="ln-answer" lang="hi" role="status"></div></section>
 <label class="full ln-speed">${H("Voice speed","आवाज़ की रफ्तार")}<select id="ln-speed"><option value="0.75">${H("Slow","धीमी")}</option><option value="0.95" selected>${H("Normal","सामान्य")}</option><option value="1.2">${H("Fast","तेज़")}</option></select></label>
 <p class="full form-note" id="ln-note" role="status"></p>
-<section class="full ln-ask"><h3><label for="ln-question">🙋 ${H("Ask the teacher","टीचर से पूछो")}</label></h3><p class="form-note">${H("Type a question, such as “sandhi kya hai” or “200 ka 15%”. The answer is looked up in our own chapters on this device. It is not an AI and does not know everything.","सवाल लिखो, जैसे “संधि क्या है” या “200 का 15%”। जवाब हमारे अध्यायों में से इसी फोन पर ढूंढा जाता है। यह AI नहीं है और सब कुछ नहीं जानता।")}</p><div class="ln-askrow"><input id="ln-question" type="text" maxlength="150" autocomplete="off" enterkeyhint="search"><button type="button" class="button" id="ln-askgo">${H("Ask","पूछो")}</button></div><div id="ln-answer" lang="hi" role="status"></div></section>
 <section class="full ln-text"><h3 id="ln-title" lang="hi"></h3><div id="ln-lines" lang="hi"></div></section>
 <section class="full ln-points"><h3>${H("Remember","याद रखो")}</h3><ul id="ln-points" lang="hi"></ul><p id="ln-trick" lang="hi"></p></section>
 <section class="full" id="ln-quiz" lang="hi"></section>`;}
 function note(t=""){$("ln-note").textContent=t;}
 function noVoice(){return H("No Hindi voice was found on this device, so the lesson runs without sound. On Android: Settings → search “Text-to-speech” → Google → install Hindi, then open this page again.","इस फोन या ब्राउज़र में हिंदी आवाज़ नहीं मिली, इसलिए पाठ बिना आवाज़ चलेगा। Android में: सेटिंग्स → “Text-to-speech” खोजें → Google → हिंदी आवाज़ इंस्टॉल करें, फिर यह पेज दोबारा खोलें।");}
-function button(){$("ln-play").textContent=playing?`⏸ ${H("Stop","रोकें")}`:`🔊 ${H("Listen","सुनो")}`;$("ln-play").setAttribute("aria-pressed",String(playing));document.querySelector(".ln-stage").classList.toggle("playing",playing);}
+function button(){$("ln-play").textContent=playing?`⏸ ${H("Stop","रोकें")}`:`▶ ${H("Play lecture","लेक्चर चलाओ")}`;$("ln-play").setAttribute("aria-pressed",String(playing));document.querySelector(".ln-stage").classList.toggle("playing",playing);}
 function mark(){if(!lesson)return;const p=lesson.parts[part];$("ln-progress").max=lesson.parts.reduce((s,x)=>s+x.lines.length,0);$("ln-progress").value=lesson.parts.slice(0,part).reduce((s,x)=>s+x.lines.length,0)+row+1;$("ln-caption").textContent=root.SmartLessons.shown(p.lines[row]);document.querySelectorAll("#ln-lines li").forEach(x=>{const on=x.dataset.at===part+"-"+row;x.classList.toggle("on",on);if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});}
 function show(){const p=lesson.parts[part],n=lesson.parts.length,S=root.SmartLessons;$("ln-pos").textContent=`${H("Part","हिस्सा")} ${part+1}/${n} · ${lesson.name}`;picture(part,$("ln-picture"),$("ln-credit"));
  $("ln-prev").disabled=part===0;$("ln-next").disabled=part===n-1;mark();}
@@ -50,7 +50,7 @@ function say(mine){if(mine!==turn)return;const v=voice();if(v===false||mute){not
  u.onstart=()=>{begun=true;clearTimeout(timer);};
  u.onend=()=>{if(over||mine!==turn)return;over=true;clearTimeout(timer);timer=setTimeout(()=>forward(mine),350);};
  u.onerror=quiet;synth.speak(u);}
-function play(){halt();mute=false;note();playing=true;button();if(synth)synth.cancel();say(++turn);}
+function play(){halt();waiting=false;mute=false;note();playing=true;button();if(synth)synth.cancel();say(++turn);}
 function move(step){const was=playing;halt();part=Math.max(0,Math.min(lesson.parts.length-1,part+step));row=0;show();if(was)play();}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function questions(){quiz=lesson.quiz.map(q=>({q:q[0],right:q[1],why:q[5],options:shuffle(q.slice(1,5))}));const make=(n,t,c)=>{const e=document.createElement(n);if(t)e.textContent=t;if(c)e.className=c;return e;};
@@ -61,26 +61,27 @@ function open(id,focus){halt();lesson=root.SmartLessons.LESSONS.find(l=>l.id===i
 const ready=k=>root.SmartLessons.LESSONS.find(l=>l.id===k[0]);
 const choice=(name,small,on,click)=>{const b=document.createElement("button"),n=document.createElement("b"),s=document.createElement("small");b.type="button";n.textContent=name;s.textContent=small;b.append(n,s);b.setAttribute("aria-pressed",String(on));b.addEventListener("click",click);return b;};
 /* Draws the chosen course: its subjects, and the chosen subject's chapters. */
-function menu(){const L=hindi?1:0,s=course.subjects[subject];$("ln-course").value=course.id;$("ln-course-note").textContent=course.note[L];
+function menu(){const L=hindi?1:0,s=course.subjects[subject];$("ln-course").value=course.id;$("ln-course-note").textContent=course.note[L];{const f=document.querySelector(".forms");if(f)f.hidden=course.id!=="ssc-gd";}
  $("ln-subjects").replaceChildren(...course.subjects.map((u,i)=>choice(u.name[L],hindi?`${u.chapters.length} अध्याय · ${u.chapters.filter(k=>k[2]||ready(k)).length} तैयार`:`${u.chapters.length} chapters · ${u.chapters.filter(k=>k[2]||ready(k)).length} ready`,i===subject,()=>{subject=i;first();})));
- $("ln-topics").replaceChildren(...s.chapters.map((k,i)=>{const l=ready(k),b=choice(`${i+1}. ${l&&!hindi?l.en:k[1]}`,l||k[2]?H("Ready ▶","तैयार ▶"):H("Coming soon","जल्द आएगा"),!!l&&l===lesson,()=>{if(k[2]){halt();root.location.href=`${hindi?"/hi":""}/tools/${k[2]}/`;}else choose(l.id,true);});b.dataset.topic=k[0];b.disabled=!l&&!k[2];return b;}));}
+ $("ln-topics").replaceChildren(...s.chapters.map((k,i)=>{const l=ready(k),b=choice(`${i+1}. ${l&&!hindi?l.en:k[1]}`,l||k[2]?H("Ready ▶","तैयार ▶"):H("Coming soon","जल्द आएगा"),!!l&&l===lesson,()=>{if(k[2]){halt();root.location.href=`${hindi?"/hi":""}/tools/${k[2]}`;}else choose(l.id,true);});b.dataset.topic=k[0];b.disabled=!l&&!k[2];return b;}));}
 /* Opens the subject's first ready chapter; with none, only the list shows. */
 function first(){const k=course.subjects[subject].chapters.find(ready);$("tool-form").classList.toggle("ln-none",!k);if(k)choose(k[0],false);else{halt();lesson=null;$("result").replaceChildren();$("status").textContent="";menu();}}
 function choose(id,scroll){open(id,scroll);history.replaceState(null,"","#"+id);}
 /* The course and subject a chapter belongs to; the open course first. */
 function locate(id){for(const c of [course,...root.SmartCourses]){const i=c?c.subjects.findIndex(s=>s.chapters.some(k=>k[0]===id)):-1;if(i>=0){course=c;subject=i;return;}}}
 function setup(){course=root.SmartCourses[0];$("ln-course").addEventListener("change",()=>{course=root.SmartCourses.find(c=>c.id===$("ln-course").value);subject=Math.max(0,course.subjects.findIndex(s=>s.chapters.some(ready)));first();});
- const go=()=>ask($("ln-question").value);$("ln-askgo").addEventListener("click",go);$("ln-question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();go();}});
+ const go=()=>ask($("ln-question").value);$("ln-askgo").addEventListener("click",go);$("ln-question").addEventListener("focus",()=>{if(playing){halt();waiting=true;}});$("ln-question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();go();}});
  $("ln-play").addEventListener("click",()=>playing?halt():play());$("ln-prev").addEventListener("click",()=>move(-1));$("ln-next").addEventListener("click",()=>move(1));$("ln-speed").addEventListener("change",()=>{if(playing)play();});
  root.addEventListener("pagehide",halt);document.addEventListener("visibilitychange",()=>{if(document.hidden)halt();});if(synth&&synth.addEventListener)synth.addEventListener("voiceschanged",()=>{if(!playing&&voice())note();});
- open(root.location.hash.slice(1),false);}
+ const at=()=>{const id=root.location.hash.slice(1),c=root.SmartCourses.find(c=>c.id===id);if(c){course=c;subject=0;first();}else open(id,false);};root.addEventListener("hashchange",at);at();}
 /* "Ask the teacher": the part of a chapter that fits the question best, found on this device (teacher.js). */
 function read(lines){halt();const v=voice();if(v===false){note(noVoice());return;}synth.cancel();for(const t of lines){const u=new root.SpeechSynthesisUtterance(root.SmartLessons.spoken(t));u.lang="hi-IN";if(v)u.voice=v;u.rate=Number($("ln-speed").value);synth.speak(u);}}
-function ask(q){const box=$("ln-answer");if(!q.trim()){$("ln-question").focus();return;}const a=root.SmartTeacher.answer(q,root.SmartLessons.LESSONS);
- if(!a){box.replaceChildren(node("p","","इसका जवाब अभी मेरे अध्यायों में नहीं है। सवाल को छोटे और आसान शब्दों में लिखकर देखो।"));return;}
+let waiting=false; /* the lecture stopped for a question */
+function ask(q){const box=$("ln-answer"),more=[];if(waiting){const on=node("button","button","▶ लेक्चर आगे चलाओ");on.type="button";on.addEventListener("click",()=>{play();document.querySelector(".ln-stage").scrollIntoView({block:"start"});});more.push(on);}if(!q.trim()){$("ln-question").focus();return;}const a=root.SmartTeacher.answer(q,root.SmartLessons.LESSONS);
+ if(!a){box.replaceChildren(node("p","","इसका जवाब अभी मेरे अध्यायों में नहीं है। सवाल को छोटे और आसान शब्दों में लिखकर देखो।"),...more);return;}
  const lines=a.sum||a.part.lines,listen=node("button","button","🔊 जवाब सुनो");listen.type="button";listen.addEventListener("click",()=>read(lines));const out=[node("h4","",a.sum?"हिसाब":a.part.title)];if(a.part&&a.part.board)out.push(board(a.part.board));out.push(...lines.map(t=>node("p","",root.SmartLessons.shown(t))),listen);
  for(const l of a.lessons||[]){const b=node("button","ln-more",`${l.icon} पूरा अध्याय: ${l.name}`);b.type="button";b.addEventListener("click",()=>choose(l.id,true));out.push(b);}
- box.replaceChildren(...out);}
+ box.replaceChildren(...out,...more);}
 /* Marks the questions; returns [right, total, unanswered]. */
 function check(){halt();if(!lesson)return [0,0,0];let right=0,left=0;quiz.forEach((q,i)=>{const f=$("ln-quiz").querySelectorAll("fieldset")[i],r=f.querySelector("input:checked"),why=f.querySelector(".ln-why");if(!r)left++;const ok=!!r&&r.value===q.right;if(ok)right++;f.classList.toggle("good",ok);f.classList.toggle("bad",!ok);why.hidden=false;why.textContent=(ok?"✅ सही! ":r?"❌ ":"⏺ ")+`सही जवाब: ${q.right}। ${q.why}`;});return [right,quiz.length,left];}
 root.SmartLearn={markup,setup,check};

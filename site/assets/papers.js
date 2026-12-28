@@ -204,12 +204,13 @@ const exam=id=>EXAMS.find(x=>x.id===id)||null,total=x=>x.sections.reduce((n,s)=>
 /* How many papers have no bank question in common (at most 5). */
 function papers(x){const b=bank();let n=MAX_PAPERS;for(const s of x.sections)for(const [k,c] of Object.entries(s.mix))if(b[k])n=Math.min(n,Math.floor(b[k].length/c));return n;}
 /* Paper no (1…): {exam, no, questions}, each question with sec = its section's number. ca: approved current affairs, newest first. */
-function build(id,no,ca){const x=exam(id),b=bank();if(!x||!(no>=1&&no<=papers(x)))return null;const used=new Set(),questions=[],take=list=>list.forEach(q=>used.add(q.id));
-const order=s=>rand(`${id}-${s}`).shuffle(b[s]);
+/* no "new-<seed>": a paper made now. Its bank questions are the ones this device has not shown yet, else the ones shown longest ago (seen: ids, oldest first). more: the daily quiz questions, which grow every day. */
+function build(id,no,ca,seen,more){const x=exam(id),b=bank(),own=/^new-\w{1,30}$/.test(no);if(!x||!own&&!(no>=1&&no<=papers(x)))return null;const at=new Map((seen||[]).map((q,i)=>[q,i])),when=q=>at.has(q.id)?at.get(q.id):-1,fresh=list=>list.slice().sort((p,q)=>when(p)-when(q));const used=new Set(),questions=[],take=list=>list.forEach(q=>used.add(q.id));
+const order=s=>own?fresh(rand(`${id}-${no}-${s}`).shuffle([...b[s],...(more||[]).filter(q=>q.s===s)])).filter(q=>!used.has(q.id)):rand(`${id}-${s}`).shuffle(b[s]);
 x.sections.forEach((sec,i)=>{const list=[];for(const [s,n] of Object.entries(sec.mix)){let part;
-if(KINDS[s])part=made(s,n,`${id}-${no}`,x.hard);else if(s==="ca"){part=(ca||[]).slice((no-1)*n,no*n);/* too little news yet: GK that none of this exam's papers uses, else any not in this paper */
-if(part.length<n){const mix=x.sections.reduce((m,y)=>m+(y.mix.gk||0),0),g=order("gk"),rest=g.slice(papers(x)*mix),at=rest.length?(no-1)*n%rest.length:0,spare=[...rest.slice(at),...rest.slice(0,at),...g].filter((q,j,a)=>!used.has(q.id)&&a.indexOf(q)===j);part=part.concat(spare.slice(0,n-part.length));}}
-else part=order(s).slice((no-1)*n,no*n);
+if(KINDS[s])part=made(s,n,`${id}-${no}`,x.hard);else if(s==="ca"){part=own?fresh([...(ca||[]),...order("gk")]).filter(q=>!used.has(q.id)).slice(0,n):(ca||[]).slice((no-1)*n,no*n);/* too little news yet: GK that none of this exam's papers uses, else any not in this paper */
+if(!own&&part.length<n){const mix=x.sections.reduce((m,y)=>m+(y.mix.gk||0),0),g=order("gk"),rest=g.slice(papers(x)*mix),at=rest.length?(no-1)*n%rest.length:0,spare=[...rest.slice(at),...rest.slice(0,at),...g].filter((q,j,a)=>!used.has(q.id)&&a.indexOf(q)===j);part=part.concat(spare.slice(0,n-part.length));}}
+else part=own?order(s).slice(0,n):order(s).slice((no-1)*n,no*n);
 take(part);list.push(...part);}
 const mixed=Object.keys(sec.mix).length>1?rand(`${id}-${no}-${i}`).shuffle(list):list;const block=(x.blocks||[]).find(y=>y.secs.includes(i));for(const q of mixed)questions.push(block&&block.neg!==undefined?{...q,sec:i,neg:block.neg}:{...q,sec:i});});
 return{exam:x,no,questions};}
