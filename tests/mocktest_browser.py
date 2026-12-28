@@ -138,7 +138,7 @@ with sync_playwright() as p:
     ctx,page=context();page.clock.install()
     page.on('dialog',lambda d:d.accept())
     page.goto(base+'/hi/tools/mock-test/')
-    expect(page.locator('#mt-exam option')).to_have_count(9)
+    expect(page.locator('#mt-exam option')).to_have_count(12)
     expect(page.locator('#mt-pattern')).to_contain_text('100 सवाल, 100 अंक')
     expect(page.locator('#mt-pattern')).to_contain_text('हाँ, हर गलत जवाब पर −1/3')
     assert page.locator('#mt-neg').is_hidden() and page.locator('#mt-time').is_hidden() and page.locator('#mt-count').is_hidden()
@@ -164,6 +164,28 @@ with sync_playwright() as p:
     assert page.locator('a[href*="youtube.com"]').count()==0
     ctx.close()
     print('PASS exam papers: pattern, sections, 2 hour clock, marks out of 300, revise and Hindi by subject')
+    # Timed parts: SSC CGL opens one subject at a time; the clock or the button moves on, never back.
+    ctx,page=context();page.clock.install();page.on('dialog',lambda d:d.accept())
+    page.goto(base+'/hi/tools/mock-test/');page.locator('#mt-exam').select_option('ssc-cgl')
+    expect(page.locator('#mt-pattern')).to_contain_text('4 हिस्से, हर एक 15 मिनट')
+    page.locator('#mt-start').click()
+    expect(page.locator('#mt-timer')).to_contain_text('हिस्सा 1/4 · बचा समय 15:00')
+    secs=page.locator('#mt-sections button')
+    assert not secs.nth(0).is_disabled() and secs.nth(1).is_disabled()
+    page.locator('#mt-palette button').nth(24).click();page.locator('.mt-option').first.click()
+    expect(page.locator('#mt-pos')).to_contain_text('सवाल 25/100')  # stays in its part
+    assert page.locator('#mt-next').is_disabled() and page.locator('#mt-palette button').nth(25).is_disabled()
+    page.clock.run_for(15*60*1000+500)
+    expect(page.locator('#mt-pos')).to_contain_text('सवाल 26/100');expect(page.locator('#mt-timer')).to_contain_text('हिस्सा 2/4')
+    assert secs.nth(0).is_disabled() and page.locator('#mt-prev').is_disabled()
+    page.locator('#mt-part').click();page.locator('#mt-part').click()
+    expect(page.locator('#mt-pos')).to_contain_text('सवाल 76/100 · अंग्रेज़ी');assert page.locator('#mt-part').is_hidden()
+    page.screenshot(path=str(shots/'hindi-ssc-cgl.png'),full_page=True)
+    page.clock.run_for(15*60*1000+500)
+    expect(page.locator('#mt-timer')).to_have_text('समय पूरा। परिणाम नीचे है।');assert '/ 200' in page.locator('#mt-result').inner_text()
+    page.locator('#mt-exam').select_option('ssc-gd') if page.locator('#mt-exam').is_visible() else None
+    page.locator('#mt-start').click();expect(page.locator('#mt-timer')).to_contain_text('बचा समय 60:00');assert page.locator('#mt-part').is_hidden()
+    ctx.close();print('PASS SSC timed parts')
     assert not errors,errors;assert not external,external
     browser.close()
 server.shutdown()

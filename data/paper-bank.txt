@@ -494,3 +494,155 @@ PDF का पूरा नाम क्या है?|Portable Document Format|
 USB का पूरा नाम क्या है?|Universal Serial Bus|Universal System Bus|United Serial Bus|Unique Serial Bus|पेन ड्राइव USB से जुड़ती है
 इनमें से वेब ब्राउज़र कौन-सा है?|फ़ायरफ़ॉक्स|गूगल|फ़ेसबुक|लिनक्स|क्रोम, एज, सफ़ारी भी
 भारत का पहला सुपर कंप्यूटर कौन-सा था?|परम 8000|प्रत्यूष|मिहिर|आदित्य|1991, C-DAC पुणे
+# english
+Choose the synonym of ABUNDANT.|Plentiful|Scarce|Tiny|Empty|abundant = भरपूर
+Choose the synonym of BRAVE.|Courageous|Timid|Lazy|Weak|brave = बहादुर
+Choose the synonym of CANDID.|Frank|Sweet|Secretive|Cruel|candid = स्पष्टवादी
+Choose the synonym of DILIGENT.|Hardworking|Idle|Careless|Proud|diligent = मेहनती
+Choose the synonym of ENORMOUS.|Huge|Small|Narrow|Light|enormous = विशाल
+Choose the synonym of FEEBLE.|Weak|Strong|Fast|Loud|feeble = कमज़ोर
+Choose the synonym of GENUINE.|Authentic|Fake|Common|Strange|genuine = असली
+Choose the synonym of HOSTILE.|Unfriendly|Kind|Hungry|Helpful|hostile = शत्रुतापूर्ण
+Choose the synonym of IMITATE.|Copy|Create|Destroy|Forget|imitate = नकल करना
+Choose the synonym of JOVIAL.|Cheerful|Gloomy|Angry|Silent|jovial = हँसमुख
+Choose the synonym of LUCID.|Clear|Confusing|Dark|Heavy|lucid = स्पष्ट
+Choose the synonym of MEAGRE.|Scanty|Ample|Rich|Bright|meagre = थोड़ा
+Choose the synonym of OBSOLETE.|Outdated|Modern|Useful|Popular|obsolete = पुराना, चलन से बाहर
+Choose the synonym of PRUDENT.|Wise|Foolish|Rude|Greedy|prudent = समझदार
+Choose the synonym of RELUCTANT.|Unwilling|Eager|Ready|Happy|reluctant = अनिच्छुक
+Choose the synonym of VACANT.|Empty|Full|Busy|Noisy|vacant = ख़ाली
+Choose the synonym of WRATH.|Anger|Joy|Peace|Fear|wrath = क्रोध
+Choose the synonym of ADVERSITY.|Misfortune|Prosperity|Luck|Comfort|adversity = विपत्ति
+Choose the synonym of CEASE.|Stop|Begin|Continue|Grow|cease = रुकना, बंद करना
+Choose the synonym of VITAL.|Essential|Trivial|Optional|Minor|vital = अत्यंत ज़रूरी
+Choose the antonym of ANCIENT.|Modern|Old|Antique|Historic|ancient = प्राचीन
+Choose the antonym of ARRIVAL.|Departure|Entry|Coming|Visit|arrival = आगमन, departure = प्रस्थान
+Choose the antonym of ARTIFICIAL.|Natural|False|Synthetic|Fake|artificial = कृत्रिम
+Choose the antonym of BARREN.|Fertile|Dry|Empty|Desert|barren = बंजर, fertile = उपजाऊ
+Choose the antonym of COMPULSORY.|Optional|Necessary|Mandatory|Required|compulsory = अनिवार्य
+Choose the antonym of CRUEL.|Kind|Harsh|Brutal|Savage|cruel = क्रूर
+Choose the antonym of EXPAND.|Contract|Spread|Extend|Stretch|expand = फैलना, contract = सिकुड़ना
+Choose the antonym of FLEXIBLE.|Rigid|Elastic|Soft|Bendable|flexible = लचीला, rigid = कठोर
+Choose the antonym of GENEROUS.|Stingy|Liberal|Giving|Noble|stingy = कंजूस
+Choose the antonym of HUMBLE.|Proud|Modest|Meek|Polite|humble = विनम्र
+Choose the antonym of INFERIOR.|Superior|Lower|Lesser|Poor|inferior = घटिया, superior = श्रेष्ठ
+Choose the antonym of MAXIMUM.|Minimum|Highest|Most|Total|maximum = अधिकतम
+Choose the antonym of OPTIMISTIC.|Pessimistic|Hopeful|Positive|Cheerful|optimistic = आशावादी
+Choose the antonym of PERMANENT.|Temporary|Lasting|Fixed|Eternal|permanent = स्थायी
+Choose the antonym of REJECT.|Accept|Refuse|Deny|Decline|reject = अस्वीकार करना
+Choose the antonym of TRANSPARENT.|Opaque|Clear|Glassy|Visible|opaque = अपारदर्शी
+Choose the antonym of VICTORY.|Defeat|Triumph|Success|Win|defeat = हार
+Choose the antonym of VIRTUE.|Vice|Goodness|Honesty|Merit|virtue = सद्गुण, vice = दुर्गुण
+Choose the antonym of SCARCITY.|Abundance|Shortage|Lack|Famine|scarcity = कमी
+Choose the antonym of CONCEAL.|Reveal|Hide|Cover|Mask|conceal = छिपाना, reveal = प्रकट करना
+One word for: a person who does not believe in God.|Atheist|Theist|Priest|Pilgrim|atheist = नास्तिक
+One word for: a person who loves mankind and does charity.|Philanthropist|Misanthrope|Pessimist|Egoist|philanthropist = परोपकारी
+One word for: a person who can use both hands equally well.|Ambidextrous|Bilingual|Bigamist|Versatile|ambi = दोनों
+One word for: the life story of a person written by himself.|Autobiography|Biography|Bibliography|Diary|auto = स्वयं
+One word for: a person who knows many languages.|Polyglot|Linguaphobe|Orator|Novelist|polyglot = बहुभाषी
+One word for: that which cannot be read.|Illegible|Eligible|Illiterate|Invisible|illegible = अपठनीय
+One word for: a person who eats human flesh.|Cannibal|Carnivore|Vegetarian|Herbivore|cannibal = नरभक्षी
+One word for: government by the people.|Democracy|Monarchy|Autocracy|Aristocracy|democracy = लोकतंत्र
+One word for: a place where birds are kept.|Aviary|Apiary|Aquarium|Stable|apiary = मधुमक्खी, aviary = पक्षी
+One word for: a place where bees are kept.|Apiary|Aviary|Kennel|Sty|kennel = कुत्तों का घर
+One word for: the killing of one human being by another.|Homicide|Genocide|Suicide|Regicide|genocide = किसी समूह का संहार, regicide = राजा की हत्या
+One word for: a person who looks at the bright side of things.|Optimist|Pessimist|Egoist|Fatalist|optimist = आशावादी
+One word for: medicine that kills germs or stops their growth on skin.|Antiseptic|Anaesthetic|Antidote|Sedative|antidote = विष की काट
+One word for: a doctor who treats children.|Paediatrician|Cardiologist|Dentist|Dermatologist|cardiologist = हृदय, dermatologist = त्वचा
+One word for: a doctor who treats skin diseases.|Dermatologist|Neurologist|Oculist|Paediatrician|neurologist = तंत्रिका
+One word for: something that can be easily broken.|Fragile|Flexible|Durable|Portable|fragile = नाज़ुक
+One word for: a post for which no salary is paid.|Honorary|Temporary|Permanent|Contractual|honorary = अवैतनिक
+One word for: a remedy for all diseases.|Panacea|Placebo|Vaccine|Antidote|panacea = रामबाण
+One word for: a person who walks on foot.|Pedestrian|Passenger|Equestrian|Tourist|pedestrian = पैदल यात्री
+One word for: that which cannot be avoided.|Inevitable|Invisible|Incredible|Audible|inevitable = अनिवार्य, जो टल न सके
+What does the idiom 'a piece of cake' mean?|Something very easy|A sweet dish|A small share|A birthday gift|बहुत आसान काम
+What does the idiom 'once in a blue moon' mean?|Very rarely|Every month|At night|Very often|बहुत कम, कभी-कभार
+What does the idiom 'to break the ice' mean?|To start a conversation|To melt ice|To end a friendship|To break a promise|बातचीत शुरू करके झिझक तोड़ना
+What does the idiom 'to spill the beans' mean?|To reveal a secret|To waste food|To cook dinner|To tell a lie|राज़ खोल देना
+What does the idiom 'to kick the bucket' mean?|To die|To play football|To get angry|To run away|मर जाना
+What does the idiom 'to burn the midnight oil' mean?|To work or study late at night|To waste oil|To sleep early|To cause a fire|देर रात तक पढ़ना या काम करना
+What does the idiom 'under the weather' mean?|Feeling ill|Standing in rain|Very happy|Out of money|तबीयत ठीक न होना
+What does the idiom 'to hit the nail on the head' mean?|To say exactly the right thing|To hurt someone|To build a house|To make a mistake|बिल्कुल सही बात कहना
+What does the idiom 'to let the cat out of the bag' mean?|To disclose a secret|To buy a pet|To escape danger|To lose money|भेद खोलना
+What does the idiom 'at the eleventh hour' mean?|At the last moment|At 11 o'clock|Very early|At midnight|आख़िरी समय पर
+What does the idiom 'to turn a deaf ear' mean?|To ignore|To listen carefully|To become deaf|To whisper|अनसुना करना
+What does the idiom 'to cry over spilt milk' mean?|To regret something that cannot be undone|To drop milk|To cry loudly|To help a child|बीती बात पर पछताना
+What does the idiom 'a white elephant' mean?|A costly but useless possession|A rare animal|A kind person|A strong man|महँगी पर बेकार चीज़
+What does the idiom 'to add fuel to the fire' mean?|To make a bad situation worse|To cook food|To stop a quarrel|To keep warm|आग में घी डालना
+What does the idiom 'to beat around the bush' mean?|To avoid the main point|To hunt birds|To speak clearly|To cut plants|घुमा-फिराकर बात करना
+What does the idiom 'by leaps and bounds' mean?|Very rapidly|Very slowly|By jumping|With difficulty|बहुत तेज़ी से
+What does the idiom 'in black and white' mean?|In writing|In a photograph|In danger|In secret|लिखित रूप में
+What does the idiom 'to turn over a new leaf' mean?|To change for the better|To read a new book|To plant a tree|To lose hope|नई अच्छी शुरुआत करना
+What does the idiom 'to bury the hatchet' mean?|To make peace|To hide a weapon|To start a fight|To dig a hole|झगड़ा भुलाकर सुलह करना
+What does the idiom 'a bolt from the blue' mean?|A sudden and unexpected event|A thunderstorm|A blue lock|A good plan|अचानक घटी घटना
+Fill in the blank: He is good ___ mathematics.|at|in|on|with|good at (किसी काम में अच्छा)
+Fill in the blank: She has been living here ___ 2015.|since|for|from|by|निश्चित समय के साथ since
+Fill in the blank: They have been playing ___ two hours.|for|since|from|at|समय की अवधि के साथ for
+Fill in the blank: The cat jumped ___ the wall and ran away.|over|among|between|of|over = के ऊपर से
+Fill in the blank: Distribute the sweets ___ the two boys.|between|among|within|along|दो के बीच between
+Fill in the blank: He was accused ___ theft.|of|for|with|by|accused of
+Fill in the blank: I prefer tea ___ coffee.|to|than|over|from|prefer के बाद to
+Fill in the blank: She is afraid ___ dogs.|of|from|with|by|afraid of
+Fill in the blank: He died ___ cancer.|of|by|for|with|बीमारी से मरना: die of
+Fill in the blank: We should abide ___ the rules.|by|with|to|on|abide by = पालन करना
+Fill in the blank: The train arrived ___ time, exactly at 9 as in the timetable.|on|at|by|for|on time = ठीक समय पर
+Fill in the blank: He is ___ honest man.|an|a|the|no article|honest में h मौन है, स्वर ध्वनि
+Fill in the blank: She studies at ___ university in Delhi.|a|an|no article|one of|university की शुरुआती ध्वनि 'यू' (व्यंजन)
+Fill in the blank: ___ Ganga is a holy river.|The|A|An|No article|नदियों के नाम से पहले the
+Fill in the blank: He is ___ tallest boy in the class.|the|a|an|no article|superlative से पहले the
+Fill in the blank: Each of the boys ___ a book.|has|have|having|are having|each of के साथ singular verb
+Fill in the blank: Neither of the two answers ___ correct.|is|are|were|have|neither of के साथ singular verb
+Fill in the blank: If it rains, we ___ at home.|will stay|would stay|stayed|had stayed|पहली शर्त: if + present, will + verb
+Fill in the blank: If I were you, I ___ accept the offer.|would|will|shall|can|काल्पनिक शर्त में would
+Fill in the blank: She ___ to school every day.|goes|go|going|gone|आदत: present simple
+Fill in the blank: They ___ dinner when I reached home.|were having|are having|have had|has|past continuous
+Fill in the blank: By the time we arrived, the train ___.|had left|has left|leaves|is leaving|पहले हो चुका काम: past perfect
+Fill in the blank: The news ___ very good.|is|are|were|have been|news एकवचन माना जाता है
+Fill in the blank: The Prime Minister ___ Japan last year.|visited|has visited|visits|had been visiting|last year के साथ simple past
+Fill in the blank: Hardly had he left ___ the phone rang.|when|than|then|so|hardly … when
+Fill in the blank: No sooner did he see me ___ he ran away.|than|when|then|that|no sooner … than
+Fill in the blank: He is senior ___ me.|to|than|from|over|senior, junior के साथ to
+Fill in the blank: Work hard ___ you will fail.|or|and|so|because|or = वरना
+Fill in the blank: ___ he was ill, he went to work.|Although|Because|Unless|Until|विरोध: although
+Fill in the blank: You will not pass ___ you work hard.|unless|if|because|and|unless = जब तक नहीं
+Change into passive voice: Ram writes a letter.|A letter is written by Ram.|A letter was written by Ram.|A letter is being written by Ram.|A letter has been written by Ram.|present simple: is + V3
+Change into passive voice: She is singing a song.|A song is being sung by her.|A song is sung by her.|A song was being sung by her.|A song has been sung by her.|present continuous: is being + V3
+Change into passive voice: They built a bridge.|A bridge was built by them.|A bridge is built by them.|A bridge had built by them.|A bridge has been built by them.|past simple: was + V3
+Change into passive voice: He has finished the work.|The work has been finished by him.|The work had been finished by him.|The work is finished by him.|The work was finished by him.|present perfect: has been + V3
+Change into passive voice: The police will arrest the thief.|The thief will be arrested by the police.|The thief would be arrested by the police.|The thief is arrested by the police.|The thief will arrest the police.|future: will be + V3
+Change into passive voice: Open the door.|Let the door be opened.|The door is opened.|Let the door opened.|The door was opened.|आज्ञा: Let + object + be + V3
+Change into passive voice: You must obey the rules.|The rules must be obeyed by you.|The rules must obeyed by you.|The rules are obeyed by you.|The rules must have obeyed you.|modal + be + V3
+Change into indirect speech: He said, "I am ill."|He said that he was ill.|He said that he is ill.|He said that I was ill.|He told that he had ill.|am → was, I → he
+Change into indirect speech: She said, "I will come."|She said that she would come.|She said that she will come.|She said that I would come.|She said that she would came.|will → would
+Change into indirect speech: He said to me, "Where do you live?"|He asked me where I lived.|He asked me where did I live.|He asked me where I live.|He asked me where do you live.|प्रश्न का क्रम सीधा: where I lived
+Change into indirect speech: Ravi said, "I have done my work."|Ravi said that he had done his work.|Ravi said that he has done his work.|Ravi said that I had done my work.|Ravi said that he did my work.|have done → had done
+Change into indirect speech: The teacher said to the boys, "Keep quiet."|The teacher told the boys to keep quiet.|The teacher said the boys keep quiet.|The teacher told to the boys keep quiet.|The teacher asked the boys kept quiet.|आज्ञा: told … to + V1
+Change into indirect speech: She said to me, "Do you know him?"|She asked me if I knew him.|She asked me that I knew him.|She asked me if I know him.|She asked me did I know him.|हाँ/ना वाला प्रश्न: if/whether
+Choose the correctly spelt word: (प्राप्त करना)|Receive|Recieve|Receeve|Riceive|c के बाद ei
+Choose the correctly spelt word: (अलग)|Separate|Seperate|Separete|Seprate|sep-a-rate
+Choose the correctly spelt word: (ठहरने की जगह)|Accommodation|Acommodation|Accomodation|Acomodation|दो c और दो m
+Choose the correctly spelt word: (समिति)|Committee|Comittee|Commitee|Committe|दो m, दो t, दो e
+Choose the correctly spelt word: (ज़रूरी)|Necessary|Neccessary|Necesary|Neccesary|एक c, दो s
+Choose the correctly spelt word: (शुरुआत)|Beginning|Begining|Beggining|Begginning|दो n बीच में
+Choose the correctly spelt word: (शर्मिंदा करना)|Embarrass|Embarass|Embarras|Emberrass|दो r, दो s
+Choose the correctly spelt word: (घटना)|Occurrence|Occurence|Ocurrence|Occurrance|दो c, दो r
+Choose the correctly spelt word: (सरकार)|Government|Goverment|Governmant|Govarnment|govern + ment
+Choose the correctly spelt word: (विशेषाधिकार)|Privilege|Priviledge|Previlege|Privelege|d नहीं होता
+Choose the correctly spelt word: (सेना का एक पद)|Lieutenant|Leiutenant|Lieutanent|Leftenant|lieu + tenant
+Choose the correctly spelt word: (प्रश्नावली)|Questionnaire|Questionaire|Questionnair|Questionare|दो n
+Choose the correct sentence.|He does not know anything.|He does not knows anything.|He do not know anything.|He not know anything.|does के साथ V1
+Choose the grammatically correct sentence.|One of my friends is a doctor.|One of my friend is a doctor.|One of my friends are a doctor.|One of my friend are a doctor.|one of + बहुवचन संज्ञा + एकवचन क्रिया
+Pick the correct sentence.|She is taller than her sister.|She is more taller than her sister.|She is tallest than her sister.|She is taller then her sister.|more taller ग़लत है
+Which sentence is correct?|I saw him yesterday.|I have seen him yesterday.|I had see him yesterday.|I seen him yesterday.|yesterday के साथ simple past
+Which of these sentences is correct?|The furniture is new.|The furnitures are new.|The furnitures is new.|The furniture are new.|furniture का बहुवचन नहीं होता
+Select the sentence without any error.|He gave me some good advice.|He gave me an advice.|He gave me some good advices.|He gave me many advice.|advice अगणनीय है
+Find the part with the error: 'He go / to school / every day / by bus.'|He go|to school|every day|by bus|सही: He goes
+Find the part with the error: 'The boys / is playing / in the / garden.'|is playing|The boys|in the|garden|सही: are playing
+Find the part with the error: 'She is / more better / than / her brother.'|more better|She is|than|her brother|सही: better
+Find the part with the error: 'I have / knew him / for the last / ten years.'|knew him|I have|for the last|ten years|सही: have known him
+What is the plural of 'child'?|Children|Childs|Childrens|Childes|अनियमित बहुवचन
+What is the plural of 'ox'?|Oxen|Oxes|Oxs|Ox|अनियमित बहुवचन
+What is the feminine gender of 'fox'?|Vixen|Foxess|Doe|Mare|doe हिरनी, mare घोड़ी
+What is the past participle of 'write'?|Written|Wrote|Writed|Writing|write, wrote, written
+What is the noun form of 'brave'?|Bravery|Bravely|Braver|Braven|bravely क्रिया-विशेषण है
+What is the adjective form of 'beauty'?|Beautiful|Beautify|Beautifully|Beauteousness|beautify क्रिया है

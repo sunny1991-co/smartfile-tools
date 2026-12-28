@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 globalThis.ExamAddaPaperBank=require('../scripts/quiz-bank.cjs').paperBank();
 const E=require('../site/assets/papers.js'),M=require('../site/assets/mocktest.js');
 const shape=Object.fromEntries(E.EXAMS.map(x=>[x.id,[E.total(x),x.min,x.mark,+x.neg.toFixed(2)]]));
-assert.deepEqual(shape,{'rrb-ntpc':[100,90,1,.33],'rrb-group-d':[100,90,1,.33],'rrb-alp':[75,60,1,.33],'rpf-constable':[120,90,1,.33],'up-police-constable':[150,120,2,0],'up-police-si':[160,120,2.5,0],'delhi-police-constable':[100,90,1,.25],'bihar-police-constable':[100,120,1,0],'ssc-gd':[80,60,2,.25]});
+assert.deepEqual(shape,{'rrb-ntpc':[100,90,1,.33],'rrb-group-d':[100,90,1,.33],'rrb-alp':[75,60,1,.33],'rpf-constable':[120,90,1,.33],'up-police-constable':[150,120,2,0],'up-police-si':[160,120,2.5,0],'delhi-police-constable':[100,90,1,.25],'bihar-police-constable':[100,120,1,0],'ssc-gd':[80,60,2,.25],'ssc-cgl':[100,60,2,.5],'ssc-chsl':[100,60,2,.5],'ssc-mts':[90,90,3,1]});
 const ca=Array.from({length:8},(_,i)=>({id:'ca'+i,s:'ca',q:'CA '+i,o:['1','2','3','4'],a:0,e:'',t:''}));
 const valid=q=>{assert.equal(q.o.length,4);assert.equal(new Set(q.o).size,4,JSON.stringify(q));assert.ok(q.a>=0&&q.a<4);assert.ok(!/undefined|NaN|Infinity|\d\.\d{3}/.test(JSON.stringify([q.q,q.o,q.e])),JSON.stringify(q));};
 let made=0;
@@ -29,10 +29,16 @@ const again={
  train:q=>{const n=q.q.match(/\d+/g).map(Number);return Math.round(q.q.includes('प्लेटफॉर्म')?(n[0]+n[2])/(n[1]/3.6):q.q.includes('चाल कितनी')?n[0]/n[1]*3.6:n[0]/(n[1]/3.6));},
  election:q=>{const [w,m]=q.q.match(/\d+/g).map(Number);return Math.round(m/((2*w-100)/100));},
  clock:q=>{const n=q.q.match(/\d+/g).map(Number),h=n[0],m=n[1]||0,d=Math.abs((h*60+m)/2-6*m);return Math.min(d,360-d);},
+ algebra:q=>{const n=q.q.match(/\d+/g).map(Number);if(q.q.includes('x² +')||q.q.includes('x³ +')){const k=n[1],x=(k+Math.sqrt(k*k-4))/2,p=q.q.includes('x³')?3:2;return Math.round(x**p+x**-p);}if(q.q.includes('ab =')){const s=n[0],p=n[1],d=Math.sqrt(s*s-4*p),a=(s+d)/2,b=(s-d)/2;return Math.round(a*a+b*b);}return (n[2]-n[1])/n[0];},
  codesum:q=>{const w=/तो ([A-Z]+) = \?/.exec(q.q)[1];return [...w].reduce((s,c)=>s+c.charCodeAt(0)-64,0);},
  distance:q=>{const n=q.q.match(/\d+/g).map(Number);return Math.hypot(n[0],n[1]);}
 };
 for(const [s,kinds] of Object.entries(E.KINDS))for(const kind of Object.keys(kinds))for(let i=0;i<600;i++){const q=E.make(s,kind,'t'+i);valid(q);if(again[kind]){assert.equal(num(q.o[q.a]),again[kind](q),kind+' '+q.q);checked++;}}
+// Timed parts cover every section once and add up to the exam's time; algebra and trigonometry only in CGL and CHSL.
+for(const x of E.EXAMS){if(x.blocks){assert.equal(x.blocks.reduce((s,b)=>s+b.min,0),x.min);assert.deepEqual(x.blocks.flatMap(b=>b.secs),x.sections.map((_,i)=>i));}
+ const hard=E.build(x.id,1,ca).questions.some(q=>/^g:math:(algebra|trig|geometry|stats):/.test(q.id));assert.equal(hard,!!x.hard,x.id);}
+const mts=E.build('ssc-mts',1,ca),m1=M.score(mts.questions,mts.questions.map((q,i)=>i===0||i===40?q.a:i===1||i===41||i===42?(q.a+1)%4:-1),mts.exam.neg,3);
+assert.deepEqual([m1.marks,m1.max,m1.bySection[0].lost,m1.bySection[2].lost],[4,270,0,2]);  // 2 right +6, session 1 wrong 0, session 2 two wrong -2
 // Marks: UP Police 2 a question, nothing off; RRB 1/3 off; by section.
 const up=E.build('up-police-constable',1,ca),right=up.questions.map((q,i)=>i<10?q.a:i<13?(q.a+1)%4:-1),r=M.score(up.questions,right,up.exam.neg,up.exam.mark);
 assert.deepEqual([r.marks,r.max,r.correct,r.wrong,r.bySection[0].correct],[20,300,10,3,10]);

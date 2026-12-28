@@ -78,6 +78,7 @@ nav a.language{border:1px solid var(--line);border-radius:8px;padding:2px 10px;c
 .mt-sections[hidden]{display:none}
 .mt-sections button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:white;color:var(--ink);cursor:pointer}
 .mt-sections button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.mt-sections button:disabled,.mt-palette button:disabled{opacity:.4;cursor:not-allowed}
 .mt-info{margin:0;font-weight:650;color:var(--muted)}
 .mt-lesson{background:#fffdf3;border:1px solid #ecdca4;border-radius:12px;padding:10px 14px}
 .mt-lesson summary{font-weight:750;cursor:pointer;min-height:32px}

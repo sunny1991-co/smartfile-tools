@@ -5,7 +5,8 @@
 (function(root){
 "use strict";
 const T=1/3;
-/* mix: questions of each subject in a section. Patterns checked Dec 2026; "note" says what is not in the official notice.
+/* blocks: parts with their own clock (min) and, where it differs, their own negative marking; one closes before the next opens.
+   hard: maths with algebra, geometry and trigonometry too. mix: questions of each subject in a section. Patterns checked Dec 2026; "note" says what is not in the official notice.
    A pattern change: edit the row here and the table on the page follows. */
 const EXAMS=[
 {id:"rrb-ntpc",group:"rail",name:["RRB NTPC (CBT 1)","RRB NTPC (CBT 1)"],min:90,mark:1,neg:T,sections:[
@@ -28,7 +29,13 @@ const EXAMS=[
  {name:["General Hindi","सामान्य हिंदी"],mix:{hindi:20}},{name:["GK and current affairs","GK और करंट अफेयर्स"],mix:{gk:30,ca:5}},{name:["General science","सामान्य विज्ञान"],mix:{science:20}},{name:["Mathematics","गणित"],mix:{math:25}}],
  note:["Some posts (such as Special Branch) have −0.25; check your notification. The split between subjects is approximate, and the real paper also has English.","कुछ पदों (जैसे स्पेशल ब्रांच) में −0.25 है; अपनी अधिसूचना देखें। विषयों का बंटवारा लगभग है, और असली पेपर में अंग्रेज़ी भी आती है।"]},
 {id:"ssc-gd",group:"ssc",name:["SSC GD Constable","SSC GD कॉन्स्टेबल"],min:60,mark:2,neg:0.25,sections:[
- {name:["Reasoning","रीज़निंग"],mix:{reasoning:20}},{name:["GK and awareness","सामान्य ज्ञान"],mix:{gk:12,science:5,ca:3}},{name:["Elementary mathematics","प्रारंभिक गणित"],mix:{math:20}},{name:["Hindi","हिंदी"],mix:{hindi:20}}]}
+ {name:["Reasoning","रीज़निंग"],mix:{reasoning:20}},{name:["GK and awareness","सामान्य ज्ञान"],mix:{gk:12,science:5,ca:3}},{name:["Elementary mathematics","प्रारंभिक गणित"],mix:{math:20}},{name:["Hindi","हिंदी"],mix:{hindi:20}}]},
+...[["ssc-cgl",["SSC CGL (Tier 1)","SSC CGL (टियर 1)"]],["ssc-chsl",["SSC CHSL (Tier 1)","SSC CHSL (टियर 1)"]]].map(([id,name])=>({id,group:"ssc",name,min:60,mark:2,neg:0.5,hard:true,blocks:[0,1,2,3].map(k=>({min:15,secs:[k]})),sections:[
+ {name:["Reasoning","रीज़निंग"],mix:{reasoning:25}},{name:["General awareness","सामान्य जागरूकता"],mix:{gk:16,science:5,ca:3,computer:1}},{name:["Quantitative aptitude","गणित"],mix:{math:25}},{name:["English","अंग्रेज़ी"],mix:{english:25}}],
+ note:["From 2026 each subject has its own 15 minutes; unused time does not carry over. The real paper has more figure and passage questions.","2026 से हर विषय के अलग 15 मिनट हैं; बचा समय अगले विषय में नहीं जुड़ता। असली पेपर में चित्र और गद्यांश वाले सवाल भी आते हैं।"]})),
+{id:"ssc-mts",group:"ssc",name:["SSC MTS and Havaldar","SSC MTS और हवलदार"],min:90,mark:3,neg:1,negText:["Session 1: no. Session 2: −1 per wrong answer","सत्र 1: नहीं। सत्र 2: हर गलत जवाब पर −1"],blocks:[{min:45,secs:[0,1],neg:0},{min:45,secs:[2,3],neg:1}],sections:[
+ {name:["Numerical ability","संख्यात्मक योग्यता"],mix:{math:20}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:20}},{name:["General awareness","सामान्य जागरूकता"],mix:{gk:16,science:5,ca:3,computer:1}},{name:["English","अंग्रेज़ी"],mix:{english:25}}],
+ note:["The first two subjects are Session 1, the last two Session 2. In the real exam Session 2 is checked only if you qualify in Session 1. Pattern of the last notification; check the new one.","पहले दो विषय सत्र 1 हैं, आख़िरी दो सत्र 2। असली परीक्षा में सत्र 1 में पास होने पर ही सत्र 2 जांचा जाता है। पैटर्न पिछली अधिसूचना का है; नई अधिसूचना देख लें।"]}
 ];
 const GROUPS={rail:["Railway","रेलवे"],police:["Police","पुलिस"],ssc:["SSC","SSC"]};
 const MAX_PAPERS=5;
@@ -112,8 +119,27 @@ number:["संख्या पद्धति",r=>{const d=r.int(6,19),q=r.int(
  ()=>[`1 से ${n} तक की प्राकृतिक संख्याओं का योग क्या है?`,n*(n+1)/2,[n*(n-1)/2,n*(n+1),n*n],`n(n + 1) ÷ 2 = ${n} × ${n+1} ÷ 2 = ${n*(n+1)/2}`],
  ()=>[`दो संख्याओं का योग ${2*q+d} और अंतर ${d} है। बड़ी संख्या क्या है?`,q+d,[q,q+d+2,2*q],`(${2*q+d} + ${d}) ÷ 2 = ${q+d}`]])();}],
 partner:["साझेदारी",r=>{const [x,y]=r.pick([[2,3],[3,4],[3,5],[4,5],[5,6],[1,2],[1,3],[2,5]]),c=r.int(2,12)*1000,k=r.int(5,60)*20;return[`A ने ₹${x*c} और B ने ₹${y*c} एक साल के लिए लगाए। कुल लाभ ₹${(x+y)*k} में A का हिस्सा कितना है?`,x*k,[y*k,x*k+k,(x+y)*k/2],`अनुपात ${x}:${y}; ${(x+y)*k} × ${x}/${x+y} = ${x*k}`];}],
-age:["आयु संबंधी प्रश्न",r=>{const s=r.int(6,18),k=r.pick([3,4]),y=r.int(3,9);return[`पिता की आयु पुत्र की आयु की ${k} गुनी है और दोनों की आयु का योग ${s*(k+1)} वर्ष है। ${y} वर्ष बाद पुत्र की आयु क्या होगी?`,s+y,[s,s*k+y,s+y+2],`पुत्र ${s*(k+1)} ÷ ${k+1} = ${s}; ${y} वर्ष बाद ${s+y}`," वर्ष"];}]
+age:["आयु संबंधी प्रश्न",r=>{const s=r.int(6,18),k=r.pick([3,4]),y=r.int(3,9);return[`पिता की आयु पुत्र की आयु की ${k} गुनी है और दोनों की आयु का योग ${s*(k+1)} वर्ष है। ${y} वर्ष बाद पुत्र की आयु क्या होगी?`,s+y,[s,s*k+y,s+y+2],`पुत्र ${s*(k+1)} ÷ ${k+1} = ${s}; ${y} वर्ष बाद ${s+y}`," वर्ष"];}],
+/* the kinds below are only in "hard" papers */
+algebra:["बीजगणित",r=>{const k=r.int(3,12),a=r.int(3,15),b=r.int(2,12);return r.pick([
+ ()=>[`यदि x + 1/x = ${k} है, तो x² + 1/x² का मान क्या है?`,k*k-2,[k*k,k*k+2,k*k-4],`वर्ग करने पर ${k}² − 2 = ${k*k-2}`],
+ ()=>[`यदि x + 1/x = ${k} है, तो x³ + 1/x³ का मान क्या है?`,k**3-3*k,[k**3,k**3+3*k,k**3-k],`k³ − 3k = ${k**3} − ${3*k} = ${k**3-3*k}`],
+ ()=>[`यदि a + b = ${a+b} और ab = ${a*b} है, तो a² + b² का मान क्या है?`,a*a+b*b,[(a+b)**2,(a+b)**2-a*b,a*a+b*b+2],`(a + b)² − 2ab = ${(a+b)**2} − ${2*a*b} = ${a*a+b*b}`],
+ ()=>[`यदि ${b}x + ${a} = ${b*k+a} है, तो x का मान क्या है?`,k,[k+1,k+2,k-1],`x = (${b*k+a} − ${a}) ÷ ${b} = ${k}`]])();}],
+trig:["त्रिकोणमिति",r=>r.pick([
+ ()=>{const [q,x,w]=r.pick([["sin 30°","1/2",["√3/2","1/√2","1"]],["cos 60°","1/2",["√3/2","1/√2","0"]],["tan 45°","1",["0","√3","1/√3"]],["tan 60°","√3",["1/√3","1","√3/2"]],["sin 60°","√3/2",["1/2","1/√2","√3"]],["cos 30°","√3/2",["1/2","1/√2","1/√3"]],["tan 30°","1/√3",["√3","1","1/2"]],["sin 45°","1/√2",["1/2","√3/2","1"]],["sec 60°","2",["1/2","√2","2/√3"]],["cos 90°","0",["1","1/2","−1"]]]);return[`${q} का मान क्या है?`,x,w,`मानक कोण: ${q} = ${x}`];},
+ ()=>{const [a,b,c]=r.pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]]);return r.pick([()=>[`यदि sin θ = ${a}/${c} और θ न्यून कोण है, तो tan θ का मान क्या है?`,`${a}/${b}`,[`${b}/${a}`,`${b}/${c}`,`${c}/${b}`],`आधार = √(${c}² − ${a}²) = ${b}; tan = लंब ÷ आधार`],()=>[`यदि tan θ = ${a}/${b} और θ न्यून कोण है, तो cos θ का मान क्या है?`,`${b}/${c}`,[`${a}/${c}`,`${c}/${b}`,`${b}/${a}`],`कर्ण = √(${a}² + ${b}²) = ${c}; cos = आधार ÷ कर्ण`]])();},
+ ()=>{const d=r.int(11,40);return[`sin² ${d}° + sin² ${90-d}° का मान क्या है?`,"1",["0","2","1/2"],`sin ${90-d}° = cos ${d}°, और sin² + cos² = 1`];}])()],
+geometry:["ज्यामिति",r=>{const a=r.int(35,80),b=r.int(30,85),n=r.pick([5,6,8,9,10,12]);return r.pick([
+ ()=>[`एक त्रिभुज के दो कोण ${a}° और ${b}° हैं। तीसरा कोण क्या है?`,180-a-b,[180-a-b+10,a+b,190-a-b+5],`180 − ${a} − ${b} = ${180-a-b}`,"°"],
+ ()=>[`${n} भुजाओं वाले सम बहुभुज का प्रत्येक आंतरिक कोण कितना होता है?`,180-360/n,[360/n,180-360/n+6,180-360/n-12],`180 − 360/${n} = ${180-360/n}`,"°"],
+ ()=>{const [x,y,z]=r.pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15]]);return[`एक वृत्त की त्रिज्या ${z} सेमी है। केंद्र से ${x} सेमी दूर जीवा की लंबाई क्या है?`,2*y,[y,2*x,2*z],`आधी जीवा = √(${z}² − ${x}²) = ${y}; पूरी = ${2*y}`," सेमी"];},
+ ()=>[`वृत्त में एक चाप केंद्र पर ${2*a}° का कोण बनाता है। वही चाप वृत्त के शेष भाग पर कितना कोण बनाएगा?`,a,[2*a,180-a===a?a+5:180-a,a+10],`परिधि का कोण = केंद्र के कोण का आधा = ${a}`,"°"]])();}],
+stats:["माध्यिका और बहुलक",r=>{const m=r.int(12,50),s=[m-r.int(6,9),m-r.int(1,5),m,m+r.int(1,5),m+r.int(6,9)];return r.pick([
+ ()=>[`${r.shuffle(s).join(", ")} की माध्यिका क्या है?`,m,[s[1],s[3],s[4]],`क्रम में: ${s.join(", ")}; बीच की संख्या ${m}`],
+ ()=>[`${r.shuffle([...s,m]).join(", ")} का बहुलक क्या है?`,m,[s[0],s[1],s[3]],`सबसे अधिक बार ${m} आया है`]])();}]
 };
+const HARD=["algebra","trig","geometry","stats"];
 /* ---- Reasoning ---- */
 const L=n=>String.fromCharCode(65+((n-1)%26+26)%26),P=c=>c.charCodeAt(0)-64;
 const WORDS="CAT DOG SUN PEN BOOK TREE MILK RAIN FISH BALL STAR LAMP DESK ROSE BAG CUP BUS MAP KING GOLD SHIP HAND BIRD DOOR NOTE FARM WIND COLD RAIL ROAD BANK TEAM GAME PARK".split(" ");
@@ -168,11 +194,11 @@ const KINDS={math:MATH,reasoning:REASONING};
 /* One made question; its id carries the kind and seed, so "revise mistakes" can make it again. */
 function make(subject,kind,seed){const k=Object.prototype.hasOwnProperty.call(KINDS,subject)&&Object.prototype.hasOwnProperty.call(KINDS[subject],kind)?KINDS[subject][kind]:null;if(!k)return null;const r=rand(subject+kind+seed);return{id:`g:${subject}:${kind}:${seed}`,s:subject,t:k[0],h:"",...finish(r,k[1](r))};}
 /* n made questions: the kinds take turns, and no question repeats in the paper. */
-function made(subject,n,seed){const kinds=rand(seed+subject).shuffle(Object.keys(KINDS[subject])),out=[],seen=new Set();for(let i=0;out.length<n&&i<n*40;i++){const kind=kinds[i%kinds.length],q=make(subject,kind,`${seed}-${i}`),key=q.q+"|"+(/^बाकी तीनों/.test(q.q)?q.o[q.a]:"");if(seen.has(key))continue;seen.add(key);out.push(q);}
+function made(subject,n,seed,hard){const kinds=rand(seed+subject).shuffle(Object.keys(KINDS[subject]).filter(k=>hard||!HARD.includes(k))),out=[],seen=new Set();for(let i=0;out.length<n&&i<n*40;i++){const kind=kinds[i%kinds.length],q=make(subject,kind,`${seed}-${i}`),key=q.q+"|"+(/^बाकी तीनों/.test(q.q)?q.o[q.a]:"");if(seen.has(key))continue;seen.add(key);out.push(q);}
 const order=new Map(kinds.map((k,i)=>[k,i]));return out.sort((a,b)=>order.get(a.id.split(":")[2])-order.get(b.id.split(":")[2]));}
 /* The checked bank: {gk:[[question, right, wrong, wrong, wrong, reason], …], …} → questions with their options mixed. */
 let cache=null;
-function bank(){if(cache)return cache;const raw=root.ExamAddaPaperBank||{},out={gk:[],hindi:[],science:[],computer:[]};for(const s of Object.keys(out))for(const x of Array.isArray(raw[s])?raw[s]:[]){const id="p"+hash(x[0]).toString(36),r=rand(id),o=r.shuffle(x.slice(1,5));out[s].push({id,s,t:"",h:"",q:x[0],o,a:o.indexOf(x[1]),e:x[5]});}return cache=out;}
+function bank(){if(cache)return cache;const raw=root.ExamAddaPaperBank||{},out={gk:[],hindi:[],science:[],computer:[],english:[]};for(const s of Object.keys(out))for(const x of Array.isArray(raw[s])?raw[s]:[]){const id="p"+hash(x[0]).toString(36),r=rand(id),o=r.shuffle(x.slice(1,5));out[s].push({id,s,t:"",h:"",q:x[0],o,a:o.indexOf(x[1]),e:x[5]});}return cache=out;}
 function find(id){const m=/^g:(math|reasoning):([a-z]+):([\w-]{1,60})$/.exec(id);if(m)return make(m[1],m[2],m[3]);for(const l of Object.values(bank()))for(const q of l)if(q.id===id)return q;return null;}
 const exam=id=>EXAMS.find(x=>x.id===id)||null,total=x=>x.sections.reduce((n,s)=>n+Object.values(s.mix).reduce((a,b)=>a+b,0),0);
 /* How many papers have no bank question in common (at most 5). */
@@ -181,11 +207,11 @@ function papers(x){const b=bank();let n=MAX_PAPERS;for(const s of x.sections)for
 function build(id,no,ca){const x=exam(id),b=bank();if(!x||!(no>=1&&no<=papers(x)))return null;const used=new Set(),questions=[],take=list=>list.forEach(q=>used.add(q.id));
 const order=s=>rand(`${id}-${s}`).shuffle(b[s]);
 x.sections.forEach((sec,i)=>{const list=[];for(const [s,n] of Object.entries(sec.mix)){let part;
-if(KINDS[s])part=made(s,n,`${id}-${no}`);else if(s==="ca"){part=(ca||[]).slice((no-1)*n,no*n);/* too little news yet: GK that none of this exam's papers uses, else any not in this paper */
+if(KINDS[s])part=made(s,n,`${id}-${no}`,x.hard);else if(s==="ca"){part=(ca||[]).slice((no-1)*n,no*n);/* too little news yet: GK that none of this exam's papers uses, else any not in this paper */
 if(part.length<n){const mix=x.sections.reduce((m,y)=>m+(y.mix.gk||0),0),g=order("gk"),rest=g.slice(papers(x)*mix),at=rest.length?(no-1)*n%rest.length:0,spare=[...rest.slice(at),...rest.slice(0,at),...g].filter((q,j,a)=>!used.has(q.id)&&a.indexOf(q)===j);part=part.concat(spare.slice(0,n-part.length));}}
 else part=order(s).slice((no-1)*n,no*n);
 take(part);list.push(...part);}
-const mixed=Object.keys(sec.mix).length>1?rand(`${id}-${no}-${i}`).shuffle(list):list;for(const q of mixed)questions.push({...q,sec:i});});
+const mixed=Object.keys(sec.mix).length>1?rand(`${id}-${no}-${i}`).shuffle(list):list;const block=(x.blocks||[]).find(y=>y.secs.includes(i));for(const q of mixed)questions.push(block&&block.neg!==undefined?{...q,sec:i,neg:block.neg}:{...q,sec:i});});
 return{exam:x,no,questions};}
 root.SmartPapers={EXAMS,GROUPS,KINDS,make,made,bank,find,exam,total,papers,build};
 if(typeof module==="object"&&module.exports)module.exports=root.SmartPapers;
