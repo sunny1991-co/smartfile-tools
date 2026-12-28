@@ -7,7 +7,7 @@ let hindi=true,course=null,subject=0,lesson=null,part=0,row=0,playing=false,turn
 const H=(e,h)=>hindi?h:e;
 const isHindi=v=>/^hi([-_]|$)/i.test(v.lang||"");
 /* The voice to use; null = let the phone choose (its list is not ready); false = there is no Hindi voice. */
-function voice(){if(!synth||!root.SpeechSynthesisUtterance)return false;const all=synth.getVoices();if(!all.length)return null;const hi=all.filter(isHindi);return hi.find(v=>v.localService)||hi[0]||false;}
+function voice(){if(!synth||!root.SpeechSynthesisUtterance)return false;const all=synth.getVoices();if(!all.length)return null;const hi=all.filter(isHindi);/* the most human one first: "Natural" and Google voices, then any other */const rank=v=>/natural|neural/i.test(v.name)?0:/google/i.test(v.name)?1:v.localService?2:3;return hi.sort((a,b)=>rank(a)-rank(b))[0]||false;}
 function markup(h){hindi=h;return `<label class="full">${H("1. Choose a course","1. कोर्स चुनो")}<select id="ln-course">${root.SmartCourses.map(c=>`<option value="${c.id}">${c.name[h?1:0]}</option>`).join("")}</select></label><p class="full form-note" id="ln-course-note"></p>
 <h3 class="full ln-step">${H("2. Choose a subject","2. विषय चुनो")}</h3><div class="full ln-subjects" id="ln-subjects" role="group" aria-label="${H("Subject","विषय")}"></div>
 <h3 class="full ln-step">${H("3. Choose a chapter","3. अध्याय चुनो")}</h3><div class="full ln-topics" id="ln-topics" role="group" aria-label="${H("Chapter","अध्याय")}"></div>

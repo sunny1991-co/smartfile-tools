@@ -58,20 +58,20 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     shapes=page.locator('.tile svg').evaluate_all("(xs)=>xs.map(x=>x.innerHTML)")
     assert len(set(shapes))==58
     # Folders: closed at first, one open at a time, every tool in exactly one.
-    assert page.locator('.tile:visible').count()==0;page.locator('#group-photo summary').click();assert page.locator('.tile:visible').count()==13
-    page.locator('#group-pdf summary').click();assert page.locator('.tile:visible').count()==19;expect(page.locator('#group-photo')).not_to_have_attribute('open','')
-    page.goto(base+'/#group-calc');expect(page.locator('#group-calc')).to_have_attribute('open','');assert page.locator('.tile:visible').count()==11
+    expect(page.locator('.tile:visible')).to_have_count(0);page.locator('#group-photo summary').click();expect(page.locator('.tile:visible')).to_have_count(13)
+    page.locator('#group-pdf summary').click();expect(page.locator('.tile:visible')).to_have_count(19);expect(page.locator('#group-photo')).not_to_have_attribute('open','')
+    page.goto(base+'/#group-calc');expect(page.locator('#group-calc')).to_have_attribute('open','');expect(page.locator('.tile:visible')).to_have_count(11)
     assert page.locator('#group-pdf .tile').count()==19
     search=page.locator('#tool-search')
     expect(search).to_be_visible()
-    search.fill('merge pdf');assert page.locator('.tile:visible').count()==1
+    search.fill('merge pdf');expect(page.locator('.tile:visible')).to_have_count(1)
     assert page.locator('.tile:visible').get_attribute('href')=='/tools/merge-pdf/'
     search.fill('५० kb');hrefs=page.locator('.tile:visible').evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert '/tools/compress/' in hrefs and set(hrefs)<= {'/tools/compress/','/tools/compress-pdf/'},hrefs
     search.fill('photo se pdf');assert page.locator('.tile:visible').first.get_attribute('href')=='/tools/image-to-pdf/'
-    search.fill('xyz-no-tool');assert page.locator('.tile:visible').count()==0
+    search.fill('xyz-no-tool');expect(page.locator('.tile:visible')).to_have_count(0)
     expect(page.locator('#search-status')).to_contain_text('No tools found')
-    page.locator('#clear-search').click();assert page.locator('.tile:visible').count()==0 and page.locator('.tool-group:visible').count()==6
+    page.locator('#clear-search').click();expect(page.locator('.tile:visible')).to_have_count(0) and page.locator('.tool-group:visible').count()==6
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     for width in (320,390,768,1280):
         page.set_viewport_size({'width':width,'height':844})
@@ -597,7 +597,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     hrefs=page.locator('.tile:visible').evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert sorted(hrefs)==['/hi/tools/exam-photo/','/hi/tools/sign-pdf/','/hi/tools/signature/'],hrefs
     page.locator('#clear-search').click()
-    assert page.locator('.tile:visible').count()==0 and page.locator('.tool-group:visible').count()==6
+    expect(page.locator('.tile:visible')).to_have_count(0) and page.locator('.tool-group:visible').count()==6
     assert page.locator('.tile').count()==58
     assert page.locator('.tile .tool-icon svg').count()==58
     assert page.locator('.tool-group').count()==6
