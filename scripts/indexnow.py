@@ -1,4 +1,4 @@
-"""Tell Bing/Yandex (IndexNow) which Exam Adda pages changed. Run by .github/workflows/indexnow.yml after a push to main.
+"""Tell Bing/Yandex (IndexNow) which Exam Pathshala pages changed. Run by .github/workflows/indexnow.yml after a push to main.
 
 Changed pages = entries of scripts/lastmod.json whose date differs from the previous commit (all pages with --all).
 Waits until the live site serves the new sitemap dates, so search engines see the new version. Google does not use IndexNow.

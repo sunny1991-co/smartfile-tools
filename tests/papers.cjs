@@ -47,6 +47,13 @@ const rr=E.build('rrb-ntpc',1,ca),r2=M.score(rr.questions,rr.questions.map((q,i)
 for(const x of E.EXAMS){let seen=[],n=0;const used=new Set(),pool=Object.fromEntries(Object.entries(E.bank()).map(([k,l])=>[k,l.length]));for(;;n++){const p=E.build(x.id,'new-'+n,ca,seen);assert.equal(p.questions.length,E.total(x));assert.equal(new Set(p.questions.map(q=>q.id)).size,p.questions.length,x.id);p.questions.forEach(valid);
   const own=p.questions.filter(q=>!q.id.startsWith('g:'));if(own.some(q=>used.has(q.id))||n>20)break;own.forEach(q=>used.add(q.id));seen=seen.concat(own.map(q=>q.id));}assert(n>=1,x.id);fresh[x.id]=n;}
 {const p=E.build('ssc-gd','new-a',ca,[]),q=E.build('ssc-gd','new-b',ca,p.questions.map(x=>x.id)),had=new Set(p.questions.map(x=>x.id));assert(!q.questions.some(x=>had.has(x.id)));assert.equal(E.build('ssc-gd','new-<b>',ca),null);}
+// Mock Test 1…10: the same all week, new on Monday; news and quiz questions of this week wait for the next one.
+{const at=E.week(new Date(2027,0,6,12)),day=(d,id)=>({...ca[0],id,q:id,date:d});assert.equal(E.monday(at),'2027-01-04');assert.equal(E.week(new Date(2027,0,4,0,1)),at);assert.equal(E.week(new Date(2027,0,3,23,59)),at-1);assert.equal(E.weekly('ssc-gd',11,at,ca),null);assert.equal(E.weekly('ssc-gd',0,at,ca),null);assert.equal(E.weekly('nope',1,at,ca),null);
+ const news=[...ca.map((q,i)=>({...q,date:'2026-12-2'+i})),day('2027-01-03','sunday')],ids=p=>p.questions.map(q=>q.id);
+ for(const x of E.EXAMS){const week=[];for(let no=1;no<=E.TESTS;no++){const p=E.weekly(x.id,no,at,news);made++;assert.equal(p.no,no);assert.equal(p.questions.length,E.total(x));assert.equal(new Set(ids(p)).size,E.total(x));p.questions.forEach(valid);week.push(ids(p));}
+  assert.deepEqual(ids(E.weekly(x.id,2,at,[day('2027-01-05','tuesday'),...news])),week[1],x.id);
+  const one=new Set(week[0]);assert(!week[1].some(q=>one.has(q)),x.id+' 1 and 2 share');
+  const next=ids(E.weekly(x.id,1,at+1,news));assert(next.filter(q=>one.has(q)).length<E.total(x)/2,x.id+' next week');}}
 // Revise mistakes finds paper questions again, made ones too.
 const ids=[up.questions[0].id,up.questions[149].id],back=M.pick({days:[]},{mode:'wrong',wrong:ids,extra:ids.map(E.find)});assert.equal(back.questions.length,2);
 console.log(`PASS ${E.EXAMS.length} exam patterns, ${made} papers without repeats, ${checked} answers worked out twice, marks by exam rule`);

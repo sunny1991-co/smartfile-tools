@@ -1,4 +1,4 @@
-"""Independent, read-only check of the live Exam Adda Pages deployment."""
+"""Independent, read-only check of the live Exam Pathshala Pages deployment."""
 import argparse
 import concurrent.futures
 import urllib.request
@@ -43,7 +43,7 @@ def check_page(path, mode):
     assert len(raw) <= 4 * 1024 * 1024, path
     text = raw.decode("utf-8")
     p = Page(text)
-    assert "Exam Adda" in text and "<h1>" in text, path
+    assert "Exam Pathshala" in text and "<h1>" in text, path
     assert p.lang == ("hi" if path.startswith("/hi/") else "en"), path
     if mode == "preview":
         assert "noindex" in p.robots, (path, "missing preview noindex")

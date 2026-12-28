@@ -81,7 +81,7 @@ with sync_playwright() as p:
 
     # Forms box: days are counted from the phone's own date, closed forms go, and "practice paper" opens that exam.
     ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block',timezone_id='Asia/Kolkata');page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
-    page.clock.set_fixed_time('2026-12-28T10:00:00+05:30');page.goto(base+'/hi/');expect(page.locator('.form-state')).to_have_text(['7 दिन बाकी','13 दिन बाकी','8 दिन बाद खुलेगा'])
+    page.clock.set_fixed_time('2026-12-28T10:00:00+05:30');page.goto(base+'/hi/');assert page.locator('.form-card').first.is_hidden();page.locator('.forms summary').click();expect(page.locator('.form-state')).to_have_text(['7 दिन बाकी','13 दिन बाकी','8 दिन बाद खुलेगा'])
     page.locator('.form-card').nth(1).get_by_text('अभ्यास पेपर').click();expect(page.locator('#mt-exam')).to_have_value('up-police-constable')
     page.locator('.forms summary').click();page.locator('.form-card').nth(2).get_by_text('अभ्यास पेपर').click();expect(page.locator('#mt-exam')).to_have_value('rrb-group-d')
     page.clock.set_fixed_time('2027-01-05T10:00:00+05:30');page.goto(base+'/tools/learn/');expect(page.locator('.form-state')).to_have_text(['5 days left','29 days left'])

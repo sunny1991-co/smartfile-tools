@@ -214,6 +214,11 @@ else part=own?order(s).slice(0,n):order(s).slice((no-1)*n,no*n);
 take(part);list.push(...part);}
 const mixed=Object.keys(sec.mix).length>1?rand(`${id}-${no}-${i}`).shuffle(list):list;const block=(x.blocks||[]).find(y=>y.secs.includes(i));for(const q of mixed)questions.push(block&&block.neg!==undefined?{...q,sec:i,neg:block.neg}:{...q,sec:i});});
 return{exam:x,no,questions};}
-root.SmartPapers={EXAMS,GROUPS,KINDS,make,made,bank,find,exam,total,papers,build};
+/* Mock Test 1…10 of an exam: the same for everyone during a week, all new on Monday. A test avoids the bank questions of the tests before it, and news or quiz questions added during the week wait for the next one. */
+const TESTS=10;
+const week=t=>{const d=new Date(t);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7);};
+const monday=w=>new Date((w*7-3)*864e5).toISOString().slice(0,10);
+function weekly(id,no,w,ca,more){if(!exam(id)||!Number.isInteger(no)||no<1||no>TESTS)return null;const from=monday(w),old=l=>(l||[]).filter(q=>!q.date||q.date<from);let seen=[],p=null;for(let i=1;i<=no;i++){p=build(id,`new-w${w}t${i}`,old(ca),seen,old(more));seen=seen.concat(p.questions.map(q=>q.id));}return{...p,no};}
+root.SmartPapers={EXAMS,GROUPS,KINDS,TESTS,make,made,bank,find,exam,total,papers,build,week,monday,weekly};
 if(typeof module==="object"&&module.exports)module.exports=root.SmartPapers;
 })(typeof globalThis!=="undefined"?globalThis:this);

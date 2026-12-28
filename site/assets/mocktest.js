@@ -1,4 +1,4 @@
-/* Mock test: exam MCQs from the Exam Adda question bank (the owner-approved questions of the daily quiz).
+/* Mock test: exam MCQs from the Exam Pathshala question bank (the owner-approved questions of the daily quiz).
    Picks a test, scores it (optional negative marking) and keeps the history on this device only. */
 (function(root){
 "use strict";

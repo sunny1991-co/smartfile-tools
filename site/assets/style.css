@@ -70,8 +70,6 @@ nav a.language{border:1px solid var(--line);border-radius:8px;padding:2px 10px;c
 #vt-mic{font-size:18px;padding:14px 26px;background:var(--blue);color:#fff;border:0;border-radius:12px;font-weight:750}
 #vt-mic[aria-pressed="true"]{background:#b91c1c}
 #lt-out{width:100%;font-size:17px;line-height:1.6}
-.mt-modes{grid-template-columns:repeat(2,1fr)}
-.mt-modes .mt-wide{grid-column:1/-1}
 .mt-pattern .typing-result{margin:0;width:100%}
 .mt-pattern .form-note{margin:8px 0 0}
 .mt-sections{display:flex;flex-wrap:wrap;gap:6px}
@@ -167,5 +165,14 @@ nav a.mock-link{background:#145fbd;color:#fff;border-radius:8px;padding:2px 10px
 .lang-menu div{position:absolute;right:0;top:calc(100% + 4px);z-index:20;display:grid;min-width:150px;padding:6px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 8px 24px #17233c33}.lang-menu div>*{display:flex;align-items:center;min-height:44px;padding:0 12px;margin:0;border:0;font-size:16px;color:var(--ink)}.lang-menu div a{color:#145fbd}
 
 .ln-photo{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:inherit}.ln-boardbox .ln-photo{border-radius:12px}.ln-photo+.ln-board{margin-top:12px}
-.course-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.course-row a{display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;line-height:1.3}.course-row b{font-size:24px}@media(max-width:700px){.course-row{grid-template-columns:repeat(2,minmax(0,1fr))}.course-row a{padding:8px;overflow-wrap:anywhere}}
 .ln-ask{max-width:760px;width:100%;justify-self:center}
+/* Home: study icons. Mock test: exams, then numbered tests, as icons */
+.dash>a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-align:center}.dash>a:hover{border-color:#80a6c9;text-decoration:none}.dash h3{margin:0;font-size:15px;line-height:1.3}
+.dash-icon{display:grid;place-items:center;width:72px;height:72px;border-radius:18px;background:#dfe9f8;font-size:38px;line-height:1}
+.dash .forms{margin:0;padding:0;border:0;background:none;min-width:0}.dash .forms>details{height:100%}.dash .forms summary{min-height:0}.dash .forms:has([open]){grid-column:1/-1;border:2px solid #f3c98b;border-radius:18px;background:#fffaf0;padding:0 12px 12px}.dash .forms [open] .dash-icon{width:46px;height:46px;font-size:26px;border-radius:12px}
+#mt-home h3,.mt-name{margin:4px 0 8px;font-size:22px;scroll-margin-top:12px}#mt-home h4{margin:12px 0 8px;font-size:16px;color:var(--muted)}.mt-name:focus{outline:0}
+.mt-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.mt-papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin-bottom:14px}
+.mt-icons button,.mt-papers button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:12px 4px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;text-align:center;font-size:15px;line-height:1.3;overflow-wrap:anywhere}.mt-icons button:hover,.mt-papers button:hover{border-color:#80a6c9}
+.mt-icons span,.mt-papers span{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:#dfe9f8;font-size:30px;line-height:1}.mt-papers span{background:var(--blue);color:#fff;font-weight:800}.mt-papers button[data-paper="0"] span{background:#dfe9f8}.mt-papers .done span{background:#137a4b}.mt-papers small{color:var(--muted);font-size:13px}.mt-papers .done small{color:#137a4b;font-weight:700}
+.mt-more summary{cursor:pointer;font-weight:750;min-height:44px;padding-top:8px}.mt-idle button[type=submit]{display:none}#mt-timer{scroll-margin-top:12px}
+main:has([data-tool=mock-test]) :is(.crumb,.intro .tool-icon,.intro .eyebrow){display:none}main:has([data-tool=mock-test]) .intro{padding:0;margin:0 0 12px}main:has([data-tool=mock-test]) .intro h1{font-size:26px;margin:4px 0}main:has([data-tool=mock-test]) .intro p{font-size:15px;margin:0;line-height:1.5}
