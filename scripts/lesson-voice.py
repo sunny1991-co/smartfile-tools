@@ -1,7 +1,7 @@
 """Take finished lesson recordings into the site: lesson-voice.py FOLDER   (mp3 files "<chapter>-<part>.mp3" and times.json)
 The words are in data/voice/*.txt. Only a chapter whose every part is there, made from today's words, is taken; the rest keep
 the phone's own voice. Writes site/assets/voice/<chapter>-<part>-<line>.mp3 and site/assets/lesson-voice.js."""
-import hashlib, json, re, shutil, subprocess, sys
+import array, hashlib, json, re, shutil, subprocess, sys
 from pathlib import Path
 
 root, src = Path(__file__).resolve().parents[1], Path(sys.argv[1])
@@ -22,6 +22,14 @@ def pauses(mp3):
     return [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
 
 
+def quietest(mp3, t):
+    """No pause was heard at t: the middle of the quietest 40 ms close to it, so that no word is cut."""
+    raw = array.array("h", subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(t - 0.3), "-t", "0.6", "-i", str(mp3),
+                                           "-f", "s16le", "-ac", "1", "-ar", "8000", "-"], capture_output=True, check=True).stdout)
+    i = min(range(0, len(raw) - 320, 40), key=lambda i: sum(x * x for x in raw[i:i + 320]))
+    return round(t - 0.3 + (i + 160) / 8000, 3)
+
+
 shutil.rmtree(out, ignore_errors=True)
 out.mkdir()
 for name, parts in chapters.items():
@@ -33,11 +41,15 @@ for name, parts in chapters.items():
     for i in range(1, len(parts) + 1):
         mp3, at = src / f"{name}-{i}.mp3", times[f"{name}-{i}"]["at"]
         quiet = pauses(mp3)
+        ends = []
         for t in at[1:]:
             if min(abs(t - q) for q in quiet) > 0.05:
-                print("no pause at", name, i, t)
+                ends.append(quietest(mp3, t))
+                print("no pause at", name, i, t, "so cut at", ends[-1])
+            else:
+                ends.append(t - 0.12)
         # One file per line, cut inside the pause before it: a line can then start anywhere, on any server.
-        cuts, mark = [0, *(t - 0.12 for t in at[1:])], hashlib.sha256()
+        cuts, mark = [0, *ends], hashlib.sha256()
         for j, t in enumerate(cuts):
             f = out / f"{name}-{i}-{j + 1}.mp3"
             end = ["-to", str(cuts[j + 1])] if j + 1 < len(cuts) else []
