@@ -106,7 +106,7 @@ with sync_playwright() as p:
             page.clock.run_for(350)
             look=lambda:page.evaluate("""()=>{if(!document.querySelector('.ln-wide'))return null;const box=e=>e.getBoundingClientRect(),li=document.querySelector('#ln-written').lastChild,g=document.createRange();g.selectNodeContents(li);
               const b=box(document.querySelector('#ln-play')),w=box(document.querySelector('.ln-wave')),c=box(document.querySelector('.ln-controls')),hit=(p,q)=>p.right>q.left&&p.left<q.right&&p.bottom>q.top&&p.top<q.bottom;
-              return {t:li.textContent,stop:b.top>=0&&b.bottom<=innerHeight,free:![...g.getClientRects()].some(x=>hit(x,w)||hit(x,c)||x.bottom>innerHeight+1)};}""")
+              const y=e=>[Math.round(box(e).top),Math.round(box(e).bottom)],W=document.querySelector('.ln-wide');return {t:li.textContent,at:{line:y(li),text:[...g.getClientRects()].map(x=>[x.left,x.top,x.right,x.bottom].map(Math.round)).slice(-3),wave:[w.left,w.top,w.right,w.bottom].map(Math.round),buttons:y(document.querySelector('.ln-controls')),scroll:[W.scrollTop,W.scrollHeight,innerHeight],full:!!document.fullscreenElement},stop:b.top>=0&&b.bottom<=innerHeight,free:![...g.getClientRects()].some(x=>hit(x,w)||hit(x,c)||x.bottom>innerHeight+1)};}""")
             r=look()
             for _ in range(20):  # the full screen opens in real time, not by the test's clock
                 if not r or (r['stop'] and r['free']): break
