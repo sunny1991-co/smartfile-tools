@@ -4,13 +4,17 @@ globalThis.ExamAddaPaperBank=(q=>q.withLessons(q.paperBank()))(require('../scrip
 globalThis.ExamSchoolBank=require('../scripts/quiz-bank.cjs').schoolBank();
 const E=require('../site/assets/papers.js'),M=require('../site/assets/mocktest.js');
 const shape=Object.fromEntries(E.EXAMS.map(x=>[x.id,[E.total(x),x.min,x.mark,+x.neg.toFixed(2)]]));
-assert.deepEqual(shape,{'rrb-ntpc':[100,90,1,.33],'rrb-group-d':[100,90,1,.33],'rrb-alp':[75,60,1,.33],'rpf-constable':[120,90,1,.33],'up-police-constable':[150,120,2,0],'up-police-si':[160,120,2.5,0],'delhi-police-constable':[100,90,1,.25],'bihar-police-constable':[100,120,1,0],'ssc-gd':[80,60,2,.25],'ssc-cgl':[100,60,2,.5],'ssc-chsl':[100,60,2,.5],'ssc-mts':[90,90,3,1]});
+assert.deepEqual(shape,{'rrb-ntpc':[100,90,1,.33],'rrb-group-d':[100,90,1,.33],'rrb-alp':[75,60,1,.33],'rpf-constable':[120,90,1,.33],'up-police-constable':[150,120,2,0],'up-police-si':[160,120,2.5,0],'delhi-police-constable':[100,90,1,.25],'bihar-police-constable':[100,120,1,0],'ssc-gd':[80,60,2,.25],'ssc-cgl':[100,60,2,.5],'ssc-chsl':[100,60,2,.5],'ssc-mts':[90,90,3,1],
+ 'ib-security-assistant':[100,60,1,.25],'ib-mts':[100,60,1,.25],'upsssc-pet':[100,120,1,.25],'bssc-inter':[150,135,4,1],'mp-police-constable':[100,120,1,0],'rajasthan-police-constable':[150,120,1,.25],'haryana-cet':[100,105,1,0]});
+// Every exam and class sits in one folder of the page, and no folder is empty.
+{const inside=Object.values(E.FOLDERS).flatMap(f=>f.groups);assert.equal(new Set(inside).size,inside.length);for(const x of E.EXAMS)assert(inside.includes(x.group),x.id);for(const g of inside)assert(E.GROUPS[g]&&E.EXAMS.some(x=>x.group===g),g);for(const id of [...Object.keys(E.FOLDERS),...Object.keys(E.GROUPS)])assert(id==='computer'||!E.exam(id),id);}
+const text=p=>p.questions.map(q=>/^बाकी तीनों/.test(q.q)?q.q+q.o[q.a]:q.q);
 const ca=Array.from({length:8},(_,i)=>({id:'ca'+i,s:'ca',q:'CA '+i,o:['1','2','3','4'],a:0,e:'',t:''}));
 const valid=q=>{assert.equal(q.o.length,4);assert.equal(new Set(q.o).size,4,JSON.stringify(q));assert.ok(q.a>=0&&q.a<4);assert.ok(!/undefined|NaN|Infinity|\d\.\d{3}/.test(JSON.stringify([q.q,q.o,q.e])),JSON.stringify(q));};
 let made=0;
 for(const x of E.EXAMS){const seen=new Set();assert.ok(E.papers(x)>=4,x.id);
  for(let no=1;no<=E.papers(x);no++){const p=E.build(x.id,no,ca);made++;assert.equal(p.questions.length,E.total(x),x.id+no);
-  assert.equal(new Set(p.questions.map(q=>q.id)).size,p.questions.length,'repeat in '+x.id+no);p.questions.forEach(valid);
+  assert.equal(new Set(p.questions.map(q=>q.id)).size,p.questions.length,'repeat in '+x.id+no);assert.equal(new Set(text(p)).size,p.questions.length,'same question twice in '+x.id+no);p.questions.forEach(valid);
   assert.deepEqual(E.build(x.id,no,ca).questions.map(q=>q.id+q.a),p.questions.map(q=>q.id+q.a));
   x.sections.forEach((s,i)=>assert.equal(p.questions.filter(q=>q.sec===i).length,Object.values(s.mix).reduce((a,b)=>a+b,0)));
   for(const q of p.questions)if(q.s!=='ca'&&!(q.s==='gk')){assert.ok(!seen.has(q.id),'shared '+q.q);seen.add(q.id);}
@@ -32,9 +36,10 @@ const again={
  clock:q=>{const n=q.q.match(/\d+/g).map(Number),h=n[0],m=n[1]||0,d=Math.abs((h*60+m)/2-6*m);return Math.min(d,360-d);},
  algebra:q=>{const n=q.q.match(/\d+/g).map(Number);if(q.q.includes('x² +')||q.q.includes('x³ +')){const k=n[1],x=(k+Math.sqrt(k*k-4))/2,p=q.q.includes('x³')?3:2;return Math.round(x**p+x**-p);}if(q.q.includes('ab =')){const s=n[0],p=n[1],d=Math.sqrt(s*s-4*p),a=(s+d)/2,b=(s-d)/2;return Math.round(a*a+b*b);}return (n[2]-n[1])/n[0];},
  codesum:q=>{const w=/तो ([A-Z]+) = \?/.exec(q.q)[1];return [...w].reduce((s,c)=>s+c.charCodeAt(0)-64,0);},
+ ...Object.fromEntries(['table','graph'].map(k=>[k,q=>{const rows=q.q.split('\n').slice(1,-1).map(l=>[l.split(':')[0],Number(l.match(/\d+$/)[0])]),v=rows.map(x=>x[1]),of=n=>rows.findIndex(x=>x[0]===n),end=q.q.split('\n').at(-1),ans=q.o[q.a];if(/^सबसे/.test(end)){const w=end.includes('ज़्यादा')?Math.max(...v):Math.min(...v);assert.equal(v.filter(x=>x===w).length,1);assert.equal(v[of(ans)],w);return NaN;}const m=/^(\S+) और (\S+) में/.exec(end),sum=v.reduce((a,b)=>a+b);return m?Math.abs(v[of(m[1])]-v[of(m[2])]):end.includes('औसत')?sum/v.length:sum;}])),
  distance:q=>{const n=q.q.match(/\d+/g).map(Number);return Math.hypot(n[0],n[1]);}
 };
-for(const [s,kinds] of Object.entries(E.KINDS))for(const kind of Object.keys(kinds))for(let i=0;i<600;i++){const q=E.make(s,kind,'t'+i);valid(q);if(again[kind]){assert.equal(num(q.o[q.a]),again[kind](q),kind+' '+q.q);checked++;}}
+for(const [s,kinds] of Object.entries(E.KINDS))for(const kind of Object.keys(kinds))for(let i=0;i<600;i++){const q=E.make(s,kind,'t'+i);valid(q);if(again[kind]){const w=again[kind](q);if(!Number.isNaN(w))assert.equal(num(q.o[q.a]),w,kind+' '+q.q);checked++;}}
 // Timed parts cover every section once and add up to the exam's time; algebra and trigonometry only in CGL and CHSL.
 for(const x of E.EXAMS){if(x.blocks){assert.equal(x.blocks.reduce((s,b)=>s+b.min,0),x.min);assert.deepEqual(x.blocks.flatMap(b=>b.secs),x.sections.map((_,i)=>i));}
  const hard=E.build(x.id,1,ca).questions.some(q=>/^g:math:(algebra|trig|geometry|stats):/.test(q.id));assert.equal(hard,!!x.hard,x.id);}

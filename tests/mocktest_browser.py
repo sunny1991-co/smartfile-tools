@@ -6,6 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 FIXTURE=json.loads((ROOT/'tests'/'fixtures'/'quiz-bank.json').read_text(encoding='utf-8'))
 ANSWER={q['q']:q for d in FIXTURE['days'] for q in d['questions']}
 PAPER={q[0]:q[1] for l in json.loads(subprocess.check_output(['node','-e',"const q=require('./scripts/quiz-bank.cjs');console.log(JSON.stringify(q.withLessons(q.paperBank())))"],cwd=ROOT)).values() for q in l}
+FOLDER=json.loads(subprocess.check_output(['node','-e',"const E=require('./site/assets/papers.js');console.log(JSON.stringify(Object.fromEntries(E.EXAMS.map(x=>[x.id,[Object.keys(E.FOLDERS).find(f=>E.FOLDERS[f].groups.includes(x.group)),x.group]]))))"],cwd=ROOT))
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'site')))
@@ -35,6 +36,10 @@ with sync_playwright() as p:
 
     def choose(page,step):  # from anywhere on the page: back to the first icons, then this one
         while not page.locator('#mt-home').is_visible(): page.locator('.back').first.click()
+        m=re.fullmatch(r'\[data-exam=(.+)\]',step)
+        if m:  # an exam: central or state, then its department or state, then the exam
+            for f in FOLDER[m.group(1)]: page.locator(f'#mt-exams [data-folder={f}],#mt-folder [data-folder={f}]').first.click()
+            step='#mt-folder '+step
         page.locator(step).click()
 
     def wait(page,minutes):  # jump to the last half minute, then let the clock tick to the end
@@ -145,13 +150,23 @@ with sync_playwright() as p:
     # Full exam papers: the page opens on them, with each exam's own pattern, clock and marking.
     ctx,page=context();page.clock.install()
     page.goto(base+'/hi/tools/mock-test/')
-    expect(page.locator('#mt-exams button')).to_have_count(21);assert page.locator('#mt-list').is_hidden() and page.locator('button[type=submit]').is_hidden()
+    expect(page.locator('#mt-exams button')).to_have_count(4);assert page.locator('#mt-list').is_hidden() and page.locator('button[type=submit]').is_hidden()
     page.screenshot(path=str(shots/'hindi-mock-exams.png'),full_page=True)
+    # Central or state, then the state, then its exams: one list at a time, and Back goes up one list.
+    page.locator('[data-folder=state]').click();expect(page.locator('#mt-name')).to_have_text('राज्य सरकार की नौकरी');assert page.locator('#mt-home').is_hidden()
+    assert page.locator('#mt-folder button').count()==5;page.screenshot(path=str(shots/'hindi-mock-states.png'),full_page=True)
+    page.locator('[data-folder=up]').click();expect(page.locator('#mt-folder [data-exam]')).to_have_count(3)
+    page.locator('[data-exam=upsssc-pet]').click();expect(page.locator('#mt-papers button')).to_have_count(11);assert page.locator('#mt-folder').is_hidden()
+    page.locator('.back').first.click();expect(page.locator('#mt-name')).to_have_text('उत्तर प्रदेश')
+    page.locator('.back').first.click();expect(page.locator('#mt-name')).to_have_text('राज्य सरकार की नौकरी')
+    page.go_back();expect(page.locator('#mt-name')).to_have_text('उत्तर प्रदेश')
+    page.reload();expect(page.locator('#mt-folder [data-exam]')).to_have_count(3)
+    choose(page,'[data-folder=school]');expect(page.locator('#mt-folder [data-exam]')).to_have_count(8)
     choose(page,'[data-exam=rrb-ntpc]')
     expect(page.locator('#mt-pattern')).to_contain_text('100 सवाल, 100 अंक')
     expect(page.locator('#mt-pattern')).to_contain_text('हाँ, हर गलत जवाब पर −1/3')
     assert page.locator('#mt-neg').is_hidden() and page.locator('#mt-time').is_hidden() and page.locator('#mt-count').is_hidden() and page.locator('#mt-start').is_hidden()
-    page.go_back();expect(page.locator('#mt-home')).to_be_visible()  # the phone's back button: one step
+    page.go_back();expect(page.locator('#mt-name')).to_have_text('रेलवे')  # the phone's back button: one step
     choose(page,'[data-exam=up-police-constable]');expect(page.locator('#mt-name')).to_have_text('UP पुलिस कॉन्स्टेबल')
     names=page.locator('#mt-papers button b').all_inner_texts();assert names==[f'मॉक टेस्ट {i}' for i in range(1,11)]+['नया पेपर'],names
     page.locator('.mt-more summary').click()
@@ -176,7 +191,7 @@ with sync_playwright() as p:
     page.clock.fast_forward(7*86400*1000);page.reload();expect(page.locator('#mt-name')).to_be_visible();expect(page.locator('[data-paper="2"] small')).to_have_count(0)
     assert len(set(questions())&set(paper))<75
     # Leaving a running test: the phone's back button asks, then shows the list of exams.
-    page.locator('[data-paper="1"]').click();page.go_back();expect(page.locator('#mt-home')).to_be_visible();assert page.locator('#mt-test').is_hidden()
+    page.locator('[data-paper="1"]').click();page.go_back();expect(page.locator('#mt-folder')).to_be_visible();assert page.locator('#mt-test').is_hidden()
     choose(page,'[data-mtmode=wrong]');expect(page.locator('#mt-info')).to_contain_text('दोहराने के लिए')
     n=int(re.search(r'लिए (\d+)',page.locator('#mt-info').inner_text()).group(1));assert n>=149,n
     choose(page,'[data-mtmode=subject]');page.locator('#mt-subject').select_option('hindi')
