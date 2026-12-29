@@ -56,11 +56,11 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     assert page.locator('.dash a').count()==10 and page.locator('#tools').is_hidden() and page.locator('#forms').is_hidden()
     page.locator('.dash a[href="#forms"]').click();expect(page.locator('#forms')).to_be_visible();assert page.locator('.dash').is_hidden();page.locator('#forms .back').click();expect(page.locator('.dash')).to_be_visible()
     page.locator('.dash a[href="#tools"]').click();expect(page.locator('#tools')).to_be_visible();assert page.locator('.dash').is_hidden()
-    assert page.locator('.tile').count()==56
-    assert page.locator('.tile .tool-icon svg').count()==56
-    assert page.locator('.tool-group').count()==6
+    assert page.locator('.tile').count()==53
+    assert page.locator('.tile .tool-icon svg').count()==53
+    assert page.locator('.tool-group').count()==5
     shapes=page.locator('.tile svg').evaluate_all("(xs)=>xs.map(x=>x.innerHTML)")
-    assert len(set(shapes))==56
+    assert len(set(shapes))==53
     # Folders: closed at first, one open at a time, every tool in exactly one.
     expect(page.locator('.tile:visible')).to_have_count(0);page.locator('#group-photo summary').click();expect(page.locator('.tile:visible')).to_have_count(13)
     page.locator('#group-pdf summary').click();expect(page.locator('.tile:visible')).to_have_count(19);expect(page.locator('#group-photo')).not_to_have_attribute('open','')
@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     search.fill('photo se pdf');assert page.locator('.tile:visible').first.get_attribute('href')=='/tools/image-to-pdf/'
     search.fill('xyz-no-tool');expect(page.locator('.tile:visible')).to_have_count(0)
     expect(page.locator('#search-status')).to_contain_text('No tools found')
-    page.locator('#clear-search').click();expect(page.locator('.tile:visible')).to_have_count(0) and page.locator('.tool-group:visible').count()==6
+    page.locator('#clear-search').click();expect(page.locator('.tile:visible')).to_have_count(0) and page.locator('.tool-group:visible').count()==5
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     for width in (320,390,768,1280):
         page.set_viewport_size({'width':width,'height':844})
@@ -579,10 +579,10 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
     hrefs=page.locator('.tile:visible').evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert sorted(hrefs)==['/hi/tools/exam-photo/','/hi/tools/sign-pdf/','/hi/tools/signature/'],hrefs
     page.locator('#clear-search').click()
-    expect(page.locator('.tile:visible')).to_have_count(0) and page.locator('.tool-group:visible').count()==6
-    assert page.locator('.tile').count()==56
-    assert page.locator('.tile .tool-icon svg').count()==56
-    assert page.locator('.tool-group').count()==6
+    expect(page.locator('.tile:visible')).to_have_count(0) and page.locator('.tool-group:visible').count()==5
+    assert page.locator('.tile').count()==53
+    assert page.locator('.tile .tool-icon svg').count()==53
+    assert page.locator('.tool-group').count()==5
     for slug in ('exam-photo','compress-pdf','id-card','sheet-pdf','unlock-pdf','scan-pdf','pdf-jpg','name-date','sign-pdf','image-text','mask-aadhaar','krutidev-unicode','lock-pdf','typing-test','resume-maker','fd-calculator','rd-calculator','sip-calculator','emi-calculator','gst-calculator','percentage-calculator','income-tax-calculator','upi-qr','amount-in-words','cgpa-calculator','bmi-calculator','pdf-to-word','pdf-to-excel','word-to-pdf','edit-pdf','compress','resize','signature','crop','passport','image-to-pdf','age','convert','inspect','merge-pdf','split-pdf','qr','words','remove-pdf-pages','rotate-pdf','reorder-pdf','watermark-pdf','number-pdf','photo-sheet','photo-studio','background-changer','mock-test','learn'):
         page.goto(base+'/hi/tools/'+slug+'/')
         assert page.locator('html').get_attribute('lang')=='hi'

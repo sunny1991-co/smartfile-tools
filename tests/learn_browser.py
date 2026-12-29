@@ -51,7 +51,7 @@ with sync_playwright() as p:
     expect(page.locator('#ln-pos')).to_have_text('हिस्सा 1/6 · विजयनगर साम्राज्य')
     # The lecture runs as a video over the whole page; on the board behind, what is said stays written.
     page.locator('#ln-big').click();expect(page.locator('#ln-play')).to_contain_text('रोकें');box=page.locator('.ln-wide').bounding_box();assert box['width']>=390 and box['height']>=844,box
-    expect(page.locator('#ln-written li')).to_have_count(1)
+    expect(page.locator('#ln-written li')).to_have_count(1);expect(page.locator('#ln-head')).not_to_be_empty();assert page.evaluate("document.fonts.load('700 20px Kalam','क').then(f=>f.length)")==1
     page.clock.run_for(1500);assert said(page)[0][1]=='phone';assert 'तेरह सौ छत्तीस' in said(page)[1][0],said(page)
     page.locator('#ln-play').click();n=len(said(page));expect(page.locator('#ln-written li')).to_have_count((n-1)%4+1);page.clock.run_for(3000);assert len(said(page))==n  # stopped means stopped
     page.locator('#ln-play').click();page.clock.run_for(45000)
