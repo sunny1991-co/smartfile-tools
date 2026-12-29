@@ -10,7 +10,7 @@ for(const l of LESSONS)assert(listed.has(l.id),l.id+' is in no course');
 for(const c of COURSES)for(const s of c.subjects)for(const k of s.chapters)assert(k[2]||LESSONS.some(l=>l.id===k[0]),'no text yet: '+k[0]);
 for(const l of LESSONS){
  assert.match(l.id,/^[a-z-]+$/);for(const k of ['name','en','subject','icon','trick'])assert(l[k],l.id+' '+k);
- const own=!!l.parts[0].art;assert.equal(l.parts.length,own?6:4,l.id);if(own)assert(l.points.length>=5);assert.equal(l.quiz.length,own?5:3,l.id);
+ const own=!!l.parts[0].art;assert(own?l.parts.length===6:l.parts.length===4||l.parts.length===6,l.id+' '+l.parts.length);if(own)assert(l.points.length>=5);assert.equal(l.quiz.length,own?5:3,l.id);
  for(const p of l.parts){
   assert(p.title&&!/["<>&]/.test(p.title));if(p.board){const items=p.board.slice(2).split(p.board[0]==='f'?'>':';');assert(items.length<=8&&items.every(x=>x.trim()),l.id+' '+p.title);if(p.board[0]==='r')for(const x of items)assert(/^(\S|.+?\S)=\S/.test(x.trim()),l.id+': '+x);}
   const art=p.art?p.art():'';assert(!/undefined|NaN|style=|<script/.test(art),p.title);

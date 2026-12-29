@@ -83,7 +83,9 @@ function after(){const all=course.subjects[subject].chapters.filter(ready),k=all
 const ready=k=>root.SmartLessons.LESSONS.find(l=>l.id===k[0]);
 /* CBSE board: classes, then subjects. Only what is ready opens; the rest says "coming soon". */
 const OLDER=[["🧲","Physics","भौतिक विज्ञान"],["⚗️","Chemistry","रसायन विज्ञान"],["🧬","Biology","जीव विज्ञान"],["📐","Maths","गणित"],["🔤","English","अंग्रेज़ी"]];
-const BOARD={"class-x":["Class 10",[["🔬","Science","विज्ञान","class-ten"],["📐","Maths","गणित"],["🗺️","Social science","सामाजिक विज्ञान"],["✍️","Hindi","हिंदी"],["🔤","English","अंग्रेज़ी"]]],"class-xi":["Class 11",OLDER],"class-xii":["Class 12",OLDER]};
+const BOARD={"class-ix":["Class 9",[["🔬","Science","विज्ञान"],["📐","Maths","गणित"],["🗺️","Social science","सामाजिक विज्ञान"],["✍️","Hindi","हिंदी"],["🔤","English","अंग्रेज़ी"]]],"class-x":["Class 10",[["🔬","Science","विज्ञान","class-ten"],["📐","Maths","गणित"],["🗺️","Social science","सामाजिक विज्ञान"],["✍️","Hindi","हिंदी"],["🔤","English","अंग्रेज़ी"]]],"class-xi":["Class 11",OLDER],"class-xii":["Class 12",OLDER]};
+/* Mock tests that belong to a list here: a subject of a class (its number), or a whole course. They open on the mock test page. */
+const PAPERS={"class-ix":{1:"nine-science"},"class-x":{1:"ten-science"},"class-xi":{1:"eleven-physics",2:"eleven-chemistry",3:"eleven-biology"},"class-xii":{1:"twelve-physics",2:"twelve-chemistry",3:"twelve-biology"}},COURSE_PAPER={"class-ten":"ten-science",computer:"computer"};
 const MARKS={"ssc-gd":["🧮","🧩","🌍","✍️"]},lecs=n=>hindi?`${n} लेक्चर`:`${n} lecture${n===1?"":"s"}`,byId=x=>root.SmartCourses.find(c=>c.id===x);
 function picking(on){$("tool-form").classList.toggle("ln-pick",on);}
 function heading(t){document.querySelector("main h1").textContent=t;}
@@ -93,12 +95,15 @@ function item(cls,mark,name,small,to){const b=node(to?"a":"span",cls),i=node("sp
 function list(id){const L=hindi?1:0,soon=H("Coming soon","जल्द आएगा"),tile=(...x)=>item("ln-tile",...x),row=(...x)=>item("ln-row",...x),tests=`${hindi?"/hi":""}/tools/mock-test/`;
  const all=c=>c.subjects.reduce((n,s)=>n+s.chapters.filter(ready).length,0),courseTile=c=>tile(c.icon,c.name[L],lecs(all(c)),"#"+c.id);
  if(!id)return [H("Video lectures","वीडियो लेक्चर"),root.SmartCourses.map(courseTile)];
- if(id==="board")return [H("Class 10-12, CBSE board","10-12 CBSE बोर्ड"),Object.entries(BOARD).map(([to,[name]])=>tile(name.slice(6),name,"","#"+to))];
- if(BOARD[id])return [BOARD[id][0],BOARD[id][1].map(([i,en,hn,to])=>tile(i,H(en,hn),to?lecs(all(byId(to))):soon,to&&"#"+to))];
+ if(id==="board")return [H("Class 9-12, CBSE board","9-12 CBSE बोर्ड"),Object.entries(BOARD).map(([to,[name]])=>tile(name.slice(6),name,"","#"+to))];
+ const test=H("Mock test","मॉक टेस्ट");
+ if(BOARD[id]){const p=PAPERS[id],all_=Object.values(p);return [BOARD[id][0],[...BOARD[id][1].map(([i,en,hn,to],n)=>tile(i,H(en,hn),to?lecs(all(byId(to))):p[n+1]?test:soon,to?"#"+to:p[n+1]&&`#${id}.${n+1}`)),tile("📝",test,"",all_.length>1?`#${id}.test`:tests+"#"+all_[0])]];}
+ {const [cid,n]=id.split("."),b=BOARD[cid];if(b&&n==="test")return [`${b[0]}: ${test}`,Object.entries(PAPERS[cid]).map(([k,p])=>tile(b[1][k-1][0],H(b[1][k-1][1],b[1][k-1][2]),"",tests+"#"+p))];
+  if(b&&PAPERS[cid][n]&&!b[1][n-1][3])return [`${b[0]} ${H(b[1][n-1][1],b[1][n-1][2])}`,[row("📝",test,"",tests+"#"+PAPERS[cid][n]),row("🔒",H("Lectures","लेक्चर"),soon)],true];}
  if(id==="prep"){const c=byId("ssc-gd");return [H("Exam preparation","परीक्षा की तैयारी"),[courseTile(c),...c.subjects.map((s,i)=>tile(MARKS["ssc-gd"][i],s.name[L],lecs(s.chapters.filter(ready).length),`#ssc-gd.${i+1}`)),tile("📝",H("Mock tests","मॉक टेस्ट"),"",tests),tile("📰",H("Current affairs","करंट अफेयर्स"),"",tests+"#week"),tile("🔁",H("Revise mistakes","गलतियां दोहराएं"),"",tests+"#wrong")]];}
  const [cid,n]=id.split("."),c=byId(cid);if(!c)return null;const bare=t=>t.replace(/^\d+\. /,"");
- if(!n||!c.subjects[n-1])return [c.name[L],[...c.subjects.map((s,i)=>row((MARKS[cid]||[])[i]||ready(s.chapters.find(ready)).icon,s.name[L],lecs(s.chapters.filter(ready).length),`#${cid}.${i+1}`)),...(c.soon||[]).map((s,i)=>row("🔒",`${c.subjects.length+i+1}. ${s[L]}`,soon))],true];
- const s=c.subjects[n-1];return [bare(s.name[L]),s.chapters.map((k,i)=>{const l=ready(k);return row(l?l.icon:"📰",`${i+1}. ${l&&!hindi?l.en:k[1]}`,l||k[2]?"":soon,k[2]?`${hindi?"/hi":""}/tools/${k[2]}`:l&&"#"+k[0]);}),true];}
+ if(!n||!c.subjects[n-1])return [c.name[L],[...(COURSE_PAPER[cid]?[row("📝",test,"",tests+"#"+COURSE_PAPER[cid])]:[]),...c.subjects.map((s,i)=>row((MARKS[cid]||[])[i]||ready(s.chapters.find(ready)).icon,s.name[L],lecs(s.chapters.filter(ready).length),`#${cid}.${i+1}`)),...(c.soon||[]).map((s,i)=>row("🔒",`${c.subjects.length+i+1}. ${s[L]}`,soon))],true];
+ const s=c.subjects[n-1];return [bare(s.name[L]),[...s.chapters.map((k,i)=>{const l=ready(k);return row(l?l.icon:"📰",`${i+1}. ${l&&!hindi?l.en:k[1]}`,l||k[2]?"":soon,k[2]?`${hindi?"/hi":""}/tools/${k[2]}`:l&&"#"+k[0]);}),...(COURSE_PAPER[cid]?[row("📝",H("Test of this chapter","इस अध्याय का टेस्ट"),"",`${tests}#${COURSE_PAPER[cid]}.${n}`)]:[])],true];}
 /* Shows a list and nothing else. */
 let trail=[]; /* the lists passed on the way here, for Back */
 function pick([name,items,rows]){halt();screen(false);lesson=null;$("result").replaceChildren();$("status").textContent="";heading(name);$("ln-courses").className="full "+(rows?"ln-rows":"mt-icons");$("ln-courses").replaceChildren(...items);picking(true);}

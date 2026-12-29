@@ -31,12 +31,20 @@ with sync_playwright() as p:
     # Lists only: a class, all its subjects, the chapters, then the lectures; Back goes one list up each time.
     h1=page.locator('main h1');items=page.locator('#ln-courses>*');tap=lambda to:page.locator(f'#ln-courses a[href="#{to}"]').click();back=lambda:page.locator('.back').first.click()
     expect(items).to_have_count(5);assert page.locator('.ln-stage').is_hidden() and page.locator('button[type=submit]').is_hidden() and page.locator('.help p').first.is_hidden()
-    page.goto(base+'/hi/tools/learn/#board');expect(page.locator('#ln-courses b')).to_have_text(['Class 10','Class 11','Class 12'])
-    tap('class-x');expect(h1).to_have_text('Class 10');expect(page.locator('#ln-courses b')).to_have_text(['विज्ञान','गणित','सामाजिक विज्ञान','हिंदी','अंग्रेज़ी']);assert page.locator('#ln-courses a').count()==1
-    tap('class-ten');expect(items).to_have_count(13);assert page.locator('#ln-courses a').count()==6 and page.evaluate('document.documentElement.scrollWidth')<=390
-    tap('class-ten.3');expect(h1).to_have_text('धातु और अधातु');expect(items).to_have_count(9);tap('rust-alloys');expect(page.locator('#ln-pos')).to_be_visible();assert page.locator('#ln-after').is_hidden()
-    for name in ('धातु और अधातु','Class 10 विज्ञान','Class 10','10-12 CBSE बोर्ड'):back();expect(h1).to_have_text(name)
-    tap('class-xii');expect(page.locator('#ln-courses span.ln-tile')).to_have_count(5);page.go_back();expect(h1).to_have_text('10-12 CBSE बोर्ड');back();page.wait_for_url('**/hi/')
+    page.goto(base+'/hi/tools/learn/#board');expect(page.locator('#ln-courses b')).to_have_text(['Class 9','Class 10','Class 11','Class 12'])
+    tap('class-x');expect(h1).to_have_text('Class 10');expect(page.locator('#ln-courses b')).to_have_text(['विज्ञान','गणित','सामाजिक विज्ञान','हिंदी','अंग्रेज़ी','मॉक टेस्ट']);assert page.locator('#ln-courses a').count()==2
+    tap('class-ten');expect(items).to_have_count(14);assert page.locator('#ln-courses a').count()==7 and page.evaluate('document.documentElement.scrollWidth')<=390
+    tap('class-ten.3');expect(h1).to_have_text('धातु और अधातु');expect(items).to_have_count(10);tap('rust-alloys');expect(page.locator('#ln-pos')).to_be_visible();assert page.locator('#ln-after').is_hidden()
+    for name in ('धातु और अधातु','Class 10 विज्ञान','Class 10','9-12 CBSE बोर्ड'):back();expect(h1).to_have_text(name)
+    tap('class-xii');expect(page.locator('#ln-courses span.ln-tile')).to_have_count(2);tap('class-xii.test');expect(items).to_have_count(3);back();tap('class-xii.1');expect(h1).to_have_text('Class 12 भौतिक विज्ञान');expect(items).to_have_count(2);back();expect(h1).to_have_text('Class 12')
+    # A class's own mock test, taken from its list; Back returns to that list.
+    page.goto(base+'/hi/tools/learn/#class-ix.1');page.locator('#ln-courses a').click();page.wait_for_url('**/hi/tools/mock-test/#nine-science');expect(page.locator('#mt-name')).to_have_text('Class 9 विज्ञान');expect(page.locator('#mt-papers button')).to_have_count(3)
+    page.locator('[data-paper="2"]').click();expect(page.locator('#mt-pos')).to_contain_text('सवाल 1/20');page.locator('.mt-option').first.click();page.locator('button[type=submit]').click();expect(page.locator('#mt-result')).to_be_visible();assert page.locator('#mt-review li').count()==20 and 'nine' not in page.locator('#result').inner_text()
+    page.locator('.back').first.click();page.locator('.back').first.click();page.wait_for_url('**/hi/tools/learn/#class-ix.1');expect(h1).to_have_text('Class 9 विज्ञान')
+    # The test of one chapter: Class 10 and the computer course.
+    for at,name in (('class-ten.3','Class 10 विज्ञान: 3. धातु और अधातु'),('computer.5','कंप्यूटर कोर्स: 5. AI: कृत्रिम बुद्धि')):
+        page.goto(base+'/hi/tools/learn/#'+at);items.last.click();expect(page.locator('#mt-name')).to_have_text(name);page.locator('[data-paper="1"]').click();expect(page.locator('#mt-question')).not_to_be_empty();page.once('dialog',lambda d:d.accept());page.locator('.back').first.click();page.locator('.back').first.click();page.wait_for_url('**/learn/#'+at)
+    page.goto(base+'/hi/tools/learn/#board');tap('class-xii');page.go_back();expect(h1).to_have_text('9-12 CBSE बोर्ड');back();page.wait_for_url('**/hi/')
     # Opened from a link, Back still leads up to the lecture's own list.
     page.goto(base+'/hi/tools/learn/#percentage');expect(h1).to_contain_text('प्रतिशत');back();expect(h1).to_have_text('गणित');back();expect(h1).to_have_text('SSC GD कांस्टेबल')
     page.goto(base+'/hi/tools/learn/#prep');expect(items).to_have_count(8);tap('ssc-gd.3');expect(items).to_have_count(36);assert page.locator('#ln-courses a').count()==36;tap('vijayanagar')

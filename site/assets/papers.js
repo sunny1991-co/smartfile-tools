@@ -37,7 +37,12 @@ const EXAMS=[
  {name:["Numerical ability","संख्यात्मक योग्यता"],mix:{math:20}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:20}},{name:["General awareness","सामान्य जागरूकता"],mix:{gk:16,science:5,ca:3,computer:1}},{name:["English","अंग्रेज़ी"],mix:{english:25}}],
  note:["The first two subjects are Session 1, the last two Session 2. In the real exam Session 2 is checked only if you qualify in Session 1. Pattern of the last notification; check the new one.","पहले दो विषय सत्र 1 हैं, आख़िरी दो सत्र 2। असली परीक्षा में सत्र 1 में पास होने पर ही सत्र 2 जांचा जाता है। पैटर्न पिछली अधिसूचना का है; नई अधिसूचना देख लें।"]}
 ];
-const GROUPS={rail:["Railway","रेलवे"],police:["Police","पुलिस"],ssc:["SSC","SSC"]};
+const GROUPS={rail:["Railway","रेलवे"],police:["Police","पुलिस"],ssc:["SSC","SSC"],school:["Class 9 to 12","कक्षा 9 से 12"],computer:["Computer","कंप्यूटर"]};
+/* Tests of a class or course: objective questions only, as many different tests as its bank allows. home: its list on the learn page.
+   "ten-science.3" is the test of its third chapter. */
+const OBJECTIVE=["This test has objective (MCQ) questions only. The real board paper also has questions with written answers.","इस टेस्ट में सिर्फ ऑब्जेक्टिव (MCQ) सवाल हैं। बोर्ड के असली पेपर में लिखकर जवाब देने वाले सवाल भी आते हैं।"];
+const SCHOOL=[["nine-science","class-ix.1","sci-nine","Class 9 Science","Class 9 विज्ञान"],["ten-science","class-ten","sci-ten","Class 10 Science","Class 10 विज्ञान"],["eleven-physics","class-xi.1","phy-eleven","Class 11 Physics","Class 11 भौतिक विज्ञान"],["eleven-chemistry","class-xi.2","chem-eleven","Class 11 Chemistry","Class 11 रसायन विज्ञान"],["eleven-biology","class-xi.3","bio-eleven","Class 11 Biology","Class 11 जीव विज्ञान"],["twelve-physics","class-xii.1","phy-twelve","Class 12 Physics","Class 12 भौतिक विज्ञान"],["twelve-chemistry","class-xii.2","chem-twelve","Class 12 Chemistry","Class 12 रसायन विज्ञान"],["twelve-biology","class-xii.3","bio-twelve","Class 12 Biology","Class 12 जीव विज्ञान"],["computer","computer","computer-course","Computer course","कंप्यूटर कोर्स"]]
+ .map(([id,home,s,en,hi])=>({id,home,group:id==="computer"?"computer":"school",name:[en,hi],min:s==="computer-course"?20:25,mark:1,neg:0,sections:[{name:[en,hi],mix:{[s]:20}}],...(id==="computer"?{}:{note:OBJECTIVE})}));
 const MAX_PAPERS=5;
 /* ---- helpers ---- */
 function hash(s){let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return h;}
@@ -199,13 +204,20 @@ const order=new Map(kinds.map((k,i)=>[k,i]));return out.sort((a,b)=>order.get(a.
 /* The checked bank: {gk:[[question, right, wrong, wrong, wrong, reason], …], …} → questions with their options mixed. */
 let cache=null;
 function bank(){if(cache)return cache;const raw=root.ExamAddaPaperBank||{},out={gk:[],hindi:[],science:[],computer:[],english:[]};for(const s of Object.keys(out))for(const x of Array.isArray(raw[s])?raw[s]:[]){const id="p"+hash(x[0]).toString(36),r=rand(id),o=r.shuffle(x.slice(1,5));out[s].push({id,s,t:"",h:"",q:x[0],o,a:o.indexOf(x[1]),e:x[5]});}return cache=out;}
-function find(id){const m=/^g:(math|reasoning):([a-z]+):([\w-]{1,60})$/.exec(id);if(m)return make(m[1],m[2],m[3]);for(const l of Object.values(bank()))for(const q of l)if(q.id===id)return q;return null;}
-const exam=id=>EXAMS.find(x=>x.id===id)||null,total=x=>x.sections.reduce((n,s)=>n+Object.values(s.mix).reduce((a,b)=>a+b,0),0);
+function school(){if(schools)return schools;const raw=root.ExamSchoolBank||{};schools={};for(const x of SCHOOL)for(const s of Object.keys(x.sections[0].mix))schools[s]=(Array.isArray(raw[s])?raw[s]:[]).map(x=>{const id="p"+hash(x[0]).toString(36),r=rand(id),o=r.shuffle(x.slice(1,5));return{id,s,t:x[6],h:"",q:x[0],o,a:o.indexOf(x[1]),e:x[5],ch:x[7]};});return schools;}
+let schools=null;
+function find(id){const m=/^g:(math|reasoning):([a-z]+):([\w-]{1,60})$/.exec(id);if(m)return make(m[1],m[2],m[3]);for(const l of [...Object.values(bank()),...Object.values(school())])for(const q of l)if(q.id===id)return q;return null;}
+const MIN_CHAPTER=10;
+function exam(id){const x=[...EXAMS,...SCHOOL].find(x=>x.id===id);if(x)return x;const m=/^([a-z-]+)\.(\d{1,2})$/.exec(id),y=m&&SCHOOL.find(x=>x.id===m[1]);if(!y)return null;const s=Object.keys(y.sections[0].mix)[0],ch=Number(m[2]),l=school()[s].filter(q=>q.ch===ch),n=Math.min(20,l.length);if(!ch||n<MIN_CHAPTER)return null;
+return{...y,id,ch,home:y.home+"."+ch,name:y.name.map(t=>`${t}: ${ch}. ${l[0].t}`),min:n,sections:[{name:[l[0].t,l[0].t],mix:{[s]:n}}]};}
+/* How many numbered tests an exam has: a class test only as many as have no question in common. */
+const tests=x=>x.home?Math.max(1,Math.min(TESTS,Math.floor(school()[Object.keys(x.sections[0].mix)[0]].filter(q=>!x.ch||q.ch===x.ch).length/total(x)))):TESTS;
+const total=x=>x.sections.reduce((n,s)=>n+Object.values(s.mix).reduce((a,b)=>a+b,0),0);
 /* How many papers have no bank question in common (at most 5). */
 function papers(x){const b=bank();let n=MAX_PAPERS;for(const s of x.sections)for(const [k,c] of Object.entries(s.mix))if(b[k])n=Math.min(n,Math.floor(b[k].length/c));return n;}
 /* Paper no (1…): {exam, no, questions}, each question with sec = its section's number. ca: approved current affairs, newest first. */
 /* no "new-<seed>": a paper made now. Its bank questions are the ones this device has not shown yet, else the ones shown longest ago (seen: ids, oldest first). more: the daily quiz questions, which grow every day. */
-function build(id,no,ca,seen,more){const x=exam(id),b=bank(),own=/^new-\w{1,30}$/.test(no);if(!x||!own&&!(no>=1&&no<=papers(x)))return null;const at=new Map((seen||[]).map((q,i)=>[q,i])),when=q=>at.has(q.id)?at.get(q.id):-1,fresh=list=>list.slice().sort((p,q)=>when(p)-when(q));const used=new Set(),questions=[],take=list=>list.forEach(q=>used.add(q.id));
+function build(id,no,ca,seen,more){const x=exam(id),b=x&&x.home?Object.fromEntries(Object.entries(school()).map(([k,l])=>[k,x.ch?l.filter(q=>q.ch===x.ch):l])):bank(),own=/^new-\w{1,30}$/.test(no);if(!x||!own&&!(no>=1&&no<=papers(x)))return null;const at=new Map((seen||[]).map((q,i)=>[q,i])),when=q=>at.has(q.id)?at.get(q.id):-1,fresh=list=>list.slice().sort((p,q)=>when(p)-when(q));const used=new Set(),questions=[],take=list=>list.forEach(q=>used.add(q.id));
 const order=s=>own?fresh(rand(`${id}-${no}-${s}`).shuffle([...b[s],...(more||[]).filter(q=>q.s===s)])).filter(q=>!used.has(q.id)):rand(`${id}-${s}`).shuffle(b[s]);
 x.sections.forEach((sec,i)=>{const list=[];for(const [s,n] of Object.entries(sec.mix)){let part;
 if(KINDS[s])part=made(s,n,`${id}-${no}`,x.hard);else if(s==="ca"){part=own?fresh([...(ca||[]),...order("gk")]).filter(q=>!used.has(q.id)).slice(0,n):(ca||[]).slice((no-1)*n,no*n);/* too little news yet: GK that none of this exam's papers uses, else any not in this paper */
@@ -218,7 +230,7 @@ return{exam:x,no,questions};}
 const TESTS=10;
 const week=t=>{const d=new Date(t);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7);};
 const monday=w=>new Date((w*7-3)*864e5).toISOString().slice(0,10);
-function weekly(id,no,w,ca,more){if(!exam(id)||!Number.isInteger(no)||no<1||no>TESTS)return null;const from=monday(w),old=l=>(l||[]).filter(q=>!q.date||q.date<from);let seen=[],p=null;for(let i=1;i<=no;i++){p=build(id,`new-w${w}t${i}`,old(ca),seen,old(more));seen=seen.concat(p.questions.map(q=>q.id));}return{...p,no};}
-root.SmartPapers={EXAMS,GROUPS,KINDS,TESTS,make,made,bank,find,exam,total,papers,build,week,monday,weekly};
+function weekly(id,no,w,ca,more){const x=exam(id);if(!x||!Number.isInteger(no)||no<1||no>tests(x))return null;const from=monday(w),old=l=>(l||[]).filter(q=>!q.date||q.date<from);let seen=[],p=null;for(let i=1;i<=no;i++){p=build(id,`new-w${w}t${i}`,old(ca),seen,old(more));seen=seen.concat(p.questions.map(q=>q.id));}return{...p,no};}
+root.SmartPapers={SCHOOL,school,tests,EXAMS,GROUPS,KINDS,TESTS,make,made,bank,find,exam,total,papers,build,week,monday,weekly};
 if(typeof module==="object"&&module.exports)module.exports=root.SmartPapers;
 })(typeof globalThis!=="undefined"?globalThis:this);

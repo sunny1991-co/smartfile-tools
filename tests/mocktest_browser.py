@@ -145,7 +145,7 @@ with sync_playwright() as p:
     # Full exam papers: the page opens on them, with each exam's own pattern, clock and marking.
     ctx,page=context();page.clock.install()
     page.goto(base+'/hi/tools/mock-test/')
-    expect(page.locator('#mt-exams button')).to_have_count(12);assert page.locator('#mt-list').is_hidden() and page.locator('button[type=submit]').is_hidden()
+    expect(page.locator('#mt-exams button')).to_have_count(21);assert page.locator('#mt-list').is_hidden() and page.locator('button[type=submit]').is_hidden()
     page.screenshot(path=str(shots/'hindi-mock-exams.png'),full_page=True)
     choose(page,'[data-exam=rrb-ntpc]')
     expect(page.locator('#mt-pattern')).to_contain_text('100 सवाल, 100 अंक')

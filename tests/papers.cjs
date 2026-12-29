@@ -1,6 +1,7 @@
 /* Exam papers: patterns, no repeated questions, valid options, and maths/reasoning answers worked out again here. */
 const assert=require('node:assert/strict');
 globalThis.ExamAddaPaperBank=(q=>q.withLessons(q.paperBank()))(require('../scripts/quiz-bank.cjs'));
+globalThis.ExamSchoolBank=require('../scripts/quiz-bank.cjs').schoolBank();
 const E=require('../site/assets/papers.js'),M=require('../site/assets/mocktest.js');
 const shape=Object.fromEntries(E.EXAMS.map(x=>[x.id,[E.total(x),x.min,x.mark,+x.neg.toFixed(2)]]));
 assert.deepEqual(shape,{'rrb-ntpc':[100,90,1,.33],'rrb-group-d':[100,90,1,.33],'rrb-alp':[75,60,1,.33],'rpf-constable':[120,90,1,.33],'up-police-constable':[150,120,2,0],'up-police-si':[160,120,2.5,0],'delhi-police-constable':[100,90,1,.25],'bihar-police-constable':[100,120,1,0],'ssc-gd':[80,60,2,.25],'ssc-cgl':[100,60,2,.5],'ssc-chsl':[100,60,2,.5],'ssc-mts':[90,90,3,1]});
@@ -54,6 +55,11 @@ for(const x of E.EXAMS){let seen=[],n=0;const used=new Set(),pool=Object.fromEnt
   assert.deepEqual(ids(E.weekly(x.id,2,at,[day('2027-01-05','tuesday'),...news])),week[1],x.id);
   const one=new Set(week[0]);assert(!week[1].some(q=>one.has(q)),x.id+' 1 and 2 share');
   const next=ids(E.weekly(x.id,1,at+1,news));assert(next.filter(q=>one.has(q)).length<E.total(x)/2,x.id+' next week');}}
+// Class and computer tests: only that class's questions, no question in two of its tests, every question found again; a chapter's test asks that chapter only.
+{let n=0;const at=E.week(Date.now()),own=x=>Object.keys(x.sections[0].mix)[0];for(const x of [...E.SCHOOL,...E.SCHOOL.flatMap(x=>Array.from({length:20},(_,i)=>E.exam(x.id+'.'+i))).filter(Boolean)]){const seen=new Set(),pool=E.school()[own(x)];assert(pool.length>=40,x.id);if(!x.ch)assert(E.tests(x)>=2,x.id);
+ for(let no=1;no<=E.tests(x);no++){n++;const p=E.weekly(x.id,no,at,ca);assert.equal(p.questions.length,E.total(x),x.id);for(const q of p.questions){/* typed by hand, so 0.00450 and 6.022 are meant */assert(q.o.length===4&&new Set(q.o).size===4&&q.o.every(Boolean)&&q.a>=0&&q.a<4&&!/undefined|\bNaN\b/.test(JSON.stringify(q)),q.q);assert(q.t&&q.e,q.q);assert.equal(q.s,own(x));if(x.ch)assert.equal(q.ch,x.ch);assert(!seen.has(q.id),x.id+' repeats '+q.q);seen.add(q.id);assert.equal(E.find(q.id).q,q.q);}}
+ assert.equal(E.weekly(x.id,E.tests(x)+1,at,ca),null);assert.equal(E.build(x.id,'new-1',ca,[]).questions.length,E.total(x));}
+ for(const id of ['ten-science.1','ten-science.6','computer.1','computer.5'])assert(E.exam(id),id);for(const id of ['ten-science.0','ten-science.14','nine-science.1','ssc-gd.1'])assert.equal(E.exam(id),null,id);console.log(`PASS ${n} class and chapter tests, ${Object.values(E.school()).flat().length} questions`);}
 // Revise mistakes finds paper questions again, made ones too.
 const ids=[up.questions[0].id,up.questions[149].id],back=M.pick({days:[]},{mode:'wrong',wrong:ids,extra:ids.map(E.find)});assert.equal(back.questions.length,2);
 console.log(`PASS ${E.EXAMS.length} exam patterns, ${made} papers without repeats, ${checked} answers worked out twice, marks by exam rule`);
