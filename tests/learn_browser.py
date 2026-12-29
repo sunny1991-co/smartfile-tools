@@ -33,7 +33,7 @@ with sync_playwright() as p:
     expect(items).to_have_count(5);assert page.locator('.ln-stage').is_hidden() and page.locator('button[type=submit]').is_hidden() and page.locator('.help p').first.is_hidden()
     page.goto(base+'/hi/tools/learn/#board');expect(page.locator('#ln-courses b')).to_have_text(['Class 10','Class 11','Class 12'])
     tap('class-x');expect(h1).to_have_text('Class 10');expect(page.locator('#ln-courses b')).to_have_text(['विज्ञान','गणित','सामाजिक विज्ञान','हिंदी','अंग्रेज़ी']);assert page.locator('#ln-courses a').count()==1
-    tap('class-ten');expect(items).to_have_count(13);assert page.locator('#ln-courses a').count()==5 and page.evaluate('document.documentElement.scrollWidth')<=390
+    tap('class-ten');expect(items).to_have_count(13);assert page.locator('#ln-courses a').count()==6 and page.evaluate('document.documentElement.scrollWidth')<=390
     tap('class-ten.3');expect(h1).to_have_text('धातु और अधातु');expect(items).to_have_count(9);tap('rust-alloys');expect(page.locator('#ln-pos')).to_be_visible();assert page.locator('#ln-after').is_hidden()
     for name in ('धातु और अधातु','Class 10 विज्ञान','Class 10','10-12 CBSE बोर्ड'):back();expect(h1).to_have_text(name)
     tap('class-xii');expect(page.locator('#ln-courses span.ln-tile')).to_have_count(5);page.go_back();expect(h1).to_have_text('10-12 CBSE बोर्ड');back();page.wait_for_url('**/hi/')
@@ -98,6 +98,19 @@ with sync_playwright() as p:
     page.clock.set_fixed_time('2027-01-05T10:00:00+05:30');page.goto(base+'/#forms');expect(page.locator('.form-state')).to_have_text(['5 days left','29 days left'])
     page.clock.set_fixed_time('2027-03-01T10:00:00+05:30');page.goto(base+'/tools/mock-test/');expect(page.locator('.forms')).to_have_count(0);page.goto(base+'/#forms');expect(page.locator('#forms')).to_contain_text('No open form');assert page.locator('.badge').count()==0;ctx.close()
     print('PASS forms box: days left, closed forms hidden, practice paper link')
+
+    # The smallest phones: all through a lecture the stop button is in reach, and the line being said is not covered.
+    for size,lecture in (((320,568),'body-glands'),((360,740),'body-glands'),((844,390),'cell-breathing')):
+        ctx,page=opened('/hi/tools/learn/#'+lecture,fake(HINDI));page.set_viewport_size({'width':size[0],'height':size[1]});page.locator('#ln-big').click();seen=set()
+        for _ in range(45):
+            page.clock.run_for(350)
+            r=page.evaluate("""()=>{if(!document.querySelector('.ln-wide'))return null;const box=e=>e.getBoundingClientRect(),li=document.querySelector('#ln-written').lastChild,g=document.createRange();g.selectNodeContents(li);
+              const b=box(document.querySelector('#ln-play')),w=box(document.querySelector('.ln-wave')),c=box(document.querySelector('.ln-controls')),hit=(p,q)=>p.right>q.left&&p.left<q.right&&p.bottom>q.top&&p.top<q.bottom;
+              return {t:li.textContent,stop:b.top>=0&&b.bottom<=innerHeight,free:![...g.getClientRects()].some(x=>hit(x,w)||hit(x,c)||x.bottom>innerHeight+1)};}""")
+            if not r: break
+            seen.add(r['t']);assert r['stop'] and r['free'],(size,r)
+        assert len(seen)==12,(size,len(seen));ctx.close()
+    print('PASS small phones: the stop button and the line being said are always visible')
 
     # Pictures of every part, for a person to look at; nothing may be wider than the phone.
     ctx,page=opened('/hi/tools/learn/#ssc-gd',fake(HINDI));page.screenshot(path=str(shots/'hindi-learn.png'),full_page=True)
