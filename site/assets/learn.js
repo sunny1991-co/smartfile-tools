@@ -25,7 +25,9 @@ function mark(){if(!lesson)return;const p=lesson.parts[part];$("ln-progress").ma
 function write(lines){const box=$("ln-written");box.replaceChildren(...lines.slice(0,row+1).map((t,i)=>{const li=node("li");if(i<row){li.textContent=root.SmartLessons.shown(t);return li;}li.className="now";
  root.SmartLessons.shown(t).split(" ").forEach((w,k)=>{const s=node("span","",w);s.style.animationDelay=(k*.3/Number($("ln-speed").value)).toFixed(2)+"s";li.append(s," ");});return li;}));follow();}
 /* The line being said stays in view, also when the screen has just opened or the phone was turned. */
-function follow(){const li=$("ln-written").lastChild;if(wide&&li)li.scrollIntoView({block:"nearest"});}
+function follow(){const li=$("ln-written").lastChild;if(!wide||!li)return;
+ // Measured here: older Chrome does not leave room for the buttons by itself.
+ const p=$("ln-player"),r=li.getBoundingClientRect(),low=r.bottom+14-p.querySelector(".ln-controls").getBoundingClientRect().top;if(low>0)p.scrollTop+=low;else if(r.top<0)p.scrollTop+=r.top-8;}
 function show(){const p=lesson.parts[part],n=lesson.parts.length,S=root.SmartLessons;$("ln-pos").textContent=`${H("Part","हिस्सा")} ${part+1}/${n} · ${lesson.name}`;picture(part,$("ln-picture"),$("ln-credit"));
  $("ln-prev").disabled=part===0;$("ln-next").disabled=part===n-1;mark();}
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
