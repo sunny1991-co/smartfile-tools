@@ -1,6 +1,6 @@
 """Browser test of the learn page. The browser's voice is replaced by a stand-in that notes what it was asked to say."""
 from pathlib import Path
-import os, threading, functools, http.server
+import os, time, threading, functools, http.server
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -104,9 +104,13 @@ with sync_playwright() as p:
         ctx,page=opened('/hi/tools/learn/#'+lecture,fake(HINDI));page.set_viewport_size({'width':size[0],'height':size[1]});page.locator('#ln-big').click();seen=set()
         for _ in range(45):
             page.clock.run_for(350)
-            r=page.evaluate("""()=>{if(!document.querySelector('.ln-wide'))return null;const box=e=>e.getBoundingClientRect(),li=document.querySelector('#ln-written').lastChild,g=document.createRange();g.selectNodeContents(li);
+            look=lambda:page.evaluate("""()=>{if(!document.querySelector('.ln-wide'))return null;const box=e=>e.getBoundingClientRect(),li=document.querySelector('#ln-written').lastChild,g=document.createRange();g.selectNodeContents(li);
               const b=box(document.querySelector('#ln-play')),w=box(document.querySelector('.ln-wave')),c=box(document.querySelector('.ln-controls')),hit=(p,q)=>p.right>q.left&&p.left<q.right&&p.bottom>q.top&&p.top<q.bottom;
               return {t:li.textContent,stop:b.top>=0&&b.bottom<=innerHeight,free:![...g.getClientRects()].some(x=>hit(x,w)||hit(x,c)||x.bottom>innerHeight+1)};}""")
+            r=look()
+            for _ in range(20):  # the full screen opens in real time, not by the test's clock
+                if not r or (r['stop'] and r['free']): break
+                time.sleep(.05);r=look()
             if not r: break
             seen.add(r['t']);assert r['stop'] and r['free'],(size,r)
         assert len(seen)==12,(size,len(seen));ctx.close()
