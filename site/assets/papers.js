@@ -10,13 +10,13 @@ const T=1/3;
    A pattern change: edit the row here and the table on the page follows. */
 const LAST=["Pattern of the last exam as published on exam sites; check the new official notice.","पैटर्न पिछली परीक्षा का है, जैसा परीक्षा वेबसाइटों पर मिला; नया सरकारी नोटिस देख लें।"];
 const EXAMS=[
-{id:"rrb-ntpc",group:"rail",name:["RRB NTPC (CBT 1)","RRB NTPC (CBT 1)"],min:90,mark:1,neg:T,sections:[
+{id:"rrb-ntpc",group:"central",name:["RRB NTPC (CBT 1)","RRB NTPC (CBT 1)"],min:90,mark:1,neg:T,sections:[
  {name:["General awareness","सामान्य जागरूकता"],mix:{gk:20,science:12,ca:5,computer:3}},{name:["Mathematics","गणित"],mix:{math:30}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:30}}]},
-{id:"rrb-group-d",group:"rail",name:["RRB Group D (CBT)","RRB ग्रुप D (CBT)"],min:90,mark:1,neg:T,sections:[
+{id:"rrb-group-d",group:"central",name:["RRB Group D (CBT)","RRB ग्रुप D (CBT)"],min:90,mark:1,neg:T,sections:[
  {name:["General science","सामान्य विज्ञान"],mix:{science:25}},{name:["Mathematics","गणित"],mix:{math:25}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:30}},{name:["GK and current affairs","GK और करंट अफेयर्स"],mix:{gk:14,ca:6}}]},
-{id:"rrb-alp",group:"rail",name:["RRB ALP (CBT 1)","RRB ALP, लोको पायलट (CBT 1)"],min:60,mark:1,neg:T,sections:[
+{id:"rrb-alp",group:"central",name:["RRB ALP (CBT 1)","RRB ALP, लोको पायलट (CBT 1)"],min:60,mark:1,neg:T,sections:[
  {name:["Mathematics","गणित"],mix:{math:25}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:25}},{name:["General science","सामान्य विज्ञान"],mix:{science:25}}]},
-{id:"rpf-constable",group:"rail",name:["RPF Constable","RPF कॉन्स्टेबल"],min:90,mark:1,neg:T,sections:[
+{id:"rpf-constable",group:"central",name:["RPF Constable","RPF कॉन्स्टेबल"],min:90,mark:1,neg:T,sections:[
  {name:["General awareness","सामान्य जागरूकता"],mix:{gk:34,science:8,ca:5,computer:3}},{name:["Arithmetic","अंकगणित"],mix:{math:35}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:35}}]},
 {id:"up-police-constable",group:"up",name:["UP Police Constable","UP पुलिस कॉन्स्टेबल"],min:120,mark:2,neg:0,sections:[
  {name:["General knowledge","सामान्य ज्ञान"],mix:{gk:20,up:8,science:4,ca:4,computer:2}},{name:["General Hindi","सामान्य हिंदी"],mix:{hindi:37}},{name:["Numerical ability","संख्यात्मक योग्यता"],mix:{math:38}},{name:["Mental aptitude and reasoning","मानसिक अभिरुचि और रीज़निंग"],mix:{reasoning:37}}],
@@ -24,22 +24,22 @@ const EXAMS=[
 {id:"up-police-si",group:"up",name:["UP Police SI (Sub Inspector)","UP पुलिस SI (दारोगा)"],min:120,mark:2.5,neg:0,sections:[
  {name:["General Hindi","सामान्य हिंदी"],mix:{hindi:40}},{name:["Law, constitution and GK","मूलविधि, संविधान और सामान्य ज्ञान"],mix:{gk:22,law:6,up:6,science:3,ca:3}},{name:["Numerical and mental ability","संख्यात्मक और मानसिक योग्यता"],mix:{math:40}},{name:["Mental aptitude and reasoning","मानसिक अभिरुचि और रीज़निंग"],mix:{reasoning:40}}],
  note:["The real paper asks more basic law (moolvidhi) than this one; practise it separately too.","असली पेपर में मूलविधि (कानून) के सवाल इससे ज़्यादा आते हैं, उनकी तैयारी अलग से भी करें।"]},
-{id:"delhi-police-constable",group:"force",name:["Delhi Police Constable","दिल्ली पुलिस कॉन्स्टेबल"],min:90,mark:1,neg:0.25,sections:[
+{id:"delhi-police-constable",group:"central",name:["Delhi Police Constable","दिल्ली पुलिस कॉन्स्टेबल"],min:90,mark:1,neg:0.25,sections:[
  {name:["GK and current affairs","GK और करंट अफेयर्स"],mix:{gk:35,science:8,ca:7}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:25}},{name:["Numerical ability","संख्यात्मक योग्यता"],mix:{math:15}},{name:["Computer","कंप्यूटर"],mix:{computer:10}}]},
 {id:"bihar-police-constable",group:"bihar",name:["Bihar Police Constable","बिहार पुलिस कॉन्स्टेबल"],min:120,mark:1,neg:0,sections:[
  {name:["General Hindi","सामान्य हिंदी"],mix:{hindi:20}},{name:["GK and current affairs","GK और करंट अफेयर्स"],mix:{gk:22,bihar:8,ca:5}},{name:["General science","सामान्य विज्ञान"],mix:{science:20}},{name:["Mathematics","गणित"],mix:{math:25}}],
  note:["Some posts (such as Special Branch) have −0.25; check your notification. The split between subjects is approximate, and the real paper also has English.","कुछ पदों (जैसे स्पेशल ब्रांच) में −0.25 है; अपनी अधिसूचना देखें। विषयों का बंटवारा लगभग है, और असली पेपर में अंग्रेज़ी भी आती है।"]},
-{id:"ssc-gd",group:"ssc",name:["SSC GD Constable","SSC GD कॉन्स्टेबल"],min:60,mark:2,neg:0.25,sections:[
+{id:"ssc-gd",group:"central",name:["SSC GD Constable","SSC GD कॉन्स्टेबल"],min:60,mark:2,neg:0.25,sections:[
  {name:["Reasoning","रीज़निंग"],mix:{reasoning:20}},{name:["GK and awareness","सामान्य ज्ञान"],mix:{gk:12,science:5,ca:3}},{name:["Elementary mathematics","प्रारंभिक गणित"],mix:{math:20}},{name:["Hindi","हिंदी"],mix:{hindi:20}}]},
-...[["ssc-cgl",["SSC CGL (Tier 1)","SSC CGL (टियर 1)"]],["ssc-chsl",["SSC CHSL (Tier 1)","SSC CHSL (टियर 1)"]]].map(([id,name])=>({id,group:"ssc",name,min:60,mark:2,neg:0.5,hard:true,blocks:[0,1,2,3].map(k=>({min:15,secs:[k]})),sections:[
+...[["ssc-cgl",["SSC CGL (Tier 1)","SSC CGL (टियर 1)"]],["ssc-chsl",["SSC CHSL (Tier 1)","SSC CHSL (टियर 1)"]]].map(([id,name])=>({id,group:"central",name,min:60,mark:2,neg:0.5,hard:true,blocks:[0,1,2,3].map(k=>({min:15,secs:[k]})),sections:[
  {name:["Reasoning","रीज़निंग"],mix:{reasoning:25}},{name:["General awareness","सामान्य जागरूकता"],mix:{gk:16,science:5,ca:3,computer:1}},{name:["Quantitative aptitude","गणित"],mix:{math:25}},{name:["English","अंग्रेज़ी"],mix:{english:25}}],
  note:["From 2026 each subject has its own 15 minutes; unused time does not carry over. The real paper has more figure and passage questions.","2026 से हर विषय के अलग 15 मिनट हैं; बचा समय अगले विषय में नहीं जुड़ता। असली पेपर में चित्र और गद्यांश वाले सवाल भी आते हैं।"]})),
-{id:"ssc-mts",group:"ssc",name:["SSC MTS and Havaldar","SSC MTS और हवलदार"],min:90,mark:3,neg:1,negText:["Session 1: no. Session 2: −1 per wrong answer","सत्र 1: नहीं। सत्र 2: हर गलत जवाब पर −1"],blocks:[{min:45,secs:[0,1],neg:0},{min:45,secs:[2,3],neg:1}],sections:[
+{id:"ssc-mts",group:"central",name:["SSC MTS and Havaldar","SSC MTS और हवलदार"],min:90,mark:3,neg:1,negText:["Session 1: no. Session 2: −1 per wrong answer","सत्र 1: नहीं। सत्र 2: हर गलत जवाब पर −1"],blocks:[{min:45,secs:[0,1],neg:0},{min:45,secs:[2,3],neg:1}],sections:[
  {name:["Numerical ability","संख्यात्मक योग्यता"],mix:{math:20}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:20}},{name:["General awareness","सामान्य जागरूकता"],mix:{gk:16,science:5,ca:3,computer:1}},{name:["English","अंग्रेज़ी"],mix:{english:25}}],
  note:["The first two subjects are Session 1, the last two Session 2. In the real exam Session 2 is checked only if you qualify in Session 1. Pattern of the last notification; check the new one.","पहले दो विषय सत्र 1 हैं, आख़िरी दो सत्र 2। असली परीक्षा में सत्र 1 में पास होने पर ही सत्र 2 जांचा जाता है। पैटर्न पिछली अधिसूचना का है; नई अधिसूचना देख लें।"]}
 ];
 const EXTRA=[
-...[["ib-security-assistant",["IB Security Assistant (Tier 1)","IB सिक्योरिटी असिस्टेंट (टियर 1)"],[{name:["General awareness","सामान्य जागरूकता"],mix:{gk:13,ca:7}},{name:["General studies","सामान्य अध्ययन"],mix:{gk:12,science:8}}]],["ib-mts",["IB MTS (Tier 1)","IB MTS (टियर 1)"],[{name:["General awareness","सामान्य जागरूकता"],mix:{gk:25,science:8,ca:7}}]]].map(([id,name,gk])=>({id,group:"force",name,min:60,mark:1,neg:0.25,sections:[...gk,
+...[["ib-security-assistant",["IB Security Assistant (Tier 1)","IB सिक्योरिटी असिस्टेंट (टियर 1)"],[{name:["General awareness","सामान्य जागरूकता"],mix:{gk:13,ca:7}},{name:["General studies","सामान्य अध्ययन"],mix:{gk:12,science:8}}]],["ib-mts",["IB MTS (Tier 1)","IB MTS (टियर 1)"],[{name:["General awareness","सामान्य जागरूकता"],mix:{gk:25,science:8,ca:7}}]]].map(([id,name,gk])=>({id,group:"central",name,min:60,mark:1,neg:0.25,sections:[...gk,
  {name:["Quantitative aptitude","गणित"],mix:{math:20}},{name:["Reasoning","रीज़निंग"],mix:{reasoning:20}},{name:["English","अंग्रेज़ी"],mix:{english:20}}],note:LAST})),
 {id:"upsssc-pet",group:"up",name:["UPSSSC PET","UPSSSC PET"],min:120,mark:1,neg:0.25,sections:[
  {name:["History, geography, economy and constitution","इतिहास, भूगोल, अर्थव्यवस्था और संविधान"],mix:{gk:25}},{name:["General science","सामान्य विज्ञान"],mix:{science:5}},{name:["Elementary arithmetic","प्रारंभिक अंकगणित"],mix:{math:5}},{name:["General Hindi","सामान्य हिंदी"],mix:{hindi:5}},{name:["General English","सामान्य अंग्रेज़ी"],mix:{english:5}},{name:["Logic and reasoning","तर्क और रीज़निंग"],mix:{reasoning:5}},{name:["Current affairs and general awareness","करंट अफेयर्स और सामान्य जागरूकता"],mix:{ca:10,up:6,gk:4}},{name:["Unseen Hindi passages","अपठित हिंदी गद्यांश"],mix:{passage:10}},{name:["Graphs and tables","ग्राफ और तालिका"],mix:{data:20}}],
@@ -56,9 +56,8 @@ const EXTRA=[
  note:["In the real paper the last 25 questions are about Haryana; here 12 are. There is a separate rule for questions left blank on the OMR sheet: read it in the notice. "+LAST[0],"असली पेपर में आख़िरी 25 सवाल हरियाणा से जुड़े होते हैं; यहां 12 हैं। OMR में सवाल खाली छोड़ने का अलग नियम है, उसे नोटिस में पढ़ लें। "+LAST[1]]}
 ];
 EXAMS.push(...EXTRA);
-/* Where an exam sits on the page: central or state → department or state → exam. */
-const GROUPS={rail:["Railway","रेलवे"],ssc:["SSC","SSC"],force:["Delhi Police and IB","दिल्ली पुलिस और IB"],up:["Uttar Pradesh","उत्तर प्रदेश"],bihar:["Bihar","बिहार"],mp:["Madhya Pradesh","मध्य प्रदेश"],rajasthan:["Rajasthan","राजस्थान"],haryana:["Haryana","हरियाणा"],school:["Class 9 to 12","कक्षा 9 से 12"],computer:["Computer","कंप्यूटर"]};
-const FOLDERS={central:{name:["Central government jobs","केंद्र सरकार की नौकरी"],groups:["rail","ssc","force"]},state:{name:["State government jobs","राज्य सरकार की नौकरी"],groups:["up","bihar","mp","rajasthan","haryana"]}};
+/* Where an exam sits on the page: central or its state → exam → full paper or one subject → Mock Test 1, 2, 3 */
+const GROUPS={central:["Central government","केंद्र सरकार"],up:["Uttar Pradesh","उत्तर प्रदेश"],bihar:["Bihar","बिहार"],mp:["Madhya Pradesh","मध्य प्रदेश"],rajasthan:["Rajasthan","राजस्थान"],haryana:["Haryana","हरियाणा"],school:["Class 9 to 12","कक्षा 9 से 12"],computer:["Computer","कंप्यूटर"]};
 /* Tests of a class or course: objective questions only, as many different tests as its bank allows. home: its list on the learn page.
    "ten-science.3" is the test of its third chapter. */
 const OBJECTIVE=["This test has objective (MCQ) questions only. The real board paper also has questions with written answers.","इस टेस्ट में सिर्फ ऑब्जेक्टिव (MCQ) सवाल हैं। बोर्ड के असली पेपर में लिखकर जवाब देने वाले सवाल भी आते हैं।"];
@@ -242,14 +241,17 @@ let schools=null;
 function find(id){const m=/^g:(math|reasoning|data):([a-z]+):([\w-]{1,60})$/.exec(id);if(m)return make(m[1],m[2],m[3]);for(const l of [...Object.values(bank()),...Object.values(school())])for(const q of l)if(q.id===id)return q;return null;}
 const about=q=>q.q.split('" ')[0];
 const MIN_CHAPTER=10;
-function exam(id){const x=[...EXAMS,...SCHOOL].find(x=>x.id===id);if(x)return x;const m=/^([a-z-]+)\.(\d{1,2})$/.exec(id),y=m&&SCHOOL.find(x=>x.id===m[1]);if(!y)return null;const s=Object.keys(y.sections[0].mix)[0],ch=Number(m[2]),l=school()[s].filter(q=>q.ch===ch),n=Math.min(20,l.length);if(!ch||n<MIN_CHAPTER)return null;
+/* "ssc-gd.0" is the full paper, "ssc-gd.2" only its second subject: that part's questions (10 at least), its share of the time and its marking. */
+function part(x,k){if(!k)return{...x,full:true};const sec=x.sections[k-1];if(!sec)return null;const n=Object.values(sec.mix).reduce((a,b)=>a+b,0),times=Math.max(1,Math.ceil(10/n)),block=(x.blocks||[]).find(b=>b.secs.includes(k-1)),of=block?block.secs.reduce((a,i)=>a+Object.values(x.sections[i].mix).reduce((a,b)=>a+b,0),0):total(x);
+return{id:`${x.id}.${k}`,group:x.group,name:x.name.map((t,i)=>`${t}: ${sec.name[i]}`),min:Math.max(5,Math.round((block?block.min:x.min)*n*times/of)),mark:x.mark,neg:block&&block.neg!==undefined?block.neg:x.neg,hard:x.hard,part:true,note:["The time is this subject's share of the paper's time.","समय पूरे पेपर के समय में से इस विषय का हिस्सा है।"],sections:[{name:sec.name,mix:Object.fromEntries(Object.entries(sec.mix).map(([s,c])=>[s,c*times]))}]};}
+function exam(id){const x=[...EXAMS,...SCHOOL].find(x=>x.id===id);if(x)return x;const m=/^([a-z-]+)\.(\d{1,2})$/.exec(id),whole=m&&EXAMS.find(x=>x.id===m[1]);if(whole)return part(whole,Number(m[2]));const y=m&&SCHOOL.find(x=>x.id===m[1]);if(!y)return null;const s=Object.keys(y.sections[0].mix)[0],ch=Number(m[2]),l=school()[s].filter(q=>q.ch===ch),n=Math.min(20,l.length);if(!ch||n<MIN_CHAPTER)return null;
 return{...y,id,ch,home:y.home+"."+ch,name:y.name.map(t=>`${t}: ${ch}. ${l[0].t}`),min:n,sections:[{name:[l[0].t,l[0].t],mix:{[s]:n}}]};}
 /* How many numbered tests an exam has: a class test only as many as have no question in common. */
-const tests=x=>x.home?Math.max(1,Math.min(TESTS,Math.floor(school()[Object.keys(x.sections[0].mix)[0]].filter(q=>!x.ch||q.ch===x.ch).length/total(x)))):TESTS;
+const tests=x=>x.home?Math.max(1,Math.min(TESTS,Math.floor(school()[Object.keys(x.sections[0].mix)[0]].filter(q=>!x.ch||q.ch===x.ch).length/total(x)))):x.part?Math.max(2,Math.min(TESTS,papers(x,TESTS))):TESTS;
 const total=x=>x.sections.reduce((n,s)=>n+Object.values(s.mix).reduce((a,b)=>a+b,0),0);
 /* How many papers have no bank question in common (at most 5). */
 const uses=(x,k)=>x.sections.reduce((n,s)=>n+(s.mix[k]||0),0);/* questions of one subject in the whole paper */
-function papers(x){const b=bank();let n=MAX_PAPERS;for(const k of new Set(x.sections.flatMap(s=>Object.keys(s.mix)))){const c=uses(x,k);if(b[k])n=Math.min(n,Math.floor(b[k].length/c));}return n;}
+function papers(x,most=MAX_PAPERS){const b=bank();let n=most;for(const k of new Set(x.sections.flatMap(s=>Object.keys(s.mix)))){const c=uses(x,k);if(b[k])n=Math.min(n,Math.floor(b[k].length/c));}return n;}
 /* Paper no (1…): {exam, no, questions}, each question with sec = its section's number. ca: approved current affairs, newest first. */
 /* no "new-<seed>": a paper made now. Its bank questions are the ones this device has not shown yet, else the ones shown longest ago (seen: ids, oldest first). more: the daily quiz questions, which grow every day. */
 function build(id,no,ca,seen,more){const x=exam(id),b=x&&x.home?Object.fromEntries(Object.entries(school()).map(([k,l])=>[k,x.ch?l.filter(q=>q.ch===x.ch):l])):bank(),own=/^new-\w{1,30}$/.test(no);if(!x||!own&&!(no>=1&&no<=papers(x)))return null;const at=new Map((seen||[]).map((q,i)=>[q,i])),when=q=>at.has(q.id)?at.get(q.id):-1,fresh=list=>list.slice().sort((p,q)=>when(p)-when(q));const used=new Set(),questions=[],take=list=>list.forEach(q=>used.add(q.id));
@@ -257,7 +259,7 @@ const group=(l,s)=>{if(s!=="passage")return l;const at=[...new Set(l.map(about))
 const order=s=>own?fresh(group(rand(`${id}-${no}-${s}`).shuffle([...b[s],...(more||[]).filter(q=>q.s===s)]),s)).filter(q=>!used.has(q.id)):group(rand(`${id}-${s}`).shuffle(b[s]),s);
 const before={},texts={};/* a subject in two sections: the second goes on where the first stopped */
 x.sections.forEach((sec,i)=>{const list=[];for(const [s,n] of Object.entries(sec.mix)){let part;const off=before[s]||0;before[s]=off+n;
-if(KINDS[s])part=made(s,n,`${id}-${no}`+(off?`-s${i}`:""),x.hard,texts[s]=texts[s]||new Set());else if(s==="ca"){part=own?fresh([...(ca||[]),...order("gk")]).filter(q=>!used.has(q.id)).slice(0,n):(ca||[]).slice((no-1)*n,no*n);/* too little news yet: GK that none of this exam's papers uses, else any not in this paper */
+if(KINDS[s])part=made(s,n,`${id.replace(".","_")}-${no}`+(off?`-s${i}`:""),x.hard,texts[s]=texts[s]||new Set());else if(s==="ca"){part=own?fresh([...(ca||[]),...order("gk")]).filter(q=>!used.has(q.id)).slice(0,n):(ca||[]).slice((no-1)*n,no*n);/* too little news yet: GK that none of this exam's papers uses, else any not in this paper */
 if(!own&&part.length<n){const mix=x.sections.reduce((m,y)=>m+(y.mix.gk||0),0),g=order("gk"),rest=g.slice(papers(x)*mix),at=rest.length?(no-1)*n%rest.length:0,spare=[...rest.slice(at),...rest.slice(0,at),...g].filter((q,j,a)=>!used.has(q.id)&&a.indexOf(q)===j);part=part.concat(spare.slice(0,n-part.length));}}
 else part=own?order(s).slice(0,n):order(s).slice((no-1)*uses(x,s)+off,(no-1)*uses(x,s)+off+n);
 take(part);list.push(...part);}
@@ -268,6 +270,6 @@ const TESTS=10;
 const week=t=>{const d=new Date(t);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7);};
 const monday=w=>new Date((w*7-3)*864e5).toISOString().slice(0,10);
 function weekly(id,no,w,ca,more){const x=exam(id);if(!x||!Number.isInteger(no)||no<1||no>tests(x))return null;const from=monday(w),old=l=>(l||[]).filter(q=>!q.date||q.date<from);let seen=[],p=null;for(let i=1;i<=no;i++){p=build(id,`new-w${w}t${i}`,old(ca),seen,old(more));seen=seen.concat(p.questions.map(q=>q.id));}return{...p,no};}
-root.SmartPapers={SCHOOL,school,tests,EXAMS,GROUPS,FOLDERS,KINDS,TESTS,make,made,bank,find,exam,total,papers,build,week,monday,weekly};
+root.SmartPapers={SCHOOL,school,tests,EXAMS,GROUPS,KINDS,TESTS,make,made,bank,find,exam,total,papers,build,week,monday,weekly};
 if(typeof module==="object"&&module.exports)module.exports=root.SmartPapers;
 })(typeof globalThis!=="undefined"?globalThis:this);
