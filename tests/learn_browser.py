@@ -30,7 +30,7 @@ with sync_playwright() as p:
     ctx,page=opened('/hi/tools/learn/',fake(HINDI))
     # Lists only: a class, all its subjects, the chapters, then the lectures; Back goes one list up each time.
     h1=page.locator('main h1');items=page.locator('#ln-courses>*');tap=lambda to:page.locator(f'#ln-courses a[href="#{to}"]').click();back=lambda:page.locator('.back').first.click()
-    expect(items).to_have_count(5);assert page.locator('.ln-stage').is_hidden() and page.locator('button[type=submit]').is_hidden() and page.locator('.help p').first.is_hidden()
+    expect(items).to_have_count(6);assert page.locator('.ln-stage').is_hidden() and page.locator('button[type=submit]').is_hidden() and page.locator('.help p').first.is_hidden()
     page.goto(base+'/hi/tools/learn/#board');expect(page.locator('#ln-courses b')).to_have_text(['Class 9','Class 10','Class 11','Class 12'])
     tap('class-x');expect(h1).to_have_text('Class 10');expect(page.locator('#ln-courses b')).to_have_text(['विज्ञान','गणित','सामाजिक विज्ञान','हिंदी','अंग्रेज़ी','मॉक टेस्ट']);assert page.locator('#ln-courses a').count()==2
     tap('class-ten');expect(items).to_have_count(14);assert page.locator('#ln-courses a').count()==7 and page.evaluate('document.documentElement.scrollWidth')<=390
@@ -47,7 +47,7 @@ with sync_playwright() as p:
     page.goto(base+'/hi/tools/learn/#board');tap('class-xii');page.go_back();expect(h1).to_have_text('9-12 CBSE बोर्ड');back();page.wait_for_url('**/hi/')
     # Opened from a link, Back still leads up to the lecture's own list.
     page.goto(base+'/hi/tools/learn/#percentage');expect(h1).to_contain_text('प्रतिशत');back();expect(h1).to_have_text('गणित');back();expect(h1).to_have_text('SSC GD कांस्टेबल')
-    page.goto(base+'/hi/tools/learn/#prep');expect(items).to_have_count(8);tap('ssc-gd.3');expect(items).to_have_count(36);assert page.locator('#ln-courses a').count()==36;tap('vijayanagar')
+    page.goto(base+'/hi/tools/learn/#prep');expect(items).to_have_count(9);tap('ssc-gd.3');expect(items).to_have_count(36);assert page.locator('#ln-courses a').count()==36;tap('vijayanagar')
     expect(page.locator('#ln-pos')).to_have_text('हिस्सा 1/6 · विजयनगर साम्राज्य')
     # The lecture runs as a video over the whole page; on the board behind, what is said stays written.
     page.locator('#ln-big').click();expect(page.locator('#ln-play')).to_contain_text('रोकें');box=page.locator('.ln-wide').bounding_box();assert box['width']>=390 and box['height']>=844,box
@@ -77,6 +77,10 @@ with sync_playwright() as p:
     expect(page.locator('#ln-title')).to_contain_text('संधि');page.screenshot(path=str(shots/'hindi-learn-chapter.png'),full_page=True)
     page.locator('#ln-question').fill('बिरयानी की विधि');page.locator('#ln-askgo').click();expect(page.locator('#ln-answer')).to_contain_text('नहीं है')
     wide=page.evaluate('''()=>{const bad=[],W=()=>document.documentElement.scrollWidth>390;for(const c of SmartCourses){for(const id of [c.id,...c.subjects.map((s,i)=>c.id+'.'+(i+1))]){SmartLearn.route(id);if(W()||!document.querySelector('#ln-courses a'))bad.push(id);}}for(const l of SmartLessons.LESSONS){SmartLearn.route(l.id);if(document.querySelectorAll('.ln-part').length!==l.parts.length||W())bad.push(l.id);}return bad;}''');assert not wide,wide
+    # From a subject of a job to its video lectures, and Back to the job.
+    page.goto(base+'/hi/tools/mock-test/#up');expect(page.locator('#mt-folder a')).to_have_text('🎬 UP का GK: वीडियो लेक्चर');page.locator('[data-exam=up-police-constable]').click();page.locator('[data-subject="up-police-constable.1"]').click()
+    expect(page.locator('#mt-video a')).to_have_count(3);page.locator('#mt-video a').first.click();page.wait_for_url('**/hi/tools/learn/#up-gk');expect(items).to_have_count(4);page.locator('.back').first.click();page.wait_for_url('**/mock-test/#up-police-constable.1');expect(page.locator('#mt-papers')).to_be_visible()
+    page.goto(base+'/hi/tools/learn/#up-gk');tap('up-gk.2');expect(items).to_have_count(3);tap('up-freedom');expect(page.locator('.ln-part')).to_have_count(6);back();expect(h1).to_have_text('UP: इतिहास')
     page.goto(base+'/hi/tools/learn/#ssc-gd.3');page.locator('#ln-courses a[href$="#week"]').click();page.wait_for_url('**/hi/tools/mock-test/#week');expect(page.locator('#mt-mode')).to_have_value('week')
     ctx.close();print('PASS tap a line, speed, change topic and questions')
 
