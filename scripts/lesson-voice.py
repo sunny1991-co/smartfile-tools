@@ -23,7 +23,13 @@ def pauses(mp3):
 
 
 def quietest(mp3, t):
-    """No pause was heard at t: the middle of the quietest 40 ms close to it, so that no word is cut."""
+    """No clear pause was heard at t: the middle of the nearest short pause, else of the quietest 40 ms, so that no word is cut."""
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mp3), "-af", "silencedetect=n=-30dB:d=0.06", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    short = [(float(e), float(d)) for e, d in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log)]
+    end, long = min(short, key=lambda x: abs(x[0] - t))
+    if abs(end - t) < 0.5:
+        return round(end - long / 2, 3)
     raw = array.array("h", subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(t - 0.3), "-t", "0.6", "-i", str(mp3),
                                            "-f", "s16le", "-ac", "1", "-ar", "8000", "-"], capture_output=True, check=True).stdout)
     i = min(range(0, len(raw) - 320, 40), key=lambda i: sum(x * x for x in raw[i:i + 320]))
