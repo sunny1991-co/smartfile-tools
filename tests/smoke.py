@@ -53,7 +53,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
         path=d/name;event.value.save_as(path);return path
     page.goto(base)
     # Ten icons; the tools and forms open as views of this page and Back closes them.
-    assert page.locator('.dash a').count()==10 and page.locator('#tools').is_hidden() and page.locator('#forms').is_hidden()
+    assert page.locator('.dash a').count()==9 and not page.locator('.dash a[href*=interview]').count() and page.locator('#tools').is_hidden() and page.locator('#forms').is_hidden()
     page.locator('.dash a[href="#forms"]').click();expect(page.locator('#forms')).to_be_visible();assert page.locator('.dash').is_hidden();page.locator('#forms .back').click();expect(page.locator('.dash')).to_be_visible()
     page.locator('.dash a[href="#tools"]').click();expect(page.locator('#tools')).to_be_visible();assert page.locator('.dash').is_hidden()
     assert page.locator('.tile').count()==53
