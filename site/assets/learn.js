@@ -37,7 +37,7 @@ const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.classNa
 /* The picture board of a chapter from data/lessons: "f:" steps with arrows, "c:" cards, "r:" a table. */
 function board(spec){const kind=spec[0],e=node("div","ln-board ln-"+kind),items=spec.slice(2).split(kind==="f"?">":";").map(t=>t.trim());
  if(kind==="f")items.forEach((t,i)=>{if(i){const a=node("i","","➜");a.setAttribute("aria-hidden","true");e.append(a);}e.append(node("span","",t));});
- else for(const t of items){const m=t.match(/^(\S|.+?\S)=(?=\S)(.*)$/),d=node("div");if(m)d.append(node("b","",m[1]),node("span","",m[2]));else d.append(node("b","",t));e.append(d);}
+ else for(const t of items){const m=t.match(/^(\S|.+?\S)=(?=\S)(.*)$/),d=node("div");if(m)d.append(node("b",m[1][0]==="="?"formula":"",m[1]),node("span","",m[2]));else d.append(node("b","",t));e.append(d);}
  return e;}
 /* Part i in a box: a real photo with its label and credit, the chapter's board, or the drawing (also when the photo cannot load, as offline). */
 function picture(i,box,credit){const p=lesson.parts[i],f=(root.SmartLessonPhotos||{})[lesson.id+"-"+(i+1)];credit.replaceChildren();box.classList.toggle("ln-boardbox",!!p.board);

@@ -24,7 +24,7 @@
 .ln-board{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;color:#17233c;font-size:20px;font-weight:700;line-height:1.45;text-align:center;overflow-wrap:anywhere}
 .ln-f span{padding:9px 14px;border-radius:12px;background:#fff;border:2px solid #7c3aed}.ln-f span:last-child{background:#dcfce7;border-color:#16a34a}.ln-f i{font-style:normal;color:#7c3aed}
 .ln-c div{flex:1 1 118px;display:grid;gap:4px;padding:12px 8px;border-radius:14px;background:#fff;border-bottom:5px solid #f59e0b}.ln-c b{font-size:26px}.ln-c span{font-size:18px}
-.ln-r{display:grid;gap:6px;justify-content:stretch}.ln-r div{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;background:#fff;text-align:left;border-left:5px solid #2563eb}.ln-r span{font-weight:600}
+.ln-r{display:grid;gap:6px;justify-content:stretch}.ln-r div{display:grid;grid-template-columns:minmax(min-content,1fr) minmax(min-content,1.25fr);gap:8px;align-items:center;padding:8px 12px;border-radius:10px;background:#fff;text-align:left;border-left:5px solid #2563eb}.ln-r span{font-weight:600}
 .ln-ask{border:2px solid #7c3aed;border-radius:16px;padding:12px 16px;background:#faf7ff}.ln-ask h3{margin:0 0 4px}.ln-askrow{display:flex;gap:8px;margin-top:8px}.ln-askrow input{flex:1;min-width:0;font-size:18px}.ln-askrow .button{margin:0;width:auto}
 #ln-answer:not(:empty){margin-top:12px;font-size:21px;line-height:1.7}#ln-answer h4{margin:0 0 8px;font-size:23px}#ln-answer p{margin:6px 0}#ln-answer .ln-board{padding:12px 8px;border-radius:12px;background:#eef6ff}.ln-more{display:block;font:inherit;font-size:17px;font-weight:700;margin-top:10px;padding:10px 14px;min-height:44px;border:2px solid #7c3aed;border-radius:12px;background:#fff;color:#5b21b6;cursor:pointer;text-align:left}
 #ln-lines li.on button{background:#fff3c4;font-weight:700}
@@ -65,3 +65,4 @@
 @media(orientation:landscape) and (max-height:560px),(min-width:700px) and (min-height:561px){.ln-wide .ln-screen{display:grid;grid-template:auto 1fr/44% 1fr;align-items:center}.ln-wide .ln-head{grid-column:1/-1}}
 @media(orientation:landscape) and (max-height:560px){.ln-wide .ln-screen{gap:4px 14px;padding:6px 12px}.ln-wide .ln-head{font-size:21px;border-bottom-width:3px}}
 @media(prefers-reduced-motion:reduce){.ln-wide .ln-head{animation:none}}
+/* A box is as wide as its longest word, so that no word is broken in two; only a long formula may break. */.ln-c b,.ln-c span,.ln-r b,.ln-r span{overflow-wrap:break-word}.ln-board .formula{overflow-wrap:anywhere}
