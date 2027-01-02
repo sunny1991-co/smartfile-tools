@@ -3,376 +3,1132 @@
 हर अक्षर का एक नाम होता है और एक आवाज़।
 B का नाम बी है, पर आवाज़ ब है।
 C कभी क बोलता है, जैसे cat, और कभी स, जैसे city।
+हिंदी में क का नाम भी क है और आवाज़ भी क, इसलिए हमें यह बात अजीब लगती है।
+पढ़ना आवाज़ से आता है, नाम से नहीं, इसलिए दोनों साथ याद करो।
+G भी दो तरह बोलता है, go में ग, और gem में ज।
 # पांच स्वर|c:A=apple;E=egg;I=ink;O=orange;U=umbrella
 अंग्रेज़ी में पांच स्वर हैं, A, E, I, O और U।
 बाकी इक्कीस अक्षर व्यंजन हैं।
 लगभग हर शब्द में एक स्वर ज़रूर होता है।
+Y कभी-कभी स्वर का काम करता है, जैसे sky और my।
+एक ही स्वर कई आवाज़ देता है, cat का a अलग है, और cake का a अलग।
+शब्द के आखिर में e हो, तो वह अक्सर खुद चुप रहकर पहले वाले स्वर को लंबा कर देता है।
 # दो अक्षर, एक आवाज़|r:sh=श: ship;ch=च: chair;th=थ, द: three, this;ph=फ: phone;oo=ऊ: food
 कभी दो अक्षर मिलकर एक आवाज़ देते हैं।
 S और H मिलकर श बोलते हैं, जैसे ship।
 P और H मिलकर फ बोलते हैं, जैसे phone।
+th की दो आवाज़ हैं, three में थ जैसी, और this में द जैसी।
+इसके लिए जीभ को दांतों के बीच हल्का सा लाओ, और हवा छोड़ो।
+ee और ea से अक्सर लंबी ई बनती है, जैसे feet और tea।
 # चुप अक्षर|r:know=नो, K चुप;write=राइट, W चुप;hour=आवर, H चुप;listen=लिसन, T चुप
 कुछ अक्षर लिखे जाते हैं, पर बोले नहीं जाते।
 know में K चुप रहता है, इसे नो बोलते हैं।
 hour में H चुप रहता है, इसे आवर बोलते हैं।
+गलती मत समझो, सब लोग इन्हें ऐसे ही सीखते हैं, एक-एक करके।
+daughter में gh चुप है, इसे डॉटर बोलते हैं।
+knife, knee और knock, तीनों में आगे वाला K चुप है, यह परिवार याद रखो।
+# छोटा स्वर, बड़ा स्वर|r:cap=कैप: टोपी;cape=केप: आखिर में e;kit=किट;kite=काइट: पतंग;hop=हॉप: कूदना;hope=होप: उम्मीद
+आखिर में e लगा, और पूरा शब्द बदल गया।
+kit में छोटी इ है, पर kite में आई सुनाई देता है।
+hop यानी एक पैर पर कूदना, और hope यानी उम्मीद।
+सोचकर बताओ, not में e जोड़ो, तो note कैसे बोलोगे?
+नोट, आवाज़ ऑ से ओ हो गई।
+इस e को लोग जादू वाला e कहते हैं, वह खुद चुप है।
+# नया शब्द कैसे पढ़ें|f:शब्द को तोड़ो>हर टुकड़े की आवाज़>जोड़कर बोलो>शब्दकोश में सुनो
+लंबा शब्द देखकर डरो मत, उसे रोटी की तरह टुकड़ों में तोड़ो।
+fantastic को बोलो, fan, tas, tic।
+अब तीनों जोड़ो, fantastic, यानी बहुत बढ़िया।
+सोचकर बताओ, yesterday के कितने टुकड़े करोगे?
+तीन, yes, ter, day।
+पक्का न हो, तो फोन में शब्द लिखकर स्पीकर वाला निशान दबाओ।
+# साथ में पढ़ो|f:sh + ip>ship;ch + in>chin
+सामने लिखा है s, h, o, p, इसे कैसे पढ़ोगे?
+सोचकर बताओ, पहले दो अक्षर मिलकर कौन-सी आवाज़ देते थे?
+श, इसलिए शॉप, यानी दुकान।
+अब लिखा है p, h, o, t, o, यह क्या है?
+सोचकर बताओ, P और H साथ हों, तो प बोलोगे या फ?
+फ, इसलिए फोटो।
+# गलती कहां होती है|r:V=होंठ दांत से छुओ: van;W=होंठ गोल: want;school=स्कूल, इस्कूल नहीं;station=स्टेशन, इस्टेशन नहीं;Wednesday=वेन्ज़डे, d चुप
+हम school को इस्कूल बोल देते हैं, आगे का इ हटाओ।
+V में ऊपर के दांत नीचे के होंठ को छूते हैं, W में होंठ बस गोल होते हैं।
+Wednesday में बीच का d चुप है, वेन्ज़डे बोलो।
+हर नियम के कुछ अपवाद हैं, put पुट है, पर but बट।
+इसलिए नियम से शुरू करो, और सुनकर पक्का करो।
+आज दस शब्द पढ़ो, जिनमें sh या ch हो, और ज़ोर से बोलो।
 ~ स्वर याद रखो: A E I O U, यानी "ए ई आई ओ यू"
 ? अंग्रेज़ी में कितने स्वर अक्षर हैं?|5|21|26|10|A, E, I, O, U।
 ? sh की आवाज़ क्या है?|श|च|फ|थ|जैसे ship।
 ? know में कौन सा अक्षर चुप है?|K|N|O|W और O दोनों|इसे "नो" बोलते हैं।
+? "hope" के आखिर का e क्या करता है?|खुद चुप, o को लंबा करता है|ज़ोर से बोला जाता है|शब्द को छोटा करता है|कुछ नहीं|hop से hope।
+? "photo" की पहली आवाज़ क्या है?|फ|प|ह|भ|P और H मिलकर फ।
 @daily-words|रोज़ के 100 शब्द|100 daily words|🗣️
 # घर और परिवार|r:mother, father=मां, पिता;brother, sister=भाई, बहन;son, daughter=बेटा, बेटी;house, room=घर, कमरा;door, window=दरवाज़ा, खिड़की;bed, chair=बिस्तर, कुर्सी;key, lock=चाबी, ताला;clock, lamp=घड़ी, दीपक
 घर की हर चीज़ को अंग्रेज़ी में बोलकर देखो।
 दरवाज़ा door है, और खिड़की window है।
 चाबी key है, और ताला lock है।
+घर को house भी कहते हैं और home भी, house इमारत है, home अपना घर।
+पंखा fan है, आईना mirror है, और झाड़ू broom है।
+चीज़ को हाथ लगाकर नाम बोलो, आंख और हाथ दोनों याद रखते हैं।
 # खाना और रंग|r:water, milk=पानी, दूध;rice, bread=चावल, रोटी;salt, sugar=नमक, चीनी;fruit, vegetable=फल, सब्जी;tea, egg=चाय, अंडा;red, green=लाल, हरा;white, black=सफेद, काला;blue, yellow=नीला, पीला
 पानी water है, और दूध milk है।
 नमक salt है, और चीनी sugar है।
 लाल red है, और हरा green है।
+खाने के नाम रसोई में सीखो, दाल lentils है, और आटा flour है।
+फूल flower है और आटा flour, दोनों की आवाज़ लगभग एक है।
+प्याज onion है, आलू potato, और टमाटर tomato।
 # काम वाले शब्द|r:come, go=आना, जाना;eat, drink=खाना, पीना;read, write=पढ़ना, लिखना;sit, stand=बैठना, खड़ा होना;open, close=खोलना, बंद करना;give, take=देना, लेना;buy, sell=खरीदना, बेचना;sleep, wake=सोना, जागना
 काम वाले शब्द जोड़ी में याद करो।
 come यानी आना, और go यानी जाना।
 buy यानी खरीदना, और sell यानी बेचना।
+उल्टे शब्द साथ याद करो, तो एक में दो मिलते हैं, start और stop।
+सुनने के दो शब्द हैं, hear यानी सुनाई देना, और listen यानी ध्यान से सुनना।
+लाना bring है, और ले जाना take है, यह जोड़ी बहुत काम आती है।
 # समय, जगह और हाल|r:today, tomorrow=आज, आने वाला कल;yesterday, now=बीता कल, अभी;morning, night=सुबह, रात;here, there=यहां, वहां;up, down=ऊपर, नीचे;big, small=बड़ा, छोटा;hot, cold=गर्म, ठंडा;good, bad=अच्छा, बुरा
 आज today है, और बीता हुआ कल yesterday है।
 आने वाला कल tomorrow है।
 बड़ा big है, और छोटा small है।
+हिंदी में कल एक ही है, पर अंग्रेज़ी में बीता और आने वाला, दोनों अलग हैं।
+परसों के लिए day after tomorrow, और बीते परसों के लिए day before yesterday।
+दूर far है, पास near, भारी heavy और हल्का light।
+# दिन, महीने और गिनती|r:Monday से Sunday=सोमवार से रविवार;January से December=12 महीने;13=thirteen;30=thirty;15=fifteen;50=fifty
+सात दिन के नाम एक सांस में बोलने की आदत डालो।
+thirteen और thirty में गड़बड़ बहुत होती है।
+thirteen में ज़ोर आखिर में है, और thirty में शुरू में।
+दुकान पर fifty सुनकर fifteen मत समझ लेना।
+सोचकर बताओ, हफ्ते का चौथा दिन सोमवार से गिनो, तो अंग्रेज़ी में क्या है?
+Thursday, यानी गुरुवार।
+# शब्द को वाक्य में बैठाओ|f:शब्द: water>मतलब: पानी>वाक्य: I drink water>दिन में 3 बार बोलो
+अकेला शब्द दो दिन में उड़ जाता है, वाक्य में बैठा हुआ रह जाता है।
+key सीखा, तो बोलो, Where is my key?
+open सीखा, तो बोलो, Open the door।
+सोचकर बताओ, hot और tea को मिलाकर क्या बोलोगे?
+The tea is hot, यानी चाय गर्म है।
+हर नए शब्द के साथ अपनी ज़िंदगी का एक वाक्य बनाओ।
+# साथ में करो|f:हिंदी सुनो>चीज़ सोचो>अंग्रेज़ी बोलो
+चाबी मेज़ पर है, इसमें दो चीज़ों के नाम क्या हैं?
+सोचकर बताओ, ताले की जोड़ी वाला और लिखने-पढ़ने वाली जगह?
+key और table।
+किताब खोलो और पढ़ो, इसमें काम वाले दो शब्द कौन-से हैं?
+सोचकर बताओ, close का उल्टा और write की जोड़ी?
+open और read, वाक्य बना, Open the book and read।
+# गलती कहां होती है|r:buy=खरीदना: बाय;by=के द्वारा: बाय;write=लिखना;right=सही, दायां;see=देखना;sea=समुद्र
+कुछ शब्द सुनने में एक हैं, लिखने में अलग।
+write लिखना है, और right सही, दोनों राइट बोले जाते हैं।
+मतलब हमेशा पूरे वाक्य से पकड़ो।
+एक दिन में पचास शब्द मत रटो, दस लो, और कल वाले दस दोहराओ।
+रविवार को हफ्ते के सत्तर शब्द किसी को सुनाओ।
+आज घर की दस चीज़ों पर अंग्रेज़ी नाम की पर्ची चिपकाओ।
 ~ रोज़ 10 शब्द: घर की चीज़ों पर पर्ची चिपकाओ और आते-जाते बोलो
 ? "window" का मतलब क्या है?|खिड़की|दरवाज़ा|कमरा|दीवार|door दरवाज़ा होता है।
 ? "खरीदना" को क्या कहते हैं?|buy|sell|give|take|sell यानी बेचना।
 ? "yesterday" का मतलब?|बीता हुआ कल|आज|आने वाला कल|अभी|tomorrow आने वाला कल है।
+? "thirty" कितना होता है?|30|13|3|33|thirteen 13 है।
+? "light" का मतलब भारी का उल्टा हो, तो क्या हुआ?|हल्का|बड़ा|ठंडा|दूर|भारी heavy है।
 @greetings|नमस्ते और हालचाल|Greetings|🙏
 # समय से नमस्ते|r:🌅 Good morning=सुबह;🌞 Good afternoon=दोपहर;🌆 Good evening=शाम;🌙 Good night=सोते समय
 सुबह मिलो, तो Good morning बोलो।
 शाम को मिलो, तो Good evening बोलो।
 Good night सिर्फ विदा लेते या सोते समय बोलते हैं।
+बारह बजे के बाद Good afternoon, और शाम करीब पांच के बाद Good evening।
+रात आठ बजे किसी के घर पहुंचो, तब भी Good evening ही बोलो।
+दोस्त से बस Hi या Hello चल जाता है, बड़े से पूरा बोलो।
 # हाल पूछना|r:How are you?=आप कैसे हैं?;I am fine, thank you.=मैं ठीक हूं, धन्यवाद।;And you?=और आप?
 How are you, यानी आप कैसे हैं।
 जवाब दो, I am fine, thank you।
 फिर सामने वाले से भी पूछो, And you?
+बहुत अच्छे हो, तो I am great, और ठीक-ठाक हो, तो Not bad बोल सकते हो।
+तबीयत ठीक न हो, तो बोलो, I am not feeling well।
+दोस्त पूछते हैं, What's up, यानी क्या चल रहा है।
 # तीन जादुई शब्द|c:Please=कृपया;Sorry=माफ कीजिए;Thank you=धन्यवाद
 कुछ मांगना हो, तो Please बोलो।
 गलती हो जाए, तो Sorry बोलो।
 कोई मदद करे, तो Thank you बोलो।
+कोई Thank you बोले, तो जवाब दो, You're welcome।
+कोई Sorry बोले, तो जवाब दो, It's okay, या No problem।
+किसी के बीच से निकलना हो, तो Sorry नहीं, Excuse me बोलो।
 # विदा लेना|r:Nice to meet you.=आपसे मिलकर अच्छा लगा।;See you tomorrow.=कल मिलते हैं।;Take care.=अपना ध्यान रखना।;Bye!=फिर मिलेंगे!
 पहली बार मिलो, तो Nice to meet you बोलो।
 जाते समय See you tomorrow बोलो, यानी कल मिलते हैं।
 Take care यानी अपना ध्यान रखना।
+पहली बार Nice to meet you, और दूसरी बार Nice to see you।
+सोमवार को मिलना है, तो बोलो, See you on Monday।
+बीमार आदमी से विदा लो, तो बोलो, Get well soon।
+# बड़े और दोस्त से फर्क|r:बड़े से=Good morning, sir. How are you?;दोस्त से=Hi! What's up?;बड़े से मांगना=Could you please help me?;दोस्त से मांगना=Help me, please.
+हिंदी में आप और तुम है, अंग्रेज़ी में दोनों के लिए बस you है।
+तो इज़्ज़त कैसे दिखेगी?
+पूरे वाक्य, sir या ma'am, और please से।
+Could you please, यह बहुत नरम तरीका है।
+सोचकर बताओ, बैंक मैनेजर से Hi, what's up बोलोगे?
+नहीं, Good morning, sir बोलोगे।
+# पूरी छोटी बातचीत|f:Good morning, sir.>Good morning. How are you?>I am fine, thank you. And you?>I am good.>Have a nice day!
+पहला बोला, Good morning, sir. How are you?
+दूसरा बोला, I am fine, thank you. And you?
+पहला बोला, I am good, thank you।
+जाते समय, Have a nice day, यानी आपका दिन अच्छा जाए।
+सोचकर बताओ, इसका जवाब क्या दोगे?
+You too, यानी आपका भी।
+# साथ में करो|f:समय देखो>सामने कौन?>बोलो
+अब हालत मैं बताऊंगा, वाक्य तुम सोचोगे।
+शाम सात बजे मास्टर जी बाज़ार में मिल गए, क्या बोलोगे?
+सोचकर बताओ, मिल रहे हो या विदा ले रहे हो?
+मिल रहे हो, इसलिए Good evening, sir।
+भीड़ में किसी का पैर दब गया, तो बोलो, I am so sorry।
+किसी ने तुम्हारे लिए दरवाज़ा पकड़ा, तो बोलो, Thank you।
+# गलती कहां होती है|r:❌ Good night=मिलने पर नहीं;❌ Myself Ravi=I am Ravi बोलो;❌ Thanks you=Thank you या Thanks;❌ Welcome=You're welcome पूरा बोलो
+रात को मिलते ही Good night बोल देना सबसे आम गलती है।
+Myself Ravi गलत है, I am Ravi बोलो।
+Thanks you नहीं होता, या Thank you, या Thanks।
+Sorry बोलो तो आंख मिलाकर बोलो, सिर्फ मुंह से नहीं।
+धीमी और साफ आवाज़ में बोला हुआ छोटा वाक्य सबसे अच्छा लगता है।
+आज घर में तीन लोगों को समय के हिसाब से अंग्रेज़ी में नमस्ते करो।
 ~ Please मांगने पर, Sorry गलती पर, Thank you मदद पर
 ? शाम को मिलने पर क्या बोलेंगे?|Good evening|Good night|Good morning|Goodbye|Good night विदा लेते समय बोलते हैं।
 ? "How are you?" का जवाब?|I am fine.|I am Ram.|Thank you, bye.|Good night.|यानी मैं ठीक हूं।
 ? माफी मांगने का शब्द?|Sorry|Please|Thanks|Welcome|Sorry यानी माफ कीजिए।
+? रात 8 बजे किसी से मिलने पर क्या बोलेंगे?|Good evening|Good night|Good morning|Bye|Good night विदा लेते समय।
+? "Thank you" का जवाब क्या है?|You're welcome|Sorry|Good night|Excuse me|यानी कोई बात नहीं, स्वागत है।
 @about-me|अपने बारे में बताना|About me|🙋
 # नाम और जगह|r:My name is Ravi.=मेरा नाम रवि है।;I am from Bhopal.=मैं भोपाल से हूं।;I live in Delhi.=मैं दिल्ली में रहता हूं।
 पहले नाम बताओ, My name is Ravi।
 फिर शहर बताओ, I am from Bhopal।
 अभी जहां रहते हो, वहां के लिए I live in बोलो।
+I am Ravi भी सही है, और My name is Ravi भी।
+अपना राज्य बताना हो, तो बोलो, I am from Bihar।
+रहने की जगह बदली नहीं है, तो I am from काफी है, दोनों बोलना ज़रूरी नहीं।
 # उम्र और पढ़ाई|r:I am 20 years old.=मैं 20 साल का हूं।;I am a student.=मैं छात्र हूं।;I study in class 12.=मैं 12वीं में पढ़ता हूं।
 उम्र के लिए I am 20 years old बोलो।
 I have 20 years बोलना गलत है।
 पढ़ते हो, तो I am a student बोलो।
+I am 20 भी चलता है, years old छोड़ सकते हो।
+पढ़ाई पूरी हो गई, तो बोलो, I have completed class 12।
+तैयारी कर रहे हो, तो बोलो, I am preparing for SSC GD।
 # परिवार|r:There are five people in my family.=मेरे परिवार में पांच लोग हैं।;My father is a farmer.=मेरे पिता किसान हैं।;I have one sister.=मेरी एक बहन है।
 परिवार की गिनती ऐसे बताओ, There are five people in my family।
 पिता का काम बताओ, My father is a farmer।
 बहन के लिए बोलो, I have one sister।
+मां घर संभालती हैं, तो बोलो, My mother is a homemaker।
+भाई-बहन न हो, तो बोलो, I have no brothers or sisters।
+बड़ा भाई elder brother है, और छोटा younger brother।
 # पसंद|r:I like cricket.=मुझे क्रिकेट पसंद है।;I like reading books.=मुझे किताब पढ़ना पसंद है।;I want to join the police.=मैं पुलिस में जाना चाहता हूं।
 पसंद बताने के लिए I like बोलो।
 चाहत बताने के लिए I want to बोलो।
 पांचों बातें जोड़ दो, तुम्हारा परिचय तैयार है।
+नापसंद बताने को बोलो, I don't like noise, यानी मुझे शोर पसंद नहीं।
+खाली समय की बात हो, तो बोलो, In my free time, I play cricket।
+सपना बताओ, My dream is to become a teacher।
+# पूरा परिचय एक साथ|f:Good morning>I am Ravi from Bhopal>I am 20>I have completed class 12>I like cricket>I want to join the police>Thank you
+अब सब टुकड़े जोड़ो, यह 30 सेकंड का परिचय है।
+Good morning. My name is Ravi. I am from Bhopal।
+I am 20 years old. I have completed class 12।
+There are five people in my family. My father is a farmer।
+I like cricket. I want to join the police. Thank you।
+रटो मत, हर लाइन में अपनी बात भरो, तभी तुम्हारा लगेगा।
+# अपनी खूबी बताओ|r:hardworking=मेहनती;honest=ईमानदार;punctual=समय का पक्का;quick learner=जल्दी सीखने वाला;calm=शांत
+सिर्फ खूबी का नाम मत लो, एक सबूत भी दो।
+I am punctual. I reach school before time every day।
+यानी मैं समय का पक्का हूं, रोज़ समय से पहले पहुंचता हूं।
+I am hardworking. I study for six hours a day।
+सोचकर बताओ, दोनों में से किस पर लोग भरोसा करेंगे, सिर्फ I am honest, या उसके साथ एक मिसाल?
+मिसाल वाले पर।
+# साथ में करो|f:हिंदी वाक्य>कौन-सा टुकड़ा?>अंग्रेज़ी
+मेरी दो बहनें हैं, इसे कैसे बोलोगे?
+सोचकर बताओ, पास होने वाली बात में कौन-सा शब्द आता है?
+have, इसलिए I have two sisters।
+मेरी मां टीचर हैं, इसे कैसे बोलोगे?
+सोचकर बताओ, मां एक हैं, तो am, is या are?
+is, इसलिए My mother is a teacher।
+# गलती कहां होती है|r:❌ Myself Ravi=✅ I am Ravi;❌ I am having one sister=✅ I have one sister;❌ I am belong to=✅ I belong to;❌ My hobby is play=✅ My hobby is playing
+Myself Ravi गलत है, अंग्रेज़ बोलने वाले ऐसा नहीं बोलते।
+I am having one sister भी गलत है, I have one sister बोलो।
+अंग्रेज़ी में काम के आगे a आता है, I am a student, a मत छोड़ो।
+मेरे पिता हैं, उनके लिए हिंदी की तरह are मत लगाओ, My father is बोलो।
+बोलते समय छत मत देखो, सामने वाले को देखो।
+आज अपना परिचय फोन में रिकॉर्ड करो, सुनो, और दोबारा बोलो।
 ~ नाम, जगह, उम्र, परिवार, पसंद: पांच उंगलियां, पांच बातें
 ? "मेरा नाम रवि है" को कैसे बोलेंगे?|My name is Ravi.|I name Ravi.|Me is Ravi.|My name Ravi is.|My name is सही है।
 ? उम्र बताने का सही वाक्य?|I am 20 years old.|I have 20 years.|My age is old 20.|I 20 years.|उम्र के साथ am आता है।
 ? पसंद बताने के लिए क्या बोलेंगे?|I like|I am like|I live|I from|जैसे I like cricket।
+? सही वाक्य कौन सा है?|I have one sister.|I am having one sister.|I has one sister.|My have one sister.|पास होने की बात में have।
+? "punctual" का मतलब?|समय का पक्का|ईमानदार|शांत|मेहनती|जो समय पर पहुंचे।
 @is-am-are|is, am, are|Is, am, are|🟰
 # तीनों का मतलब|r:I=am;He, She, It, राम=is;You, We, They, लड़के=are
 is, am और are, तीनों का मतलब है, हूं, है और हैं।
 I के साथ हमेशा am आता है।
 एक के साथ is, और ज़्यादा के साथ are आता है।
+हिंदी में हूं, है, हैं बदलते हैं, वैसे ही यहां am, is, are।
+बात एक आदमी की हो या एक चीज़ की, दोनों में is, The pen is red।
+You एक आदमी हो, तब भी are, यह बिना सवाल के याद कर लो।
 # वाक्य बनाओ|r:I am happy.=मैं खुश हूं।;She is a teacher.=वह टीचर है।;They are friends.=वे दोस्त हैं।
 I am happy, यानी मैं खुश हूं।
 She is a teacher, यानी वह टीचर है।
 They are friends, यानी वे दोस्त हैं।
+टीचर के आगे a लगा है, क्योंकि एक टीचर की बात है।
+बहुत सारे हों, तो a हटता है और s लगता है, They are teachers।
+हाल, काम और जगह, तीनों बता सकते हो, I am at home।
 # नहीं वाला वाक्य|r:I am not tired.=मैं थका नहीं हूं।;He is not at home.=वह घर पर नहीं है।;We are not late.=हम लेट नहीं हैं।
 नहीं बोलना हो, तो बाद में not लगाओ।
 He is not at home, यानी वह घर पर नहीं है।
 छोटा करके isn't और aren't भी बोलते हैं।
+I am not का छोटा रूप I'm not है, amn't कुछ नहीं होता।
+is not का isn't, और are not का aren't।
+No I am tired मत बोलो, बीच में not लगाओ।
 # सवाल बनाओ|f:You are ready.>are को आगे लाओ>Are you ready?
 सवाल बनाने के लिए is, am या are को आगे ले आओ।
 You are ready से बन गया, Are you ready?
 जवाब दो, Yes, I am, या No, I am not।
+कहां या क्यों पूछना हो, तो वह शब्द सबसे आगे, Where are you?
+Why is he late, यानी वह लेट क्यों है?
+जवाब में बस Yes मत बोलो, Yes, I am पूरा अच्छा लगता है।
+# यह, वह, ये, वे|r:This is a pen.=यह पेन है: पास, एक;That is a tree.=वह पेड़ है: दूर, एक;These are pens.=ये पेन हैं: पास, कई;Those are trees.=वे पेड़ हैं: दूर, कई
+पास की एक चीज़ this, और दूर की एक चीज़ that।
+पास की कई चीज़ें these, और दूर की कई those।
+this और that के साथ is, these और those के साथ are।
+उंगली से दिखाकर बोलो, This is my bag।
+सोचकर बताओ, सामने दूर पहाड़ कई हैं, तो क्या बोलोगे?
+Those are mountains।
+# है, था और रहेगा|r:I am here.=मैं यहां हूं।;I was here.=मैं यहां था।;I will be here.=मैं यहां रहूंगा।;It is hot today.=आज गर्मी है।
+मौसम और समय में भी is आता है, आगे It लगाकर।
+It is hot today, यानी आज गर्मी है।
+It is five o'clock, यानी पांच बजे हैं।
+हिंदी में पांच बजे हैं, पर यहां are नहीं, It is ही रहेगा।
+सोचकर बताओ, बहुत देर हो गई है, इसे कैसे बोलोगे?
+It is very late।
+# साथ में करो|f:कौन है?>एक या ज़्यादा?>am, is, are
+राम और श्याम भाई हैं, इसमें is आएगा या are?
+सोचकर बताओ, दोनों मिलकर एक हैं या ज़्यादा?
+ज़्यादा, इसलिए Ram and Shyam are brothers।
+मेरा भाई और मैं तैयार हैं, इसमें क्या आएगा?
+सोचकर बताओ, दो लोग मिलकर He बनते हैं या We?
+We, इसलिए My brother and I are ready।
+# गलती कहां होती है|r:❌ I am go=✅ I go;❌ She beautiful=✅ She is beautiful;❌ You is=✅ You are;❌ People is=✅ People are
+हर वाक्य में am मत घुसाओ, I am go गलत है, I go सही है।
+उल्टा भी गलत है, She beautiful में is छूट गया।
+people देखने में एक लगता है, पर वह लोग है, इसलिए are।
+news में s है, फिर भी वह एक है, The news is good।
+बड़े को इज़्ज़त देने के लिए are मत लगाओ, My father is at home।
+आज घर के पांच लोगों पर एक-एक वाक्य बनाओ, is या are लगाकर।
 ~ I am, एक is, अनेक are; You के साथ हमेशा are
 ? "They ___ friends." में क्या आएगा?|are|is|am|be|They यानी ज़्यादा लोग।
 ? "I ___ happy."|am|is|are|has|I के साथ am।
 ? "You are ready" का सवाल?|Are you ready?|You are ready not?|Is you ready?|Am you ready?|are को आगे लाओ।
+? "Those ___ trees." में क्या आएगा?|are|is|am|was|those यानी दूर की कई चीज़ें।
+? "पांच बजे हैं" को कैसे बोलेंगे?|It is five o'clock.|They are five o'clock.|Five are clock.|It are five.|समय में It is आता है।
 @have-has|have, has|Have and has|🎒
 # मेरे पास है|r:I, You, We, They=have;He, She, It, राम=has
 पास होने की बात हो, तो have या has आता है।
 I, You, We और They के साथ have।
 He, She, It और एक नाम के साथ has।
+हिंदी में मेरे पास, मेरी, मेरा, तीनों के लिए यहां एक have है।
+चीज़, रिश्ता और बीमारी, तीनों में यही आता है।
+नाम एक हो, तो has, और दो नाम हों, तो have, Ram and Sita have a shop।
 # वाक्य|r:I have a pen.=मेरे पास पेन है।;She has two brothers.=उसके दो भाई हैं।;Ram has a bike.=राम के पास बाइक है।
 I have a pen, यानी मेरे पास पेन है।
 She has two brothers, यानी उसके दो भाई हैं।
 बीमारी भी ऐसे बताते हैं, I have a fever।
+My father has a shop, यानी मेरे पिता की दुकान है।
+The dog has a long tail, जानवर और चीज़ के साथ भी has।
+खाने-पीने में भी बोलते हैं, I have tea at six, यानी छह बजे चाय पीता हूं।
 # नहीं है|r:I do not have money.=मेरे पास पैसे नहीं हैं।;He does not have a car.=उसके पास कार नहीं है।
 नहीं है बोलना हो, तो do not have बोलो।
 He और She के साथ does not have आता है।
 ध्यान दो, does के साथ has नहीं, have आता है।
+छोटा रूप है don't have और doesn't have, बोलने में यही चलता है।
+बिल्कुल नहीं है, तो बोलो, I have no money, तब do not नहीं लगता।
+I have no time, यानी मेरे पास समय नहीं है।
 # सवाल|r:Do you have a pen?=क्या आपके पास पेन है?;Does she have a phone?=क्या उसके पास फोन है?
 सवाल में आगे Do या Does लगाओ।
 Do you have a pen, यानी क्या आपके पास पेन है?
 जवाब दो, Yes, I do, या No, I don't।
+दुकान पर बोलो, Do you have sugar, यानी चीनी है क्या?
+कितने हैं, यह पूछो, How many brothers do you have?
+does आया, तो फिर have, Does he have, कभी Does he has नहीं।
+# have to: करना पड़ेगा|r:I have to go.=मुझे जाना है।;She has to work.=उसे काम करना पड़ता है।;I had to wait.=मुझे रुकना पड़ा।;I don't have to go.=मुझे जाने की ज़रूरत नहीं।
+have के बाद to आया, तो मतलब बदल गया, करना है या करना पड़ेगा।
+I have to go, यानी मुझे जाना है।
+I have to study for the exam, यानी परीक्षा के लिए पढ़ना है।
+He और She के साथ has to आएगा।
+सोचकर बताओ, मुझे जल्दी उठना पड़ता है, इसे कैसे बोलोगे?
+I have to wake up early।
+# had: मेरे पास था|r:I had a cycle.=मेरे पास साइकिल थी।;She had a fever.=उसे बुखार था।;I didn't have money.=मेरे पास पैसे नहीं थे।;Did you have a pen?=क्या तुम्हारे पास पेन था?
+बीती बात में have और has, दोनों का had हो जाता है।
+I had a cycle, यानी मेरे पास साइकिल थी।
+अब I, He और They, सबके साथ had ही रहेगा।
+नहीं के लिए didn't have, वहां had फिर have बन गया।
+सोचकर बताओ, हमारे पास एक गाय थी, इसे कैसे बोलोगे?
+We had a cow।
+# साथ में करो|f:किसके पास?>एक या ज़्यादा?>अभी या पहले?>have, has, had
+मेरी बहन के पास नया फोन है, इसे कैसे बोलोगे?
+सोचकर बताओ, बहन एक है, तो have या has?
+has, इसलिए My sister has a new phone।
+उसके पास टिकट नहीं है, लड़के की बात है, कैसे बोलोगे?
+सोचकर बताओ, He के साथ do not या does not?
+does not, इसलिए He does not have a ticket।
+# गलती कहां होती है|r:❌ I am having a car=✅ I have a car;❌ He don't have=✅ He doesn't have;❌ My age has 20=✅ I am 20;❌ I have hungry=✅ I am hungry
+भूख और प्यास में have नहीं, am आता है, I am hungry।
+बुखार चीज़ की तरह है, I have a fever, पर बीमार हूं तो I am sick।
+He don't have गाने में सुनोगे, पर परीक्षा में गलत है।
+I am having a car मत बोलो, चीज़ पास हो तो सीधा have।
+आज अपने बस्ते की पांच चीज़ों पर बोलो, I have a।
+फिर वही पांच चीज़ें दोस्त के लिए बोलो, He has या She has।
 ~ does आया, तो has का s चला गया: does have
 ? "Ram ___ a bike."|has|have|is|do|एक नाम के साथ has।
 ? "मेरे पास पैसे नहीं हैं" का सही वाक्य?|I do not have money.|I has not money.|I am not money.|I does not have money.|I के साथ do not have।
 ? सही सवाल चुनो|Do you have a pen?|Has you a pen?|Are you have a pen?|Does you have a pen?|You के साथ Do।
+? "मुझे जाना है" को कैसे बोलेंगे?|I have to go.|I have go.|I am have to go.|I has to go.|have के बाद to।
+? "मुझे भूख लगी है" का सही वाक्य?|I am hungry.|I have hungry.|I has hungry.|I do hungry.|भूख में am आता है।
 @present|रोज़ के काम बताना|Daily routine: present|🌅
 # रोज़ वाला काम|r:I wake up at six.=मैं छह बजे उठता हूं।;I drink tea.=मैं चाय पीता हूं।;I go to school.=मैं स्कूल जाता हूं।
 जो काम रोज़ करते हो, उसमें सीधा काम वाला शब्द लगाओ।
 I drink tea, यानी मैं चाय पीता हूं।
 I am drink tea बोलना गलत है।
+आदत और सच, दोनों इसी में आते हैं, The sun rises in the east।
+कितनी बार करते हो, यह शब्द बीच में लगाओ, I always drink tea।
+always हमेशा, often अक्सर, sometimes कभी-कभी, और never कभी नहीं।
 # एक के साथ s|r:I go=He goes;I play=She plays;I eat=Ram eats
 He, She, It या एक नाम हो, तो काम वाले शब्द में s लगाओ।
 Ram eats rice, यानी राम चावल खाता है।
 go में es लगता है, He goes।
+watch, wash और teach में es लगता है, He watches TV।
+study का studies हो जाता है, y गया और ies आया।
+मेरी मां खाना बनाती हैं, यह हुआ My mother cooks food।
 # नहीं करता|r:I do not smoke.=मैं धूम्रपान नहीं करता।;He does not eat meat.=वह मांस नहीं खाता।
 नहीं बोलना हो, तो do not लगाओ।
 He और She के साथ does not लगाओ।
 does आए, तो काम वाले शब्द से s हटा दो।
+does में खुद es बैठा है, इसलिए दूसरे शब्द से s हट जाता है।
+सवाल भी इसी से, Do you play cricket, और Does she sing?
+Does she sings मत बोलना, s एक ही जगह रहेगा।
 # अभी चल रहा काम|r:I am eating.=मैं खा रहा हूं।;She is reading.=वह पढ़ रही है।;They are playing.=वे खेल रहे हैं।
 काम अभी चल रहा हो, तो ing लगाओ।
 I am eating, यानी मैं खा रहा हूं।
 is, am या are, और उसके बाद ing वाला शब्द।
+अभी, इस समय के लिए now लगा सकते हो, I am eating now।
+नहीं खा रहा, तो I am not eating, और सवाल Are you eating?
+run का running और sit का sitting, आखिरी अक्षर दो बार आता है।
+# मेरा पूरा दिन|f:I wake up at 5>I brush my teeth>I go for a run>I study>I eat lunch>I sleep at 10
+अब अपना पूरा दिन अंग्रेज़ी में बोलो, एक-एक छोटा वाक्य।
+I wake up at five. I brush my teeth।
+Then I go for a run, then यानी फिर।
+After that, I study for three hours, यानी उसके बाद तीन घंटे पढ़ता हूं।
+In the evening, I help my father।
+I sleep at ten, बस, दिन पूरा हो गया।
+# एक ही बात, दो लोग|r:I wake up=He wakes up;I brush my teeth=He brushes his teeth;I study=He studies;I go=He goes;I have tea=He has tea
+अब यही दिन अपने भाई का बताओ, हर काम में s आएगा।
+my की जगह his होगा, और बहन हो तो her।
+He wakes up at five. He brushes his teeth।
+यह अभ्यास सबसे अच्छा है, क्योंकि s बोलने की आदत पड़ती है।
+सोचकर बताओ, I help my father को भाई के लिए कैसे बोलोगे?
+He helps his father।
+# साथ में करो|f:ता है या रहा है?>सीधा या ing>एक हो तो s
+सीता रोज़ स्कूल जाती है, इसे कैसे बोलोगे?
+सोचकर बताओ, रोज़ का काम है या अभी चल रहा है?
+रोज़ का, इसलिए Sita goes to school every day।
+बाहर बारिश हो रही है, इसे कैसे बोलोगे?
+सोचकर बताओ, हो रही है, तो सीधा शब्द या ing?
+ing, और मौसम में It, इसलिए It is raining outside।
+# गलती कहां होती है|r:❌ I am drink=✅ I drink या I am drinking;❌ He go=✅ He goes;❌ I am knowing=✅ I know;❌ I am living here since=✅ I live here
+am आए, तो काम में ing चाहिए, नहीं तो am हटाओ।
+know, like, want और love में ing नहीं लगता।
+I am knowing him गलत है, I know him सही है।
+एक के साथ s छूटना, हिंदी बोलने वालों की नंबर एक गलती है।
+इसलिए He या She बोलते ही मन में s की घंटी बजाओ।
+आज अपनी मां के दिन पर पांच वाक्य बोलो, हर एक में s लगाकर।
 ~ ता है = सीधा शब्द; रहा है = ing
 ? "राम चावल खाता है"|Ram eats rice.|Ram eat rice.|Ram eating rice.|Ram is eat rice.|एक नाम के साथ s।
 ? "मैं खा रहा हूं"|I am eating.|I eat.|I eating.|I am eat.|रहा हूं यानी ing।
 ? "He ___ not eat meat."|does|do|is|has|He के साथ does।
+? "She ___ TV every day."|watches|watch|watching|is watch|She के साथ es।
+? "मैं उसे जानता हूं" का सही वाक्य?|I know him.|I am knowing him.|I knows him.|I am know him.|know में ing नहीं लगता।
 @past|बीती बात बताना|Past|⏪
 # था, थी, थे|r:I, He, She, It=was;You, We, They=were
 बीती बात में था और थी के लिए was आता है।
 You, We और They के साथ were आता है।
 I was at home, यानी मैं घर पर था।
+एक था, तो was, कई थे, तो were, बस You अकेला हो तब भी were।
+नहीं के लिए was not, छोटा रूप wasn't और weren't।
+सवाल में आगे लाओ, Were you at home, यानी क्या तुम घर पर थे?
 # काम हो चुका|r:play=played: खेला;work=worked: काम किया;help=helped: मदद की
 काम वाले शब्द के पीछे ed लगा दो।
 play से played, यानी खेला।
 I played cricket yesterday, यानी मैंने कल क्रिकेट खेला।
+study का studied, और stop का stopped हो जाता है।
+ed की आवाज़ बदलती है, played में ड, worked में ट, और wanted में इड।
+अच्छी बात यह है, He हो या They, बीती बात में s का झंझट नहीं।
 # बदलने वाले शब्द|r:go=went: गया;eat=ate: खाया;see=saw: देखा;come=came: आया;buy=bought: खरीदा;give=gave: दिया
 कुछ शब्दों में ed नहीं लगता, वे पूरे बदल जाते हैं।
 go का went, और eat का ate।
 I went to Delhi, यानी मैं दिल्ली गया।
+रोज़ पांच ऐसे शब्द याद करो, go went, eat ate, take took।
+make का made, write का wrote, और speak का spoke।
+put, cut और read लिखने में वैसे ही रहते हैं, बस read की आवाज़ रेड हो जाती है।
 # नहीं और सवाल|r:I did not go.=मैं नहीं गया।;Did you eat?=क्या तुमने खाया?
 नहीं के लिए did not, और सवाल के लिए आगे Did लगाओ।
 did आया, तो काम वाला शब्द फिर सीधा हो जाता है।
 I did not went गलत है, I did not go सही है।
+कहां गए थे, यह पूछो, Where did you go?
+सवाल में भी काम वाला शब्द सीधा, Did you went कभी नहीं।
+was और were वाले वाक्य में did नहीं आता, I was not late।
+# कब हुआ, यह बताओ|r:yesterday=बीता कल;last night=कल रात;last week=पिछले हफ्ते;two days ago=दो दिन पहले;in 2020=2020 में
+बीती बात में समय बोलो, तो बात साफ हो जाती है।
+ago यानी पहले, और वह हमेशा बाद में आता है, two days ago।
+I met him last week, यानी मैं उससे पिछले हफ्ते मिला।
+last week के आगे in या on मत लगाओ।
+सोचकर बताओ, वह तीन दिन पहले आया, इसे कैसे बोलोगे?
+He came three days ago।
+# एक छोटी कहानी|f:I woke up late>I missed the bus>I walked to school>The teacher was angry>I said sorry
+कल की कोई बात सुनाना ही असली अभ्यास है।
+I woke up late, यानी मैं देर से उठा।
+I missed the bus, यानी मेरी बस छूट गई।
+I walked to school. The teacher was angry।
+I said sorry, and he smiled, मैंने माफी मांगी और वे मुस्कुरा दिए।
+अब तुम अपनी कल की कहानी पांच वाक्य में बनाओ।
+# साथ में करो|f:बीत गया?>शब्द बदला?>did है तो सीधा
+मैंने कल फिल्म देखी, इसे कैसे बोलोगे?
+सोचकर बताओ, watch में ed लगेगा या वह बदलेगा?
+ed, इसलिए I watched a movie yesterday।
+उसने खाना नहीं खाया, लड़की की बात है, कैसे बोलोगे?
+सोचकर बताओ, did not के बाद ate या eat?
+eat, इसलिए She did not eat।
+# गलती कहां होती है|r:❌ goed=✅ went;❌ did went=✅ did go;❌ I was go=✅ I went;❌ cutted=✅ cut;❌ I am went=✅ I went
+I was go गलत है, हिंदी के था को हर जगह was मत बनाओ।
+मैं गया था, इसे भी सीधे I went बोलो।
+was का मतलब तब है, जब हाल या जगह हो, I was tired, I was at home।
+काम चल रहा था, तो was के साथ ing, I was sleeping।
+अटक जाओ, तो रुककर सोचो, काम था या हाल था?
+आज रात सोने से पहले दिन के पांच काम बीते हुए रूप में बोलो।
 ~ did आया, तो went फिर से go बन गया
 ? "go" का बीता हुआ रूप?|went|goed|gone go|goes|go, went।
 ? सही वाक्य चुनो|I did not go.|I did not went.|I not go did.|I was not go.|did के साथ go।
 ? "They ___ happy yesterday."|were|was|are|is|They के साथ were।
+? "two days ___" में दो दिन पहले के लिए क्या आएगा?|ago|before|last|since|ago बाद में आता है।
+? "मैं सो रहा था" का सही वाक्य?|I was sleeping.|I was sleep.|I did sleeping.|I am slept.|was के साथ ing।
 @future|आगे की बात बताना|Future|⏩
 # गा, गी, गे|r:I will go.=मैं जाऊंगा।;She will come.=वह आएगी।;We will win.=हम जीतेंगे।
 आगे की बात में गा, गी, गे के लिए will आता है।
 I will go, यानी मैं जाऊंगा।
 will सबके साथ एक जैसा रहता है।
+छोटा रूप I'll, He'll और We'll है, बोलने में यही सुनाई देता है।
+will के बाद काम वाला शब्द सीधा, He will goes गलत है।
+अभी-अभी सोचा, तो भी will, I will help you, यानी मैं मदद कर देता हूं।
 # नहीं करूंगा|r:I will not go.=मैं नहीं जाऊंगा।;He won't come.=वह नहीं आएगा।
 नहीं के लिए will not बोलो।
 इसे छोटा करके won't बोलते हैं।
 He won't come, यानी वह नहीं आएगा।
+won't की आवाज़ वोन्ट है, और want की वॉन्ट, ध्यान से बोलो।
+वादा करो, तो बोलो, I won't be late, यानी मैं लेट नहीं होऊंगा।
+कभी नहीं करूंगा, तो I will never lie।
 # पक्का इरादा|r:I am going to study.=मैं पढ़ने वाला हूं।;It is going to rain.=बारिश होने वाली है।
 कोई काम करने वाले हो, तो going to बोलो।
 I am going to study, यानी मैं पढ़ने वाला हूं।
 बादल दिखें, तो बोलो, It is going to rain।
+going to में भी am, is, are बदलते हैं, She is going to sing।
+पहले से तय है, तो going to, और उसी पल सोचा, तो will।
+नहीं के लिए I am not going to buy it।
 # सवाल|r:Will you come?=क्या तुम आओगे?;When will you come?=तुम कब आओगे?
 सवाल में will को आगे ले आओ।
 Will you come, यानी क्या तुम आओगे?
 When आगे लगाओ, तो मतलब हुआ, कब आओगे?
+कहां रहोगे, यह पूछो, Where will you stay?
+जवाब दो, Yes, I will, या No, I won't।
+going to का सवाल अलग है, Are you going to come?
+# होगा, होगी: will be|r:I will be there.=मैं वहां रहूंगा।;It will be hot.=गर्मी होगी।;She will be happy.=वह खुश होगी।;I will be late.=मैं लेट हो जाऊंगा।
+काम की जगह हाल बताना हो, तो will के बाद be लगाओ।
+She will be happy, यानी वह खुश होगी।
+She will happy गलत है, be छूट गया।
+फोन पर बोलो, I will be late today, यानी आज देर होगी।
+सोचकर बताओ, कल छुट्टी होगी, इसे कैसे बोलोगे?
+Tomorrow will be a holiday।
+# समय के शब्द|r:tomorrow=आने वाला कल;next week=अगले हफ्ते;soon=जल्दी ही;in two days=दो दिन में;after the exam=परीक्षा के बाद
+next week यानी अगले हफ्ते, इसके आगे on या in मत लगाओ।
+soon बहुत काम का है, I will call you soon।
+अगर वाली बात में if के बाद will नहीं आता।
+If it rains, I will stay at home, यानी बारिश हुई तो घर पर रहूंगा।
+सोचकर बताओ, इसमें will किस आधे हिस्से में है?
+दूसरे में, if वाला हिस्सा सादा ही रहता है।
+# साथ में करो|f:तय है या अभी सोचा?>going to या will>काम सीधा
+पहले देखो, बात आगे की है, तो will या going to आएगा।
+मैं अगले साल फॉर्म भरूंगा, इसे कैसे बोलोगे?
+सोचकर बताओ, अगले साल के लिए कौन-सा शब्द है?
+next year, इसलिए I will fill the form next year।
+वह कल नहीं आएगी, इसे ऐसे बोलो, She won't come tomorrow।
+क्या तुम मेरी मदद करोगे, यह हुआ Will you help me?
+# गलती कहां होती है|r:❌ I will can go=✅ I will be able to go;❌ He will comes=✅ He will come;❌ I will going=✅ I will go;❌ When you will come?=✅ When will you come?
+सवाल में will पहले, फिर you, When will you come?
+When you will come पूछना बहुत आम गलती है।
+will और can साथ नहीं बैठते, वहां be able to आता है।
+I will be able to come, यानी मैं आ पाऊंगा।
+will और going to, दोनों में से एक बोलो, दोनों साथ नहीं।
+आज कल के पांच काम बोलो, हर वाक्य I am going to से शुरू करके।
 ~ था = was, है = is, होगा = will be
 ? "मैं जाऊंगा"|I will go.|I went.|I am go.|I going.|गा के लिए will।
 ? "won't" किसका छोटा रूप है?|will not|want not|was not|would not|will not = won't।
 ? "बारिश होने वाली है"|It is going to rain.|It rained.|It rains going.|It was rain.|होने वाली है यानी going to।
+? "वह खुश होगी" का सही वाक्य?|She will be happy.|She will happy.|She is will happy.|She be happy will.|हाल बताना हो तो will be।
+? सही सवाल चुनो|When will you come?|When you will come?|When you come will?|Will when you come?|will पहले, फिर you।
 @questions|सवाल पूछना|Asking questions|❓
 # सवाल के शब्द|r:What=क्या;Where=कहां;When=कब;Who=कौन;Why=क्यों;How=कैसे
 छह शब्द याद कर लो, हर सवाल पूछ पाओगे।
 What यानी क्या, और Where यानी कहां।
 When यानी कब, और Why यानी क्यों।
+Who आदमी के लिए है, और Whose यानी किसका, Whose bag is this?
+Which यानी कौन-सा, जब सामने कुछ चीज़ें हों और एक चुननी हो।
+W वाले इन शब्दों में ज़्यादातर की शुरुआत व की आवाज़ से होती है, पर who हू है।
 # आम सवाल|r:What is your name?=आपका नाम क्या है?;Where do you live?=आप कहां रहते हैं?;Who is he?=वह कौन है?
 What is your name, यानी आपका नाम क्या है?
 Where do you live, यानी आप कहां रहते हैं?
 Who is he, यानी वह कौन है?
+इनमें एक नियम है, पहले सवाल का शब्द, फिर is या do, फिर आदमी।
+Where do you live में do इसलिए आया, क्योंकि live काम है।
+Who is he में काम नहीं है, इसलिए बस is।
 # कितना|r:How much?=कितना: पैसे, पानी;How many?=कितने: गिनने वाली चीज़;How old?=कितनी उम्र;How far?=कितनी दूर
 How के साथ शब्द जोड़ो, नया सवाल बन जाएगा।
 पैसे के लिए How much, और गिनती के लिए How many।
 How far is the station, यानी स्टेशन कितनी दूर है?
+How long यानी कितनी देर या कितना लंबा, How long will it take?
+How often यानी कितनी बार, How often do you exercise?
+How many के बाद चीज़ में s लगता है, How many books?
 # हां या ना वाले|r:Are you ready?=क्या आप तैयार हैं?;Do you like tea?=क्या आपको चाय पसंद है?;Can you help me?=क्या आप मेरी मदद कर सकते हैं?
 हिंदी का क्या आगे हो, तो अंग्रेज़ी में What मत लगाओ।
 सीधे Are, Do या Can से सवाल शुरू करो।
 Do you like tea, यानी क्या आपको चाय पसंद है?
+Did से बीती बात पूछो, Did you eat, और Will से आगे की।
+जवाब भी उसी शब्द से, Do you, तो Yes, I do।
+May I come in, यानी क्या मैं अंदर आ सकता हूं, यह सबसे नरम तरीका है।
+# सवाल की मशीन|f:सवाल का शब्द>do, does, did, is, will>आदमी>काम>बाकी बात
+हर लंबा सवाल इसी मशीन से निकलता है।
+Where, फिर do, फिर you, फिर work, सवाल बना, Where do you work?
+When, फिर did, फिर he, फिर come, बना, When did he come?
+काम वाला शब्द हमेशा सीधा रहेगा, came नहीं।
+सोचकर बताओ, तुम क्या खाते हो, इसे मशीन में डालो तो क्या निकलेगा?
+What do you eat?
+# बात आगे बढ़ाने वाले सवाल|r:What about you?=और आप?;Really?=सच में?;What happened?=क्या हुआ?;What do you mean?=क्या मतलब?;How was your day?=दिन कैसा रहा?
+सिर्फ जवाब दोगे, तो बात वहीं मर जाएगी, एक सवाल वापस भी करो।
+I am from Patna. What about you?
+कोई उदास हो, तो पूछो, What happened?
+बात समझ न आए, तो What do you mean, नरम आवाज़ में।
+घर लौटे आदमी से पूछो, How was your day?
+बीती बात है, इसलिए is नहीं, was।
+# साथ में करो|f:क्या पूछना है?>शब्द चुनो>मशीन में डालो
+तुम रोज़ कब उठते हो, इसे कैसे पूछोगे?
+सोचकर बताओ, समय पूछने का शब्द और रोज़ वाला do, दोनों कहां आएंगे?
+When do you wake up?
+यह कुर्सी किसकी है, इसे कैसे पूछोगे?
+सोचकर बताओ, किसका वाला शब्द कौन-सा था?
+Whose, इसलिए Whose chair is this?
+# गलती कहां होती है|r:❌ What you are doing?=✅ What are you doing?;❌ Where you live?=✅ Where do you live?;❌ How much brothers?=✅ How many brothers?;❌ Why you did it?=✅ Why did you do it?
+What you are doing गलत है, are को you से पहले लाओ।
+Where you live में do छूट गया, Where do you live बोलो।
+भाई गिन सकते हो, इसलिए How many brothers।
+पैसे गिनते तो हैं, पर money के साथ How much ही आता है।
+पूछते समय हां-ना वाले सवाल में आवाज़ आखिर में ऊपर जाती है।
+आज किसी दोस्त से पांच सवाल अंग्रेज़ी में पूछो, हर बार अलग शब्द से।
 ~ गिन सको तो many, न गिन सको तो much
 ? "Where" का मतलब?|कहां|कब|क्यों|कौन|When यानी कब।
 ? दाम पूछने के लिए?|How much is this?|How many is this?|How old is this?|How far is this?|पैसे के लिए How much।
 ? "क्या आप तैयार हैं?"|Are you ready?|What you ready?|What are you ready?|Do you ready?|हां-ना वाले सवाल में What नहीं।
+? "यह बैग किसका है?"|Whose bag is this?|Who bag is this?|Which bag is?|Whom is this bag?|whose यानी किसका।
+? सही सवाल चुनो|What are you doing?|What you are doing?|What doing you are?|You what doing?|are पहले, फिर you।
 @can-should|can, should, must|Can, should, must|💪
 # can: सकता हूं|r:I can swim.=मैं तैर सकता हूं।;I can't drive.=मैं गाड़ी नहीं चला सकता।;Can I come in?=क्या मैं अंदर आ सकता हूं?
 कोई काम कर सकते हो, तो can बोलो।
 I can swim, यानी मैं तैर सकता हूं।
 नहीं कर सकते, तो can't बोलो।
+can't की आवाज़ कान्ट है, इसे साफ बोलो, नहीं तो can सुनाई देगा।
+पूछना हो, तो आगे लाओ, Can you swim?
+बीते समय में can का could हो जाता है, I could run fast।
 # should: चाहिए|r:You should sleep.=तुम्हें सोना चाहिए।;You should not lie.=तुम्हें झूठ नहीं बोलना चाहिए।
 सलाह देनी हो, तो should बोलो।
 You should sleep, यानी तुम्हें सोना चाहिए।
 मना करना हो, तो should not बोलो।
+डॉक्टर और टीचर की बात में should बहुत आएगा, You should drink water।
+सवाल में भी, What should I do, यानी मुझे क्या करना चाहिए?
+छोटा रूप shouldn't है, You shouldn't eat so much oil।
 # must: ज़रूर|r:You must wear a helmet.=हेलमेट पहनना ज़रूरी है।;You must not smoke here.=यहां धूम्रपान मना है।
 जो काम बहुत ज़रूरी हो, उसके लिए must बोलो।
 You must wear a helmet, यानी हेलमेट पहनना ही है।
 must, should से ज़्यादा ज़ोर देता है।
+नियम, कानून और सुरक्षा की बात में must आता है।
+I must go now, यानी अब मुझे जाना ही होगा।
+must not यानी बिल्कुल मना, सिर्फ ज़रूरत नहीं है तो don't have to।
 # नियम एक|f:can, should, must>सीधा शब्द>I can go
 इनके बाद काम वाला शब्द सीधा आता है।
 He can goes गलत है, He can go सही है।
 to भी नहीं लगता, I can to go गलत है।
+He हो, तब भी can में s नहीं, He can, कभी He cans नहीं।
+do और does भी इनके साथ नहीं आते, Do you can swim गलत है।
+नहीं के लिए सीधे not, can not, should not, must not।
+# नरमी से मांगो|r:Can I...?=दोस्त से;Could I...?=थोड़ा नरम;May I...?=सबसे अदब वाला;Would you like tea?=क्या आप चाय लेंगे?
+एक ही बात तीन तरह से, बस इज़्ज़त बढ़ती जाती है।
+दोस्त से, Can I take your pen?
+अनजान से, Could I take your pen, please?
+टीचर से, May I come in, sir?
+सोचकर बताओ, मेहमान से Do you want tea अच्छा लगेगा या Would you like tea?
+Would you like tea, इसमें अदब है।
+# शायद वाली बात|r:It may rain.=शायद बारिश हो।;He might come.=हो सकता है वह आए।;It must be true.=यह ज़रूर सच होगा।;It can't be true.=यह सच नहीं हो सकता।
+पक्का न हो, तो may या might बोलो।
+It may rain today, यानी आज शायद बारिश हो।
+may और maybe अलग हैं, Maybe he will come, यहां आगे आता है।
+must का एक और मतलब है, पक्का अंदाज़ा।
+सोचकर बताओ, वह दस घंटे से चल रहा है, He must be tired का मतलब क्या हुआ?
+वह ज़रूर थक गया होगा।
+# साथ में करो|f:ताकत, सलाह या हुक्म?>शब्द>सीधा काम
+तुम्हें रोज़ पढ़ना चाहिए, इसे कैसे बोलोगे?
+सोचकर बताओ, यह सलाह है या हुक्म?
+सलाह, इसलिए You should study every day।
+वह अंग्रेज़ी बोल सकती है, इसे कैसे बोलोगे?
+सोचकर बताओ, can के बाद speak या speaks?
+speak, इसलिए She can speak English।
+# गलती कहां होती है|r:❌ can to go=✅ can go;❌ She can sings=✅ She can sing;❌ must to=✅ must या have to;❌ should went=✅ should go
+इन शब्दों के बाद न to, न s, न ed, न ing, बस सीधा शब्द।
+have to में to है, पर must में नहीं, यहीं गड़बड़ होती है।
+हर किसी को must मत बोलो, वह हुक्म जैसा लगता है, should नरम है।
+दुकान या दफ्तर में Give me की जगह Can I have बोलो।
+डर हो, तो भी बोलो, I can try, यानी मैं कोशिश कर सकता हूं।
+आज तीन काम बोलो जो तुम कर सकते हो, और दो जो तुम्हें करने चाहिए।
 ~ can = ताकत, should = सलाह, must = हुक्म
 ? "मैं तैर सकता हूं"|I can swim.|I can swims.|I can to swim.|I am can swim.|can के बाद सीधा शब्द।
 ? सलाह देने के लिए कौन सा शब्द?|should|can|is|did|should यानी चाहिए।
 ? सबसे ज़्यादा ज़ोर किसमें है?|must|should|can|may|must यानी करना ही है।
+? टीचर से अंदर आने की इजाज़त कैसे मांगेंगे?|May I come in?|I come in.|Must I come?|You come in.|May सबसे अदब वाला है।
+? "शायद बारिश हो" का सही वाक्य?|It may rain.|It must rains.|It may to rain.|It is may rain.|may के बाद सीधा शब्द।
 @small-words|in, on, at, to|In, on, at, to|📍
 # जगह बताओ|c:📦 in=के अंदर;🟫 on=के ऊपर;📍 at=एक जगह पर;➡️ to=की ओर
 ये छोटे शब्द जगह बताते हैं।
 डिब्बे के अंदर हो, तो in the box।
 मेज़ के ऊपर हो, तो on the table।
+मुट्ठी बंद करके सिक्का दिखाओ, वह in है, हथेली पर रखो, तो on।
+बड़ी जगह हो, तो in, in India, in Delhi, और ठीक एक ठिकाना हो, तो at।
+At the bus stop, at the door, यानी उसी जगह पर।
 # समय बताओ|r:at=5 o'clock, night: घड़ी का समय;on=Monday, 15 August: दिन, तारीख;in=July, 2026, the morning: महीना, साल
 घड़ी के समय के साथ at लगाओ, at five o'clock।
 दिन और तारीख के साथ on लगाओ, on Monday।
 महीने और साल के साथ in लगाओ, in July।
+रात के साथ at night, पर सुबह और शाम के साथ in the morning, in the evening।
+अपने जन्मदिन के साथ on, on my birthday, क्योंकि वह एक दिन है।
+जन्म का साल हो, तो in, I was born in 2005।
 # जाना और आना|r:go to school=स्कूल जाना;come from Delhi=दिल्ली से आना;go home=घर जाना
 कहीं जाने के लिए to लगाओ, I go to school।
 कहीं से आने के लिए from लगाओ।
 home के साथ to नहीं लगता, go home बोलो।
+here और there के साथ भी to नहीं लगता, Come here, Go there।
+किसी को कुछ देना हो, तो भी to, Give it to me।
+पहुंचने में arrive at the station बोलो, और reach के साथ कुछ नहीं, reach the station।
 # और छोटे शब्द|r:under=के नीचे;near=के पास;behind=के पीछे;with=के साथ;for=के लिए;between=दो के बीच
 under यानी नीचे, और near यानी पास।
 with यानी साथ, और for यानी के लिए।
 between यानी दो चीज़ों के बीच में।
+सामने के लिए in front of, और बगल में के लिए next to।
+by यानी के ज़रिये भी है, by bus, by train, पर पैदल on foot है।
+without यानी के बिना, Tea without sugar।
+# उल्टा तिकोना|r:in=बड़ा: देश, शहर, साल, महीना;on=बीच का: सड़क, दिन, तारीख;at=छोटा: घर का नंबर, घड़ी का समय
+एक उल्टा तिकोना बनाओ, ऊपर चौड़ा in, बीच में on, और नोक पर at।
+जगह और समय, दोनों इसी एक चित्र से याद हो जाते हैं।
+in 2026, on Monday, at nine, बड़े से छोटे की तरफ।
+in Jaipur, on MI Road, at shop number 5, यहां भी वही बात।
+सोचकर बताओ, 15 अगस्त के लिए क्या आएगा, और सिर्फ अगस्त के लिए?
+15 अगस्त के लिए on, और सिर्फ अगस्त के लिए in।
+# जोड़ी वाले शब्द|r:good at=किसी काम में अच्छा;afraid of=से डरना;listen to=को सुनना;wait for=का इंतज़ार;look at=की ओर देखना;look for=ढूंढना
+कुछ शब्द अपनी जोड़ी साथ लेकर चलते हैं, इन्हें जोड़ी में ही याद करो।
+I am good at maths, यानी मैं गणित में अच्छा हूं, in नहीं, at।
+Wait for me, यानी मेरा इंतज़ार करो।
+look at देखना है, और look for ढूंढना, छोटा शब्द बदला तो मतलब बदला।
+सोचकर बताओ, मैं अपनी चाबी ढूंढ रहा हूं, इसमें at आएगा या for?
+for, I am looking for my key।
+# साथ में करो|f:जगह या समय?>बड़ा, बीच का या छोटा?>in, on, at
+परीक्षा सोमवार को दस बजे है, इसमें क्या-क्या आएगा?
+सोचकर बताओ, दिन के साथ क्या, और घड़ी के साथ क्या?
+on और at, The exam is on Monday at ten।
+मैं बस से आया, इसे कैसे बोलोगे?
+सोचकर बताओ, सवारी के ज़रिये वाली बात में कौन-सा शब्द था?
+by, इसलिए I came by bus।
+# गलती कहां होती है|r:❌ discuss about=✅ discuss;❌ go to home=✅ go home;❌ in Monday=✅ on Monday;❌ since two days=✅ for two days;❌ married with=✅ married to
+discuss में about पहले से छिपा है, दोबारा मत लगाओ।
+शादी की बात में with नहीं, to आता है, She is married to Ravi।
+हिंदी के में, पर और से को सीधे मत बदलो, जोड़ी याद करो।
+last Monday और next week के आगे कुछ नहीं लगता।
+जो भी अंग्रेज़ी पढ़ो, छोटे शब्दों पर गोला बनाओ, आदत वहीं से बनेगी।
+आज कमरे की पांच चीज़ें बताओ, कौन in है, कौन on और कौन under।
 ~ at छोटा समय, on दिन, in बड़ा समय
 ? "किताब मेज़ पर है": The book is ___ the table.|on|in|at|to|ऊपर रखी है।
 ? "___ Monday"|on|in|at|to|दिन के साथ on।
 ? "___ five o'clock"|at|on|in|from|घड़ी के समय के साथ at।
+? "I am good ___ maths."|at|in|on|to|good के साथ at।
+? "I came ___ bus."|by|on foot|with|at|सवारी के साथ by।
 @market|दुकान और बाज़ार में|At the market|🛍️
 # चीज़ मांगो|r:I want a shirt.=मुझे कमीज़ चाहिए।;Do you have rice?=क्या आपके पास चावल है?;Show me another one.=दूसरा दिखाइए।
 दुकान पर बोलो, I want a shirt।
 चीज़ है या नहीं, यह पूछो, Do you have rice?
 दूसरा देखना हो, तो बोलो, Show me another one।
+पहनकर देखना हो, तो पूछो, Can I try this on?
+छोटी या बड़ी चाहिए, तो Do you have a bigger size, यानी इससे बड़ी?
+सिर्फ देख रहे हो, तो बोलो, I am just looking।
 # दाम पूछो|r:How much is this?=यह कितने का है?;It is 200 rupees.=यह 200 रुपये का है।;That is too much.=यह बहुत ज़्यादा है।
 दाम पूछने के लिए बोलो, How much is this?
 दुकानदार बोलेगा, It is two hundred rupees।
 महंगा लगे, तो बोलो, That is too much।
+सब्ज़ी का भाव पूछो, How much is one kilo of onions?
+कई चीज़ें हों, तो is की जगह are, How much are these?
+आधा किलो half a kilo है, और ढाई सौ ग्राम two hundred fifty grams।
 # मोल भाव|r:Please give a discount.=कुछ कम कीजिए।;Last price?=आखिरी दाम?;Okay, I will take it.=ठीक है, मैं ले लूंगा।
 कम करवाने के लिए बोलो, Please give a discount।
 मान जाए, तो बोलो, Okay, I will take it।
 न लेना हो, तो बोलो, No, thank you।
+Can you reduce the price, यानी दाम थोड़ा कम करेंगे?
+तय दाम वाली दुकान पर Fixed price लिखा होता है, वहां मोल भाव नहीं।
+It is good, but too expensive, यानी अच्छा है पर महंगा है।
 # पैसे देना|r:Can I pay by UPI?=क्या मैं UPI से दे सकता हूं?;Please give me the bill.=बिल दे दीजिए।;Where is my change?=मेरे छुट्टे पैसे कहां हैं?
 पैसे देते समय पूछो, Can I pay by UPI?
 बिल के लिए बोलो, Please give me the bill।
 बचे हुए छुट्टे पैसे को change कहते हैं।
+नकद देना हो, तो I will pay in cash।
+थैला चाहिए, तो Can I have a bag, please?
+छुट्टा न हो, तो बोलो, Sorry, I don't have change।
+# पूरी बातचीत|f:How much is this?>It is 500.>That is too much.>Okay, 400.>I will take it.>Here is the money.
+अब दुकान की पूरी बात एक साथ सुनो।
+ग्राहक बोला, Excuse me, how much is this shirt?
+दुकानदार बोला, It is five hundred rupees।
+ग्राहक बोला, That is too much. Can you give a discount?
+दुकानदार बोला, Okay, four hundred।
+ग्राहक बोला, Good. I will take it. Here is the money।
+# खराब चीज़ लौटाना|r:It is not working.=यह चल नहीं रहा।;I want to return this.=मुझे यह लौटाना है।;Please change it.=इसे बदल दीजिए।;Here is the bill.=यह रहा बिल।;I want a refund.=मुझे पैसे वापस चाहिए।
+घर जाकर चीज़ खराब निकली, तो गुस्सा नहीं, साफ बात।
+I bought this yesterday. It is not working।
+Please change it, या I want a refund।
+refund यानी पैसे वापस, और exchange यानी बदली।
+सोचकर बताओ, ऐसे में सबसे पहले कौन-सी चीज़ दिखाओगे?
+बिल, Here is the bill, इसलिए बिल हमेशा लो।
+# साथ में करो|f:क्या चाहिए?>कितना?>please जोड़ो
+दो किलो आलू दीजिए, इसे अदब से कैसे बोलोगे?
+सोचकर बताओ, आलू potatoes है, आखिर में कौन-सा नरम शब्द आएगा?
+please, Two kilos of potatoes, please।
+यह मुझे ढीली है, छोटी दिखाइए, इसे कैसे बोलोगे?
+सोचकर बताओ, ढीला loose है, तो छोटे साइज़ को क्या कहोगे?
+smaller size, It is loose. Show me a smaller size।
+# गलती कहां होती है|r:❌ How much cost?=✅ How much does it cost?;❌ Give me=✅ Can I have...?;❌ costly man=महंगा दुकानदार नहीं;cheap=सस्ता;expensive=महंगा
+How much cost अधूरा है, How much does it cost बोलो।
+सस्ता cheap है, पर किसी आदमी को cheap बोलोगे, तो वह बुरा मानेगा।
+rupees में s लगता है, एक से ज़्यादा हों तो।
+दुकानदार का जवाब न समझो, तो Can you write it down, वह लिख देगा।
+बिना लिए जाना गलत नहीं, बस No, thank you बोलकर निकलो।
+आज घर में दुकान-दुकान खेलो, एक ग्राहक बने और एक दुकानदार।
 ~ I want थोड़ा सख्त है, I would like बोलो तो और अच्छा लगेगा
 ? दाम कैसे पूछेंगे?|How much is this?|How are you?|What is your name?|Who is this?|How much यानी कितने का।
 ? "discount" का मतलब?|छूट|बिल|दुकान|थैला|दाम कम करना।
 ? बचे हुए छुट्टे पैसे को क्या कहते हैं?|change|bill|price|cost|change यानी छुट्टा।
+? "I want a refund" का मतलब?|मुझे पैसे वापस चाहिए|मुझे बिल चाहिए|मुझे थैला चाहिए|मुझे छूट चाहिए|refund यानी पैसे वापस।
+? महंगा को अंग्रेज़ी में क्या कहते हैं?|expensive|cheap|loose|small|cheap यानी सस्ता।
 @phone|फोन पर बात|On the phone|📞
 # बात शुरू|r:Hello, this is Ravi.=हैलो, मैं रवि बोल रहा हूं।;May I speak to Mr. Sharma?=क्या शर्मा जी से बात हो सकती है?;Who is calling?=कौन बोल रहा है?
 फोन पर अपना नाम ऐसे बताओ, Hello, this is Ravi।
 I am Ravi speaking से अच्छा है, This is Ravi।
 किसी से बात करनी हो, तो बोलो, May I speak to Mr. Sharma?
+दफ्तर में फोन उठाओ, तो बोलो, Hello, how can I help you?
+क्यों फोन किया, यह जल्दी बताओ, I am calling about the job।
+गलत नंबर लग जाए, तो बोलो, Sorry, wrong number।
 # सुनाई न दे|r:I can't hear you.=आपकी आवाज़ नहीं आ रही।;Please speak slowly.=धीरे बोलिए।;Can you repeat that?=क्या आप दोबारा बोलेंगे?
 आवाज़ न आए, तो बोलो, I can't hear you।
 तेज़ बोल रहे हों, तो बोलो, Please speak slowly।
 समझ न आए, तो बोलो, Can you repeat that?
+आवाज़ कट रही हो, तो Your voice is breaking बोलो।
+ज़ोर से बुलवाना हो, तो Could you speak louder, please?
+नाम न समझ आए, तो Could you spell your name, यानी अक्षर-अक्षर बताइए।
 # रुको या बाद में|r:Please hold on.=ज़रा रुकिए।;I will call you later.=मैं बाद में फोन करूंगा।;He is not here.=वे यहां नहीं हैं।
 रुकने को कहना हो, तो Please hold on बोलो।
 बाद में बात करनी हो, तो बोलो, I will call you later।
 जिससे बात करनी है वह न हो, तो बोलो, He is not here।
+वे कहीं व्यस्त हों, तो बोलो, He is busy right now।
+वापस फोन करवाना हो, तो बोलो, Please ask him to call me back।
+खुद करोगे, तो समय बता दो, I will call you at five।
 # बात खत्म|r:Thank you for calling.=फोन करने के लिए धन्यवाद।;Have a good day.=आपका दिन अच्छा हो।;Bye.=फिर मिलेंगे।
 आखिर में बोलो, Thank you for calling।
 फिर बोलो, Have a good day।
 ध्यान रखो, ओ टी पी किसी को फोन पर मत बताओ।
+रखने से पहले ज़रूरी बात दोहराओ, So, Monday at ten, right?
+मदद मिली हो, तो बोलो, Thank you for your help।
+एकदम से फोन मत काटो, Bye सुनकर ही रखो।
+# संदेश छोड़ना|f:नाम बताओ>किसलिए फोन किया>अपना नंबर>कब फोन करें
+Can I leave a message, यानी क्या मैं संदेश छोड़ दूं?
+Please tell him that Ravi called।
+My number is, और फिर अंक एक-एक करके बोलो।
+अंक दो बार आए, तो double बोलते हैं, 55 यानी double five।
+सोचकर बताओ, 9 8 8 1 को कैसे बोलोगे?
+nine, double eight, one।
+# इंटरव्यू वाला फोन|f:Yes, this is Ravi.>Yes, I can come.>What time should I come?>Please send me the address.>Thank you.
+यह फोन पांच मिनट का होता है, पर असर बहुत करता है।
+नौकरी का फोन आए, तो शोर से दूर जाओ और बोलो, Yes, this is Ravi।
+बुलाएं, तो पूछो, What time should I come?
+पता ऐसे मंगवाओ, Please send me the address on WhatsApp।
+साथ क्या लाना है, यह पूछो, Which documents should I bring?
+आखिर में, Thank you, sir. I will be there on time।
+# साथ में करो|f:हालत सोचो>वाक्य चुनो>please जोड़ो
+तुम बस में हो, आवाज़ नहीं आ रही, क्या बोलोगे?
+सोचकर बताओ, बाद में फोन करने वाला वाक्य याद है?
+I can't hear you. I will call you later।
+शर्मा जी घर पर नहीं हैं, किसी और ने पूछा, क्या बोलोगे?
+सोचकर बताओ, वे यहां नहीं हैं, और संदेश लूं क्या, दोनों जोड़ो तो?
+He is not here. Can I take a message?
+# गलती कहां होती है|r:❌ Who are you?=✅ May I know who is calling?;❌ Tell=✅ How can I help you?;❌ Cut the phone=✅ Hang up;❌ I will phone to you=✅ I will call you
+फोन पर Who are you बोलना झगड़ा करने जैसा लगता है।
+हिंदी के बोलिए को Tell मत बनाओ, Yes, please go ahead बोलो।
+call के बाद to नहीं लगता, I will call you।
+बैंक वाला बनकर कोई नंबर या पिन मांगे, तो अंग्रेज़ी में भी ठग ठग ही है।
+बोलो, I will not share it, और फोन काट दो।
+आज किसी दोस्त को फोन करके पहले पांच वाक्य अंग्रेज़ी में बोलो।
 ~ फोन पर "I am" नहीं, "This is" बोलो
 ? फोन पर अपना नाम कैसे बताएंगे?|This is Ravi.|He is Ravi.|That is Ravi.|Who is Ravi?|फोन पर This is।
 ? "Please hold on" का मतलब?|ज़रा रुकिए|फोन रखिए|ज़ोर से बोलिए|पकड़ो|रुकने को कहना।
 ? दोबारा बोलने को कैसे कहेंगे?|Can you repeat that?|Can you go?|Who are you?|Hold it.|repeat यानी दोहराना।
+? "55" को फोन नंबर में कैसे बोलते हैं?|double five|five ten|two fives|fifty and five|एक ही अंक दो बार हो तो double।
+? फोन पर नाम पूछने का अदब वाला तरीका?|May I know who is calling?|Who are you?|Tell name.|What you want?|Who are you रूखा लगता है।
 @travel|सफर और रास्ता पूछना|Travel and directions|🧳
 # रास्ता पूछो|r:Excuse me!=ज़रा सुनिए!;Where is the station?=स्टेशन कहां है?;How can I go there?=मैं वहां कैसे जाऊं?
 किसी को रोकने के लिए बोलो, Excuse me।
 फिर पूछो, Where is the station?
 जाने का तरीका पूछो, How can I go there?
+Excuse me के बाद नरम तरीका, Could you tell me the way to the station?
+कितनी दूर है, How far is it, और पैदल जा सकते हैं, Can I walk there?
+मैं रास्ता भूल गया हूं, इसे बोलो, I am lost।
 # रास्ता समझो|c:⬆️ Go straight=सीधे जाओ;⬅️ Turn left=बाएं मुड़ो;➡️ Turn right=दाएं मुड़ो;🛑 Stop here=यहां रुको
 Go straight यानी सीधे जाओ।
 Turn left यानी बाएं मुड़ो, और Turn right यानी दाएं मुड़ो।
 near यानी पास, और far यानी दूर।
+Take the second left, यानी दूसरी गली से बाएं।
+चौराहा crossing है, और लाल बत्ती traffic light।
+It is opposite the bank, यानी बैंक के ठीक सामने।
 # टिकट|r:One ticket to Patna, please.=पटना का एक टिकट दीजिए।;Which platform?=कौन सा प्लेटफॉर्म?;What time does the train leave?=ट्रेन कितने बजे छूटती है?
 टिकट लेते समय बोलो, One ticket to Patna, please।
 प्लेटफॉर्म के लिए पूछो, Which platform?
 ट्रेन का समय पूछो, What time does the train leave?
+जाने और लौटने, दोनों का टिकट return ticket है।
+खिड़की वाली सीट के लिए बोलो, A window seat, please।
+कब पहुंचेगी, यह पूछो, When will it reach Patna?
 # सफर में|r:Is this seat taken?=क्या यह सीट भरी है?;Please stop here.=यहां रोक दीजिए।;The train is late.=ट्रेन लेट है।
 सीट खाली है या नहीं, यह पूछो, Is this seat taken?
 ऑटो में बोलो, Please stop here।
 मदद चाहिए, तो बोलो, Can you help me?
+अगला स्टेशन पूछो, Which station is next?
+सामान का ध्यान रखवाना हो, तो बोलो, Please watch my bag।
+ऑटो का किराया पहले पूछो, How much to the station?
+# किसी को रास्ता बताओ|f:Go straight>Turn right at the temple>Walk for 2 minutes>It is on your left
+Go straight, and turn right at the temple।
+Walk for two minutes, यानी दो मिनट चलो।
+The hospital is on your left, यानी अस्पताल तुम्हारे बाईं तरफ है।
+खुद न पता हो, तो गलत मत बताओ, Sorry, I don't know।
+सोचकर बताओ, स्कूल से बाएं मुड़ने को कैसे कहोगे?
+Turn left at the school।
+# होटल और खाना|r:I need a room for one night.=एक रात का कमरा चाहिए।;Can I see the menu?=मेन्यू दिखाइए।;One plate of rice, please.=एक प्लेट चावल।;Less spicy, please.=मिर्च कम।;Is breakfast included?=नाश्ता साथ में है?
+सफर में रुकना और खाना भी पड़ता है, उसके वाक्य भी रख लो।
+होटल में बोलो, I need a room for one night।
+खाने की जगह पर बोलो, Can I see the menu, please?
+मिर्च कम चाहिए, तो Less spicy, please।
+खाने के बाद, The bill, please।
+अच्छा लगा, तो बता दो, The food was very good।
+# साथ में करो|f:कहां हो?>क्या चाहिए?>छोटा वाक्य
+स्टेशन पर हो, दिल्ली की ट्रेन का प्लेटफॉर्म पूछना है, कैसे पूछोगे?
+सोचकर बताओ, कौन-सा के लिए Which, और बाकी?
+Which platform for Delhi, please?
+तुम्हारी सीट पर कोई और बैठा है, क्या बोलोगे?
+सोचकर बताओ, झगड़ा करोगे या Excuse me से शुरू करोगे?
+Excuse me, I think this is my seat।
+# गलती कहां होती है|r:❌ Where is station?=✅ Where is the station?;❌ I am going to there=✅ I am going there;❌ reach to=✅ reach;left=बायां, और छोड़ा भी;right=दायां, और सही भी
+station के आगे the लगाओ, क्योंकि बात उसी एक स्टेशन की है।
+there के आगे to नहीं, I am going there।
+left का मतलब छोड़ा भी है, The train left, यानी ट्रेन छूट गई।
+रास्ता सुनकर दोहरा दो, So, straight and then left?
+अनजान जगह में अपना पूरा पता और पैसे किसी को मत बताओ।
+आज अपने घर से स्कूल या बाज़ार का रास्ता अंग्रेज़ी में बोलो।
 ~ left = बायां, right = दायां: L बनाने वाला हाथ बायां है
 ? "Turn left" का मतलब?|बाएं मुड़ो|दाएं मुड़ो|सीधे जाओ|रुको|left यानी बायां।
 ? अनजान आदमी को रोकने के लिए?|Excuse me|Shut up|Good night|Go away|यानी ज़रा सुनिए।
 ? "far" का मतलब?|दूर|पास|ऊपर|जल्दी|near यानी पास।
+? "It is opposite the bank" का मतलब?|बैंक के सामने है|बैंक के अंदर है|बैंक के पीछे है|बैंक बंद है|opposite यानी ठीक सामने।
+? "The train left" का मतलब?|ट्रेन छूट गई|ट्रेन बाएं है|ट्रेन आई|ट्रेन खाली है|left यहां leave का बीता हुआ रूप है।
 @bank-office|बैंक और दफ्तर में|At the bank and office|🏦
 # बैंक में|r:I want to open an account.=मुझे खाता खोलना है।;I want to deposit money.=मुझे पैसे जमा करने हैं।;I want to withdraw money.=मुझे पैसे निकालने हैं।
 खाता खोलना हो, तो बोलो, I want to open an account।
 पैसे जमा करना deposit है।
 पैसे निकालना withdraw है।
+पासबुक में एंट्री करवानी हो, तो Please update my passbook।
+बचत खाता savings account है, और चालू खाता current account।
+खाते में कितने पैसे हैं, What is my balance?
 # कागज़ के नाम|r:form=फॉर्म;signature=हस्ताक्षर;photocopy=फोटोकॉपी;address proof=पते का सबूत;receipt=रसीद
 signature यानी हस्ताक्षर।
 receipt यानी रसीद, इसे रिसीट बोलते हैं।
 address proof यानी पते का सबूत।
+पहचान पत्र ID proof है, और नकल copy।
+असली कागज़ original है, Please show the original।
+भरना fill है, और खाली blank, Don't leave it blank।
 # मदद मांगो|r:Where should I submit this form?=यह फॉर्म कहां जमा करूं?;Please help me fill this form.=यह फॉर्म भरने में मदद कीजिए।;Which counter?=कौन सा काउंटर?
 फॉर्म जमा करने की जगह पूछो, Where should I submit this form?
 भरने में मदद चाहिए, तो बोलो, Please help me fill this form।
 submit यानी जमा करना।
+फॉर्म का कोई खाना न समझो, तो What should I write here?
+साहब से मिलना हो, तो Can I meet the manager?
+कागज़ पूरे हैं क्या, Are my documents complete?
 # काम कब होगा|r:How many days will it take?=कितने दिन लगेंगे?;When should I come again?=मैं दोबारा कब आऊं?;My work is done, thank you.=मेरा काम हो गया, धन्यवाद।
 समय पूछो, How many days will it take?
 दोबारा आने का पूछो, When should I come again?
 जाते समय Thank you ज़रूर बोलो।
+काम रुका है, तो What is the status, यानी कहां तक पहुंचा?
+रसीद मांगो, Please give me a receipt।
+बार-बार दौड़ा रहे हों, तो नरमी से, Please tell me the exact date।
+# बैंक की पूरी बातचीत|f:Good morning, sir.>I want to open an account.>Fill this form.>Which documents?>Aadhaar, PAN and a photo.>Thank you.
+अब पूरी बात एक साथ सुनो।
+तुम बोले, Good morning, sir. I want to open a savings account।
+वे बोले, Please fill this form and sign here।
+तुमने पूछा, Which documents do you need?
+वे बोले, Aadhaar, PAN card and two photos।
+तुम बोले, Here they are. Thank you, sir।
+# परेशानी बताना|r:My card is not working.=कार्ड नहीं चल रहा।;I lost my passbook.=पासबुक खो गई।;Money was deducted.=पैसे कट गए।;My name is spelled wrong.=नाम गलत लिखा है।;Please block my card.=कार्ड बंद कीजिए।
+पहले परेशानी बताओ, फिर कब हुई, फिर क्या चाहिए।
+Money was deducted, but I did not get the cash।
+यानी पैसे कट गए, पर नोट नहीं निकले।
+It happened yesterday at the ATM।
+सोचकर बताओ, कार्ड खो गया, तो सबसे पहला वाक्य क्या होगा?
+I lost my card. Please block it।
+# साथ में करो|f:क्या काम है?>शब्द>I want to
+मुझे पता बदलवाना है, इसे कैसे बोलोगे?
+सोचकर बताओ, बदलना change है और पता address, आगे क्या आएगा?
+I want to change my address।
+यहां कहां दस्तखत करूं, इसे कैसे पूछोगे?
+सोचकर बताओ, कहां के लिए Where, और should कहां बैठेगा?
+Where should I sign?
+# गलती कहां होती है|r:sign=दस्तखत करना;signature=दस्तखत;deposit=डालना;withdraw=निकालना;borrow=उधार लेना;lend=उधार देना;loan=कर्ज़
+sign काम है, और signature चीज़, Please sign here, This is my signature।
+borrow लेना है, और lend देना, इनमें बहुत लोग उलझते हैं।
+Can you lend me a pen, यानी क्या आप मुझे पेन देंगे?
+receipt में p चुप है, रिसीट बोलो।
+खाली फॉर्म या चेक पर दस्तखत कभी मत करो, किसी भी भाषा में।
+आज एक पुराना फॉर्म उठाओ, और उसके पांच अंग्रेज़ी शब्दों का मतलब लिखो।
 ~ deposit = डालो, withdraw = निकालो
 ? पैसे निकालने को क्या कहते हैं?|withdraw|deposit|submit|open|deposit यानी जमा करना।
 ? "receipt" का मतलब?|रसीद|खाता|फॉर्म|पता|p चुप रहता है।
 ? "submit" का मतलब?|जमा करना|निकालना|लिखना|काटना|फॉर्म जमा करना।
+? उधार देने को क्या कहते हैं?|lend|borrow|deposit|sign|borrow यानी उधार लेना।
+? "Please block my card" का मतलब?|मेरा कार्ड बंद कीजिए|मुझे नया कार्ड दीजिए|कार्ड दिखाइए|कार्ड जमा है|कार्ड खोने पर तुरंत बोलो।
 @doctor|डॉक्टर से बात|At the doctor|🩺
 # तकलीफ बताओ|r:I have a fever.=मुझे बुखार है।;I have a headache.=मुझे सिरदर्द है।;I have a cough.=मुझे खांसी है।;My stomach hurts.=मेरा पेट दुख रहा है।
 तकलीफ बताने के लिए I have बोलो।
 I have a fever, यानी मुझे बुखार है।
 कहीं दर्द हो, तो बोलो, My stomach hurts।
+चक्कर आ रहे हों, तो I feel dizzy, और कमज़ोरी हो, तो I feel weak।
+उल्टी vomiting है, दस्त loose motion, और जुकाम cold।
+शरीर के अंग भी सीखो, chest छाती, back पीठ, knee घुटना।
 # कब से है|r:since Monday=सोमवार से;for two days=दो दिन से;since morning=सुबह से
 कब से है, यह बताना ज़रूरी है।
 दिन का नाम हो, तो since लगाओ, since Monday।
 गिनती हो, तो for लगाओ, for two days।
+तीन घंटे से है, तो for three hours, और कल से है, तो since yesterday।
+रुक-रुककर होता है, तो It comes and goes।
+रात में बढ़ता है, तो It gets worse at night।
 # डॉक्टर की बात|r:Open your mouth.=मुंह खोलो।;Take a deep breath.=गहरी सांस लो।;Take this medicine twice a day.=यह दवा दिन में दो बार लो।
 डॉक्टर बोले, Take a deep breath, तो गहरी सांस लो।
 twice a day यानी दिन में दो बार।
 after food यानी खाने के बाद।
+before food यानी खाने से पहले, और empty stomach यानी खाली पेट।
+Show me your tongue, यानी जीभ दिखाओ, और Lie down, यानी लेट जाओ।
+blood test यानी खून की जांच, उससे पता चलता है कि बीमारी क्या है।
 # आप पूछो|r:Is it serious?=क्या यह गंभीर है?;What should I eat?=मुझे क्या खाना चाहिए?;When should I come again?=दोबारा कब आऊं?
 पूछो, What should I eat, यानी मुझे क्या खाना चाहिए?
 किसी दवा से परेशानी होती हो, तो पहले बताओ।
 आपात समय में 112 या 108 पर फोन करो।
+किसी दवा से दिक्कत हो, तो बोलो, I am allergic to this medicine।
+पहले से दवा चल रही हो, तो बोलो, I am already taking a medicine।
+पर्ची न पढ़ी जाए, तो बोलो, Please explain how to take it।
+# डॉक्टर से पूरी बातचीत|f:What is the problem?>I have a fever.>Since when?>For three days.>Any pain?>Yes, in my body.>Take rest.
+अब पूरी बात एक साथ सुनो।
+डॉक्टर ने पूछा, What is the problem?
+तुम बोले, I have a fever and a headache।
+डॉक्टर ने पूछा, Since when, और तुम बोले, For three days।
+डॉक्टर बोले, Take this twice a day after food, and take rest।
+तुमने पूछा, When should I come again?
+# दर्द कहां और कैसा|r:headache=सिरदर्द;toothache=दांत दर्द;stomach ache=पेट दर्द;My leg hurts.=पैर दुख रहा है।;sharp pain=चुभने वाला;mild pain=हल्का
+ache यानी दर्द, उसे अंग के नाम के पीछे लगा दो।
+इसकी आवाज़ एक है, हेडेक, टूथेक, ऐच नहीं।
+बाकी अंगों के लिए आसान तरीका, My back hurts।
+कितना दर्द है, यह भी बताओ, हल्का हो तो mild, बहुत हो तो severe।
+सोचकर बताओ, मेरे घुटने में दर्द है, इसे कैसे बोलोगे?
+My knee hurts।
+# साथ में करो|f:क्या है?>कब से?>क्या पूछना है?
+मुझे सोमवार से खांसी है, इसे कैसे बोलोगे?
+सोचकर बताओ, दिन का नाम है, तो since या for?
+since, इसलिए I have had a cough since Monday।
+यह दवा कब लूं, खाने से पहले या बाद में, कैसे पूछोगे?
+सोचकर बताओ, पहले before है और बाद में after, आगे क्या आएगा?
+Should I take it before or after food?
+# गलती कहां होती है|r:❌ I am fever=✅ I have a fever;❌ My head is paining=✅ My head hurts;❌ since two days=✅ for two days;ill, sick=बीमार;I am sick=मैं बीमार हूं
+I am fever का मतलब हुआ, मैं खुद बुखार हूं, I have a fever बोलो।
+My head is paining बहुत सुनोगे, पर सही है My head hurts।
+डॉक्टर से शर्म मत करो, अंग्रेज़ी न आए तो हिंदी में पूरा बताओ, इलाज ज़्यादा ज़रूरी है।
+पुरानी बची हुई दवा अपने मन से मत खाओ।
+छाती में तेज़ दर्द या सांस की दिक्कत हो, तो वाक्य मत बनाओ, तुरंत 108 मिलाओ।
+आज शरीर के दस अंग छूकर उनका अंग्रेज़ी नाम बोलो।
 ~ once = एक बार, twice = दो बार, thrice = तीन बार
 ? "I have a fever" का मतलब?|मुझे बुखार है|मुझे खांसी है|मुझे भूख है|मैं थका हूं|fever यानी बुखार।
 ? "twice a day" का मतलब?|दिन में दो बार|दो दिन में|एक बार|रोज़ नहीं|twice यानी दो बार।
 ? "___ two days" में क्या आएगा?|for|since|from|at|गिनती के साथ for।
+? "before food" का मतलब?|खाने से पहले|खाने के बाद|खाली बोतल|दिन में दो बार|after food यानी खाने के बाद।
+? सही वाक्य चुनो|My head hurts.|My head is fever.|I am headache.|My head paining.|hurts यानी दुख रहा है।
 @workplace|नौकरी की जगह पर|At work|💼
 # आना और छुट्टी|r:Good morning, sir.=नमस्ते सर।;Sorry, I am late.=माफ कीजिए, मैं लेट हूं।;I need leave tomorrow.=मुझे कल छुट्टी चाहिए।
 पहुंचते ही बोलो, Good morning।
 देर हो जाए, तो बोलो, Sorry, I am late।
 छुट्टी को leave कहते हैं, I need leave tomorrow।
+आधे दिन की छुट्टी half-day leave है, और बीमारी की sick leave।
+वजह भी बताओ, I need leave tomorrow because my mother is ill।
+जल्दी जाना हो, तो पूछो, May I leave early today?
 # काम समझो|r:What should I do?=मुझे क्या करना है?;I did not understand.=मुझे समझ नहीं आया।;Please explain again.=दोबारा समझाइए।
 काम पूछो, What should I do?
 समझ न आए, तो छिपाओ मत, I did not understand बोलो।
 फिर बोलो, Please explain again।
+कब तक करना है, यह पूछो, When do you need it?
+सही समझे या नहीं, यह दोहराओ, So you want me to call them, right?
+पहली बार कर रहे हो, तो बोलो, This is new for me. Please show me once।
 # काम की खबर दो|r:I am working on it.=मैं इस पर काम कर रहा हूं।;It is done.=काम हो गया।;I need more time.=मुझे और समय चाहिए।
 काम चल रहा हो, तो बोलो, I am working on it।
 पूरा हो जाए, तो बोलो, It is done।
 समय चाहिए, तो बोलो, I need more time।
+थोड़ा बाकी है, तो It is almost done।
+आज शाम तक हो जाएगा, तो I will finish it by evening।
+गलती हो जाए, तो छिपाओ मत, I made a mistake. I will fix it।
 # साथ काम|r:Can you help me?=क्या आप मदद करेंगे?;Let me help you.=मैं मदद कर देता हूं।;Well done!=बहुत बढ़िया!
 साथी की मदद के लिए बोलो, Let me help you।
 अच्छे काम पर बोलो, Well done।
 सम्मान से बोलोगे, तो सब साथ देंगे।
+साथी थका हो, तो पूछो, Do you need any help?
+मदद मिले, तो Thank you for your help, और काम बांटो, तो Let's do it together।
+चाय पर बुलाओ, Let's have tea।
+# छुट्टी का पूरा संदेश|f:Good morning, sir.>I have a fever.>I need leave for two days.>Ravi will do my work.>Thank you.
+Good morning, sir. I have a fever।
+I need leave for two days, वजह और दिन, दोनों साफ।
+Ravi will handle my work, यानी काम की चिंता मत कीजिए।
+Thank you, sir, बस पांच छोटे वाक्य।
+सोचकर बताओ, इसमें सबसे अच्छी लाइन मालिक को कौन-सी लगेगी?
+काम कौन देखेगा वाली, उसकी चिंता खत्म हो गई।
+# मीटिंग में बोलना|r:I agree.=मैं सहमत हूं।;I have an idea.=मेरे पास एक सुझाव है।;I think we should...=मुझे लगता है हमें...;Sorry to interrupt.=बीच में बोलने के लिए माफी।;Can I say something?=क्या मैं कुछ कहूं?
+मीटिंग से डरो मत, दो-चार तैयार वाक्य काफी हैं।
+मीटिंग में चुप बैठे रहोगे, तो किसी को पता नहीं चलेगा कि तुम सोचते हो।
+I have an idea से शुरू करो, फिर एक ही बात कहो।
+सहमत न हो, तो You are wrong नहीं, I think differently।
+बीच में बोलना पड़े, तो Sorry to interrupt।
+एक मीटिंग में एक अच्छी बात बोल दी, तो बहुत है।
+# साथ में करो|f:हालत>छोटा सच>आगे क्या करोगे
+काम आज पूरा नहीं होगा, मालिक को कैसे बताओगे?
+सोचकर बताओ, बस No बोलोगे या समय भी मांगोगे?
+I need one more day. I will finish it by tomorrow evening।
+ग्राहक गुस्से में है, पहला वाक्य क्या होगा?
+सोचकर बताओ, बहस करोगे या माफी और मदद?
+I am sorry for the trouble. Let me help you।
+# गलती कहां होती है|r:❌ I want leave=✅ I need leave, sir;❌ Do one thing=✅ Please do this;❌ I am out of station=✅ I am out of town;❌ revert back=✅ reply;❌ I have doubt=✅ I have a question
+out of station पुराने ज़माने की बात है, out of town बोलो।
+revert back की जगह reply बोलो, वही सही है।
+doubt यानी शक, सवाल पूछना हो तो I have a question।
+live और leave की आवाज़ अलग है, leave में ई लंबी है।
+बड़े शब्द मत ढूंढो, छोटा और साफ वाक्य सबसे ज़्यादा असर करता है।
+आज छुट्टी का एक संदेश खुद लिखो, और ज़ोर से पढ़कर देखो।
 ~ समझ न आए तो चुप मत रहो: Please explain again
 ? छुट्टी को अंग्रेज़ी में क्या कहेंगे?|leave|live|left|late|I need leave।
 ? "It is done" का मतलब?|काम हो गया|काम बाकी है|काम मत करो|काम कब होगा|done यानी पूरा।
 ? समझ न आने पर क्या बोलेंगे?|Please explain again.|Go away.|It is done.|Good night.|दोबारा समझाने को कहो।
+? "It is almost done" का मतलब?|काम लगभग हो गया|काम शुरू नहीं हुआ|काम मना है|काम कल था|almost यानी लगभग।
+? सवाल पूछना हो, तो क्या बोलेंगे?|I have a question.|I have doubt on you.|I am question.|Revert back.|doubt का मतलब शक है।
