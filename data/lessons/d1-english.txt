@@ -1,0 +1,630 @@
+@en-speech|Parts of speech: शब्दों के आठ काम|Parts of speech|🧱
+# शब्द का काम देखो, चेहरा नहीं|r:Noun=नाम;Pronoun=नाम की जगह;Verb=काम या हालत;Adjective=नाम की खूबी;Adverb=काम कैसे, कब, कहां;Preposition=रिश्ता;Conjunction=जोड़;Interjection=अचानक निकली भावना
+अंग्रेज़ी का हर शब्द वाक्य में कोई एक काम करता है, जैसे टीम में हर खिलाड़ी का अपना काम होता है।
+ऐसे आठ काम हैं, और इन्हीं को parts of speech कहते हैं।
+अब सबसे बड़ी बात सुनो, एक ही शब्द अलग वाक्य में अलग काम कर सकता है।
+I need water, यहां water पानी है, यानी नाम।
+I water the plants, यहां water का मतलब पानी देना है, यानी काम।
+इसलिए शब्द देखकर रटा हुआ जवाब मत दो, पूछो कि इस वाक्य में यह कर क्या रहा है।
+# Noun: गिन सकते हो या नहीं|c:गिन सकते हैं=book, boy, idea;नहीं गिन सकते=advice, furniture, information, luggage, news
+किसी आदमी, जगह, चीज़ या भाव का नाम noun है, जैसे Ravi, Delhi, pen, honesty।
+परीक्षा noun की परिभाषा नहीं पूछती, वह पूछती है कि कौन-सा noun गिना जा सकता है।
+advice, furniture, information और luggage को अंग्रेज़ी गिनती नहीं है, चाहे हिंदी में हम सलाहें बोल दें।
+इसलिए इनके आगे an या पीछे s नहीं लगता, an advice और furnitures दोनों गलत हैं।
+एक बताना ही हो, तो a piece of advice या an item of furniture बोलो।
+news में s दिखता है, फिर भी वह एक है, इसलिए The news is good सही है।
+# Pronoun: I या me|r:काम करने वाला=I, he, she, we, they;जिस पर काम हो=me, him, her, us, them;अपना, नाम के बिना=mine, his, hers, ours
+बार-बार नाम न लेना पड़े, इसलिए उसकी जगह he, she, it जैसे शब्द आते हैं।
+जो काम करता है, वहां I और he आते हैं, और जिस पर काम होता है, वहां me और him।
+अब फंसाने वाली बात, between you and I गलत है, between you and me सही है।
+वजह यह है कि between जैसे रिश्ते वाले शब्द के बाद हमेशा me, him, them आता है।
+एक आसान जांच है, साथ वाला आदमी हटाकर बोलो।
+He called Ravi and I, इसमें Ravi हटाओ तो He called I बनेगा, जो अटपटा है, तो सही शब्द me है।
+# Adjective और Adverb|r:He is a slow driver.=slow, driver के बारे में;He drives slowly.=slowly, drive के बारे में;good=adjective;well=adverb
+Adjective नाम के बारे में बताता है, और adverb काम के बारे में।
+He is a slow driver, यहां बात आदमी की है, इसलिए slow।
+He drives slowly, यहां बात गाड़ी चलाने के तरीके की है, इसलिए slowly।
+ज़्यादातर adverb के अंत में ly होता है, पर fast, hard और late बिना ly के ही adverb हैं।
+hardly का मतलब मेहनत से नहीं, मुश्किल से है, He hardly works यानी वह काम करता ही नहीं।
+और good का adverb goodly नहीं, well है, She sings well।
+# तुलना की तीन सीढ़ियां|f:tall: एक की बात>taller: दो में>the tallest: तीन या ज़्यादा में
+एक के बारे में tall, दो की तुलना में taller than, और सब में सबसे ऊपर the tallest।
+छोटे शब्द में er और est लगता है, बड़े शब्द के आगे more और most।
+दोनों साथ कभी नहीं, more better और most tallest पर तुरंत लाल निशान लगाओ।
+good, better, best और bad, worse, worst अलग चलते हैं, इन्हें याद कर लो।
+senior, junior, superior और prefer के बाद than नहीं, to आता है।
+He is senior to me सही है, और I prefer tea to coffee भी सही है।
+# Conjunction: जोड़ी तोड़ना मना है|r:No sooner=than;Hardly या Scarcely=when;Although=yet या comma;Either=or;Neither=nor;Not only=but also
+जो शब्द दो बातों को जोड़े, वह conjunction है, जैसे and, but, because।
+कुछ शब्द जोड़ी में चलते हैं, जैसे जूते, एक पैर का मिला तो दूसरा भी वही होगा।
+No sooner दिखा, तो आगे than ढूंढो, और Hardly दिखा, तो when।
+Although के साथ but लगाना गलत है, हिंदी में हम हालांकि और लेकिन बोलते हैं, इसलिए गलती होती है।
+unless के अंदर नहीं पहले से है, unless you work यानी अगर तुम काम नहीं करोगे।
+इसलिए unless you do not work लिखना गलत है, उसमें दो बार नहीं आ गया।
+# साथ में हल करो|f:सवाल पढ़ो>किस शब्द के बारे में बता रहा है>उसी से जवाब
+सवाल है, The soldiers fought brave in the war, गलती कहां है?
+सोचकर बताओ, brave किसके बारे में बता रहा है, सैनिक के या लड़ने के?
+यहां लड़ने का तरीका बताया है, इसलिए bravely आएगा।
+दूसरा सवाल, Although he is poor but he is honest, इसमें गलती पकड़ो।
+सोचकर बताओ, कौन-सा एक शब्द हटाना पड़ेगा?
+but हटेगा, क्योंकि Although अकेला ही दोनों बातें जोड़ रहा है।
+# परीक्षा वाला निचोड़|c:देखो=advice, furniture, news;देखो=between you and me;देखो=senior to, prefer to;देखो=No sooner than
+आखिरी मिनट में दोहराना हो, तो यह हिस्सा दोबारा चला लेना।
+advice, furniture, information में s नहीं, और news एक है।
+रिश्ते वाले शब्द के बाद me, him और them।
+नाम की खूबी में adjective, काम के तरीके में adverb।
+senior, junior और prefer के साथ to।
+और जोड़ी वाले शब्द दिखें, तो दूसरा जोड़ीदार ज़रूर ढूंढो।
+~ नाम की खूबी adjective, काम का तरीका adverb
+? Find the error: 'He gave me / an advice / before the / interview.'|an advice|He gave me|before the|interview|advice गिना नहीं जाता, इसलिए some advice या a piece of advice।
+? Fill in the blank: This secret is between you and ___.|me|I|my|mine|between के बाद me, him, them आता है।
+? Fill in the blank: The soldiers fought ___ in the war.|bravely|brave|bravery|braver|लड़ने का तरीका बताना है, इसलिए adverb।
+? Fill in the blank: She is junior ___ me in the office.|to|than|from|of|senior और junior के साथ to।
+? What does 'He hardly works' mean?|He works very little|He works very hard|He works daily|He works alone|hardly यानी ना के बराबर।
+@en-tense|Tense: समय की पूरी समझ|Tenses in depth|⏳
+# तीन समय, चार हालत|c:Simple=आदत या सीधी बात;Continuous=चल रहा है;Perfect=पूरा हो चुका;Perfect continuous=तब से चल रहा है
+लोग बारह tense रटते हैं और परीक्षा में भूल जाते हैं, हम समझकर चलेंगे।
+समय तीन हैं, अभी, बीता हुआ और आने वाला।
+और हर समय में काम की चार हालत हो सकती हैं।
+काम आम बात है, या चल रहा है, या पूरा हो चुका है, या तब से अब तक चल ही रहा है।
+तीन को चार से गुणा करो, तो बारह, बस यही पूरा नक्शा है।
+वाक्य देखकर दो ही सवाल पूछो, समय कौन-सा है, और काम किस हालत में है।
+# Simple present और Continuous|r:She goes to school daily.=आदत;The sun rises in the east.=सच;She is going to school now.=अभी चल रहा है
+आदत और हमेशा सच रहने वाली बात में simple present आता है।
+every day, always, usually, often दिखें, तो समझो यही है।
+अभी इस पल चल रहा हो, तो is, am, are के साथ ing, और पहचान है now या at present।
+अब वह बात जो परीक्षा पकड़ती है, कुछ शब्दों में ing नहीं लगता।
+know, believe, love, want, understand, belong, ये मन की हालत हैं, चलता हुआ काम नहीं।
+इसलिए I am knowing him गलत है, I know him सही है।
+# Past simple और Present perfect|r:I saw him yesterday.=कब हुआ, बताया है;I have seen him.=कब हुआ, नहीं बताया;I have seen him yesterday.=गलत
+यह पूरी अंग्रेज़ी परीक्षा की सबसे आम गलती है, ध्यान से सुनो।
+कब हुआ, यह बता दिया, जैसे yesterday, last year या two days ago, तो सिर्फ past simple।
+कब हुआ, यह नहीं बताया, बस इतना कि हो चुका है, तो have या has।
+have एक पुल है, जो बीते काम को आज से जोड़ता है, I have lost my key यानी चाबी अब भी नहीं है।
+yesterday पुल तोड़ देता है, वह बात को बीते दिन में बंद कर देता है।
+इसलिए I have seen him yesterday में have हटाओ, और saw लगाओ।
+# since और for|r:since=शुरू कब हुआ: since Monday, since 2015;for=कितनी देर: for two hours, for ten years
+काम पहले शुरू हुआ और अब भी चल रहा है, तो has been या have been के साथ ing।
+since के बाद शुरू होने का समय आता है, जैसे Monday, morning या 2015।
+for के बाद पूरी लंबाई आती है, जैसे दो घंटे या दस साल।
+हिंदी में दोनों के लिए हम से बोलते हैं, इसलिए यहीं गलती होती है।
+I am living here since 2015 गलत है, क्योंकि is, am, are पीछे का समय नहीं पकड़ सकते।
+सही है, I have been living here since 2015।
+# Past perfect: पहले वाला पहले|f:पहले हुआ: had left>बाद में हुआ: reached
+बीते समय में दो काम हुए हों, तो पता कैसे चले कि पहले कौन-सा हुआ?
+जो पहले हुआ, उसमें had और तीसरी form, जो बाद में हुआ, उसमें सीधी दूसरी form।
+The train had left before I reached, पहले ट्रेन गई, फिर मैं पहुंचा।
+पहचान के शब्द हैं before, after, by the time और already।
+एक ही काम हो, तो had मत लगाओ, I had gone there yesterday अकेले वाक्य में गलत है।
+had को हमेशा साथ में एक दूसरा बीता हुआ काम चाहिए।
+# if और will: शर्त वाले वाक्य|r:If it rains, we will stay.=हो सकता है;If I were you, I would go.=सिर्फ कल्पना;If he had worked, he would have passed.=मौका निकल गया
+आगे की बात में will आता है, पर एक जगह मना है।
+if, when, unless, until और as soon as वाले हिस्से में will नहीं लगता।
+If it will rain गलत है, If it rains, we will stay at home सही है।
+सिर्फ कल्पना हो, तो if में दूसरी form, और दूसरी तरफ would।
+कल्पना में I के साथ भी were आता है, If I were you, क्योंकि मैं तुम हूं ही नहीं।
+मौका निकल चुका हो, तो had worked और would have passed, यानी पछतावे वाला वाक्य।
+# साथ में हल करो|f:समय का शब्द ढूंढो>काम की हालत पूछो>form चुनो
+सवाल है, She [___|खाली जगह] here since morning, और चुनना है is waiting या has been waiting।
+सोचकर बताओ, since क्या इशारा दे रहा है?
+since कहता है कि काम सुबह से चल रहा है, इसलिए has been waiting।
+दूसरा, As soon as he will come, I will tell him, इसमें गलती ढूंढो।
+सोचकर बताओ, will दो बार आया है, कौन-सा हटेगा?
+as soon as वाला हटेगा, सही है As soon as he comes, I will tell him।
+# परीक्षा वाला निचोड़|r:yesterday, ago, last=दूसरी form;since, for=have been;before, by the time=had;if, when के साथ=will नहीं
+वाक्य में सबसे पहले समय बताने वाला शब्द ढूंढो, आधा जवाब वही है।
+yesterday, ago और last के साथ have नहीं।
+since और for के साथ is, am, are नहीं।
+know, love और belong में ing नहीं।
+दो बीते काम हों, तो पहले वाले में had।
+और if, when, unless वाले हिस्से में will कभी नहीं।
+~ पहले समय का शब्द, फिर काम की हालत
+? Fill in the blank: I ___ him yesterday at the station.|met|have met|had met|meet|yesterday आया, इसलिए सीधी दूसरी form।
+? Fill in the blank: She ___ here since morning.|has been waiting|is waiting|waits|was waiting|since के साथ has been।
+? Fill in the blank: As soon as he ___, I will tell him.|comes|will come|came|is come|as soon as वाले हिस्से में will नहीं।
+? Choose the correct sentence about knowing a person.|I know him well.|I am knowing him well.|I am know him well.|I knowing him well.|know में ing नहीं लगता।
+? Fill in the blank: If he had worked hard, he ___ the exam.|would have passed|will pass|would pass|passes|मौका निकल चुका है, इसलिए would have।
+@en-agreement|Subject और verb का मेल|Subject-verb agreement|🤝
+# एक के साथ s, ज़्यादा के साथ नहीं|r:The boy=plays, is, has;The boys=play, are, have;I और You=play, have
+वाक्य जिसके बारे में है वह subject, और जो काम है वह verb, दोनों का मेल होना चाहिए।
+एक लड़का हो तो The boy plays, कई हों तो The boys play।
+ध्यान दो, नाम में s लगा तो कई हुए, पर काम में s लगा तो एक हुआ।
+यानी s दोनों में से एक ही जगह जाता है, या नाम के पास या काम के पास।
+यह नियम तो सबको पता है, परीक्षा फंसाती है subject को छुपाकर।
+इसलिए आज का असली हुनर है, भीड़ में असली subject पहचानना।
+# बीच का मसाला हटाओ|f:The quality of these mangoes>of these mangoes हटाओ>The quality is good
+The quality of these mangoes is good, या are good?
+mangoes पास में है, इसलिए मन are बोलता है, यही जाल है।
+बात आम की नहीं, quality की हो रही है, और quality एक है।
+of, with, along with, as well as और besides से जुड़ा टुकड़ा काट दो।
+Ravi, along with his friends, is coming, काटने के बाद बचा Ravi, इसलिए is।
+और and से जुड़े हों, तो दोनों गिने जाते हैं, Ravi and his friends are coming।
+# हमेशा एक माने जाने वाले|c:each=एक;every=एक;either, neither=एक;everyone, nobody=एक;one of=एक
+each, every, everyone, nobody और either का मतलब भले बहुत लोगों से हो, अंग्रेज़ी इन्हें एक मानती है।
+वजह यह है कि ये भीड़ को नहीं, एक-एक आदमी को देखते हैं।
+Everyone is happy, Each of the boys has a book।
+सबसे ज़्यादा पूछा जाने वाला है one of, जिसमें दो जगह ध्यान देना है।
+one of के बाद नाम कई वाला आता है, पर काम एक वाला।
+One of my friends is a doctor, इसमें friends कई हैं, पर डॉक्टर एक ही है।
+# or और nor: पास वाले की चलती है|r:Ravi or his brothers=are coming;His brothers or Ravi=is coming;Neither he nor I=am going
+either or, neither nor, not only but also, इन जोड़ियों का नियम अलग है।
+यहां verb उसी की सुनता है, जो उसके सबसे पास खड़ा है।
+Ravi or his brothers are coming, पास में brothers है, इसलिए are।
+उल्टा कर दो, His brothers or Ravi is coming, अब पास में Ravi है, इसलिए is।
+Neither he nor I am going, पास में I है, इसलिए am।
+याद रखो, and में दोनों गिनो, or और nor में सिर्फ पास वाले को देखो।
+# the number और a number|r:A number of boys=are absent;The number of boys=is small;Ten kilometres=is a long way;Five hundred rupees=is enough
+a number of का मतलब है बहुत सारे, इसलिए verb कई वाला।
+the number of का मतलब है गिनती, और गिनती एक चीज़ है, इसलिए verb एक वाला।
+A number of boys are absent, पर The number of boys is small।
+पैसा, दूरी और समय पूरी रकम की तरह देखे जाते हैं, इसलिए वे एक हैं।
+Five hundred rupees is enough, हम नोट नहीं गिन रहे, पूरी रकम की बात है।
+Ten kilometres is a long way, यहां भी एक पूरी दूरी है।
+# दिखते कुछ, होते कुछ|r:दिखे कई, पर एक=news, mathematics, physics, politics;दिखे एक, पर कई=police, cattle, people;जोड़ी वाले=scissors, trousers
+news, mathematics और physics में s है, फिर भी ये एक हैं, Mathematics is easy।
+police और cattle में s नहीं है, फिर भी ये कई हैं, The police are coming।
+scissors और trousers दो हिस्सों से बने हैं, इसलिए The scissors are sharp।
+पर a pair of scissors लिखा हो, तो बात एक जोड़ी की है, इसलिए is।
+the के साथ adjective आए, जैसे the poor या the rich, तो मतलब सारे गरीब लोग।
+इसलिए The rich are not always happy सही है।
+# साथ में हल करो|f:असली subject ढूंढो>बीच का टुकड़ा काटो>एक या कई>verb लगाओ
+सवाल है, The colour of her eyes [___|खाली जगह] blue, is या are?
+सोचकर बताओ, नीला क्या है, आंखें या रंग?
+वाक्य colour के बारे में है, और वह एक है, इसलिए is।
+दूसरा, Neither the teacher nor the students [___|खाली जगह] present, is या are?
+सोचकर बताओ, खाली जगह के सबसे पास कौन खड़ा है?
+पास में students है, इसलिए are।
+# परीक्षा वाला निचोड़|c:of, with, as well as=काट दो;each, every, one of=एक;or, nor=पास वाला;the number=एक;a number=कई
+गलती ढूंढने वाले सवाल में सबसे पहले यही नियम लगाकर देखो।
+subject और verb के बीच का टुकड़ा उंगली से ढक लो।
+each, every, one of के साथ एक वाला verb।
+or और nor में पास वाले की सुनो।
+the number एक, a number कई।
+और police कई है, news एक है।
+~ and में दोनों, or में पास वाला
+? Fill in the blank: The quality of these mangoes ___ good.|is|are|were|have|बात quality की है, जो एक है।
+? Fill in the blank: Neither the teacher nor the students ___ present.|are|is|was|has|nor में पास वाले students की चलती है।
+? Fill in the blank: The number of road accidents ___ rising.|is|are|were|have|the number यानी गिनती, जो एक है।
+? Fill in the blank: The police ___ looking for the thief.|are|is|was|has|police को अंग्रेज़ी में कई माना जाता है।
+? Find the error: 'One of my / friend is / a doctor / in Delhi.'|friend is|One of my|a doctor|in Delhi|one of के बाद friends आएगा।
+@en-articles|A, an और the|Articles|🔤
+# the यानी वही वाला|r:I saw a dog.=कोई एक कुत्ता, पहली बार;The dog was black.=वही कुत्ता, अब पता है
+हिंदी में a और the जैसा कुछ नहीं है, इसलिए हम इन्हें भूल जाते हैं या कहीं भी लगा देते हैं।
+एक छोटी सोच पकड़ लो, सुनने वाले को पता है कि किसकी बात है या नहीं?
+पता नहीं है, तो a या an, यानी कोई एक।
+पता है, तो the, यानी वही वाला।
+I saw a dog, सुनने वाले को नहीं पता कौन-सा, The dog was black, अब पता है।
+Close the door में the इसीलिए है, क्योंकि कमरे का दरवाज़ा दोनों को पता है।
+# a या an: कान से तय होता है|r:an hour=h चुप है, आवाज़ आ से;an honest man=h चुप है;a university=आवाज़ यू से;a one-rupee coin=आवाज़ व से
+बचपन में पढ़ा था कि a, e, i, o, u से पहले an आता है, यह बात आधी ही सही है।
+असल में अक्षर नहीं, पहली आवाज़ देखी जाती है।
+hour में h बोला नहीं जाता, आवाज़ आ से शुरू होती है, इसलिए an hour।
+university u से लिखा है, पर आवाज़ यू की है, जैसे y, इसलिए a university।
+छोटे नामों में भी यही है, an MLA, क्योंकि M बोलते ही ए की आवाज़ आती है।
+और a useful book, a European, a one-way road, इन सब में a है।
+# the कहां पक्का लगता है|c:नदियां=the Ganga;समुद्र=the Indian Ocean;एक ही चीज़=the sun;सबसे ऊपर=the best;पहला, दूसरा=the first;पहाड़ों की कतार=the Himalayas
+जो चीज़ दुनिया में एक ही है, उसके साथ the, जैसे the sun और the earth।
+नदी, समुद्र और पहाड़ों की पूरी कतार के साथ the, the Ganga, the Himalayas।
+सबसे ऊपर वाली बात में the, the tallest boy, क्योंकि सबसे लंबा एक ही होगा।
+बाजा बजाने की बात हो, तो He plays the guitar।
+पुराने धार्मिक ग्रंथ और अखबार के नाम, the Ramayana, The Hindu।
+देखो, हर जगह वजह एक ही है, सुनने वाले को पता है कि कौन-सा।
+# the कहां नहीं लगता|r:आदमी, शहर, देश=Ravi, Delhi, India;खेल=He plays cricket;खाना=We had lunch;भाषा=She speaks Hindi;अकेला पहाड़=Mount Everest
+आदमी, शहर और ज़्यादातर देशों के नाम में the नहीं, क्योंकि नाम ही काफी है।
+पर जिस देश के नाम में States या Kingdom हो, वहां the आता है, the United States।
+खेल में नहीं, बाजे में हां, plays cricket, पर plays the flute।
+पूरी जाति की बात हो तो the नहीं, Honesty is the best policy में Honesty अकेला है।
+पर किसी खास की बात हो, तो The honesty of this boy, अब the आ गया।
+यही फर्क पानी में भी है, Water is life, पर The water in this glass is dirty।
+# school और the school|r:He goes to school.=पढ़ने जाता है;He went to the school.=किसी और काम से गया;in hospital=मरीज़ है;in the hospital=मिलने गया है
+यह बारीक बात है, और अच्छे बच्चे भी यहां चूकते हैं।
+जगह पर उसके असली काम के लिए जाओ, तो the नहीं।
+बच्चा पढ़ने जाता है, He goes to school।
+पिताजी फीस भरने गए, His father went to the school, अब वह एक इमारत है।
+यही नियम church, prison, college और bed पर चलता है।
+He is in prison यानी कैदी है, He went to the prison यानी किसी से मिलने गया।
+# कम लगाओ, गलत नहीं|r:few=ना के बराबर;a few=थोड़े से, काम चल जाएगा;little=ना के बराबर;a little=थोड़ा, काम चल जाएगा
+एक छोटा सा a पूरे वाक्य का मतलब पलट सकता है।
+He has few friends, यानी उसके दोस्त हैं ही नहीं, दुख की बात है।
+He has a few friends, यानी कुछ दोस्त हैं, अच्छी बात है।
+few गिनने वाली चीज़ के साथ, little न गिनने वाली के साथ।
+a few books, पर a little water।
+और वाक्य में no या बिलकुल नहीं वाला भाव हो, तो a मत लगाओ।
+# साथ में हल करो|f:पता है या नहीं>पहली आवाज़ सुनो>खास नाम है क्या
+सवाल है, He is [___|खाली जगह] MBA from [___|खाली जगह] university in Pune, दोनों खाली जगह भरो।
+सोचकर बताओ, MBA बोलते समय मुंह से पहली आवाज़ क्या निकलती है?
+ए की आवाज़ निकलती है, इसलिए an MBA, और university में यू की, इसलिए a university।
+दूसरा, [___|खाली जगह] gold of this ring is pure, यहां the लगेगा या नहीं?
+सोचकर बताओ, सारे सोने की बात है या इसी अंगूठी के सोने की?
+इसी अंगूठी की बात है, इसलिए The gold of this ring is pure।
+# परीक्षा वाला निचोड़|c:an=hour, honest, MLA, MBA;a=university, European, one-way;the=नदी, सबसे, एक ही चीज़;कुछ नहीं=खेल, खाना, शहर
+खाली जगह देखो, तो पहले बोलकर सुनो, फिर लिखो।
+hour, honest, heir, honour, इन चारों में h चुप है।
+university, useful, European और one में आवाज़ अलग है, इसलिए a।
+सबसे ऊपर और पहला, दूसरा, इनके साथ the।
+खेल में कुछ नहीं, बाजे में the।
+few में उम्मीद नहीं, a few में थोड़ी उम्मीद है।
+~ a या an कान से, the पहचान से
+? Fill in the blank: He waited for ___ hour at the gate.|an|a|the|no article|hour में h चुप है, आवाज़ आ से।
+? Fill in the blank: She bought ___ useful book for the exam.|a|an|the|no article|useful की पहली आवाज़ यू है।
+? Fill in the blank: My brother plays ___ cricket every evening.|no article|a|an|the|खेल के नाम के साथ article नहीं।
+? Which sentence means that he has almost no friends?|He has few friends.|He has a few friends.|He has the few friends.|He has many friends.|few यानी ना के बराबर।
+? Fill in the blank: ___ water in this glass is dirty.|The|A|An|No article|इसी गिलास के पानी की बात है।
+@en-prepositions|Prepositions: in, on, at से आगे तक|Prepositions in depth|📍
+# बड़ा, मझला, छोटा|f:in: बड़ा घेरा>on: सतह या दिन>at: एक बिंदु
+in, on और at को रटो मत, कैमरे की तरह सोचो।
+दूर से देखो तो बड़ा घेरा, in India, in July, in 2025।
+थोड़ा पास आओ तो सतह या एक दिन, on the table, on Monday, on 5 July।
+एकदम पास आओ तो एक बिंदु, at the gate, at 6 o'clock।
+जगह और समय, दोनों पर यही कैमरा चलता है।
+फंसाने वाला यह है, in the morning, पर at night, और दिन साथ में हो तो on Monday morning।
+# अंदर है या जा रहा है|r:He is in the room.=पहले से अंदर;He came into the room.=बाहर से अंदर गया;on the table=ऊपर रखा है;jumped onto the table=उछलकर ऊपर गया
+in बताता है कि चीज़ अंदर है, और into बताता है कि बाहर से अंदर जा रही है।
+The fish is in the water, पर He jumped into the water।
+यही फर्क on और upon या onto में है, एक ठहरा हुआ, एक चलता हुआ।
+above और over दोनों ऊपर हैं, पर over में पार करने का भाव है।
+The plane flew over the city, यानी शहर के ऊपर से निकला।
+below और under में भी ऐसा ही है, under यानी ठीक नीचे, The cat is under the table।
+# between, among, by, with|r:between=दो के बीच;among=तीन या ज़्यादा में;by=करने वाला;with=औज़ार
+दो लोगों के बीच between, और भीड़ में among।
+The letter was written by Ravi with a pen, इस एक वाक्य में by और with दोनों साफ हैं।
+by के बाद करने वाला आता है, with के बाद औज़ार।
+सवारी में by आता है, by bus, by train, पर पैदल में on foot।
+और अगर सवारी के साथ a या my लगा, तो by नहीं, in my car या on a bus।
+by 5 o'clock का मतलब है पांच बजे तक, उससे पहले कभी भी।
+# beside और besides|r:beside=बगल में;besides=इसके अलावा;since=शुरू का समय;from=शुरू, जो अब खत्म या आगे का है
+एक s से मतलब बदल जाता है, इसलिए यह जोड़ी बहुत पूछी जाती है।
+He sat beside me, वह मेरी बगल में बैठा।
+Besides English, he knows Tamil, अंग्रेज़ी के अलावा वह तमिल भी जानता है।
+since को have या has वाला वाक्य चाहिए, from को नहीं।
+He works from 9 to 5, यहां from और to की जोड़ी है।
+since को to के साथ कभी मत जोड़ो।
+# शब्द के साथ बंधे हुए|r:afraid=of;good, bad=at;interested=in;depend, rely=on;married=to;different=from;accused=of;capable=of
+कुछ शब्द अपना preposition साथ लेकर चलते हैं, जैसे ताला और उसकी अपनी चाबी।
+इनमें तर्क मत ढूंढो, पूरे जोड़े को एक शब्द मानकर बोलो।
+afraid of, good at, interested in, depend on।
+हिंदी यहां धोखा देती है, हम शादी किसी से करते हैं, पर अंग्रेज़ी में married to होता है, married with नहीं।
+अलग होना भी किसी से होता है, और यहां अंग्रेज़ी में different from ही आता है।
+रोज़ पांच जोड़े एक-एक वाक्य में बोलो, दो हफ्ते में सत्तर जोड़े याद हो जाएंगे।
+# जहां कुछ नहीं लगता|r:discuss about=discuss;enter into the room=enter the room;reach at=reach;order for tea=order tea;resemble with=resemble
+यह सबसे चालाक जाल है, जहां preposition लगाना ही गलती है।
+We discussed about the plan गलत है, We discussed the plan सही है।
+वजह यह है कि discuss के अंदर ही पर बात करना छुपा है, about दोबारा हो जाता है।
+reach, enter, order, resemble, attack और marry के बाद भी सीधा नाम आता है।
+He reached Delhi, पर He arrived in Delhi, दोनों में फर्क देखो।
+home, here और there के आगे to नहीं, I went home, go there।
+# साथ में हल करो|f:जगह या समय>बंधा हुआ जोड़ा है क्या>कुछ लगना भी है या नहीं
+सवाल है, He was married with a doctor in 2020, गलती पकड़ो।
+सोचकर बताओ, married अपने साथ कौन-सा शब्द लेकर चलता है?
+married to, इसलिए with की जगह to आएगा।
+दूसरा, We reached at the station at 6 o'clock, इसमें at दो बार है।
+सोचकर बताओ, कौन-सा at फालतू है?
+reached के बाद वाला, सही है We reached the station at 6 o'clock।
+# परीक्षा वाला निचोड़|c:दिन=on;महीना, साल=in;बजे=at;married=to;reach, discuss=कुछ नहीं;beside=बगल;besides=अलावा
+घेरा in, सतह और दिन on, बिंदु at।
+करने वाला by, औज़ार with।
+दो के बीच between, भीड़ में among।
+beside बगल में, besides अलावा।
+discuss, reach, enter और resemble के बाद कुछ नहीं।
+और बाकी जोड़े पूरे के पूरे याद करो, जैसे afraid of।
+~ in घेरा, on सतह, at बिंदु
+? Find the error: 'We discussed / about the plan / in the / meeting.'|about the plan|We discussed|in the|meeting|discuss के बाद about नहीं आता।
+? Fill in the blank: She is married ___ an engineer.|to|with|by|from|married के साथ to।
+? Fill in the blank: ___ Hindi, he speaks Tamil and Bengali.|Besides|Beside|Between|Among|besides यानी के अलावा।
+? Fill in the blank: The boy cut the apple ___ a knife.|with|by|from|in|औज़ार के साथ with।
+? Fill in the blank: The exam is ___ Monday morning.|on|in|at|by|दिन साथ में आया, इसलिए on।
+@en-voice|Active और Passive voice|Active and passive voice|🔄
+# बात किसकी है|r:Ram broke the glass.=बात राम की;The glass was broken by Ram.=बात गिलास की
+एक ही घटना को दो तरह से बोल सकते हैं।
+Ram broke the glass, यहां रोशनी राम पर है।
+The glass was broken by Ram, यहां रोशनी गिलास पर है।
+जब करने वाला पता न हो या ज़रूरी न हो, तब passive काम आता है।
+My bike was stolen, चोर का नाम पता ही नहीं, तो by लिखने की ज़रूरत नहीं।
+इसीलिए खबर और पुलिस रिपोर्ट में passive बहुत मिलता है।
+# बदलने के चार कदम|f:जिस पर काम हुआ उसे आगे लाओ>be लगाओ, समय वही>तीसरी form>by के साथ करने वाला
+कोई भी वाक्य हो, यही चार कदम हैं।
+पहला, जिस पर काम हुआ, उसे सबसे आगे लाओ।
+दूसरा, is, was या been जैसा शब्द लगाओ, और समय बिलकुल वही रखो।
+तीसरा, काम की तीसरी form, यह हर passive में पक्की है, write का written।
+चौथा, by लगाकर करने वाला, और I का me, he का him हो जाएगा।
+He helps me, कदम चलाओ तो I am helped by him।
+# be कब is, कब being, कब been|r:writes=is written;wrote=was written;is writing=is being written;has written=has been written;had written=had been written;will write=will be written
+पूरा खेल इसी तालिका का है, बाकी सब वही रहता है।
+सीधे present में is या are, past में was या were।
+ing वाला वाक्य हो, तो being आएगा, is being written।
+have, has या had हो, तो been आएगा, has been written।
+will, can, must हो, तो be आएगा, will be written।
+याद रखने का तरीका, ing का being, have का been, will का be।
+# किसका passive नहीं बनता|c:जाना=go;सोना=sleep;आना=come;हंसना=laugh, पर laugh at का बनता है;होना=happen
+He sleeps का passive बनाकर देखो, आगे लाओगे किसको?
+काम किसी पर हुआ ही नहीं, इसलिए go, sleep, come और happen का passive नहीं बनता।
+इसीलिए The accident was happened हमेशा गलत है, The accident happened सही है।
+हिंदी में हादसा हो गया था सुनकर बच्चे was लगा देते हैं।
+पर laugh at में at के साथ कोई है, तो He was laughed at by them बनता है।
+ध्यान दो, वह at कहीं खोना नहीं चाहिए, परीक्षा वही छुपाती है।
+# हुक्म और सवाल|r:Open the door.=Let the door be opened.;Please help him.=You are requested to help him.;Who wrote this?=By whom was this written?;Did he see you?=Were you seen by him?
+हुक्म वाले वाक्य में let से शुरू करो, Let the door be opened।
+please हो, तो You are requested to, और सलाह हो, तो should be।
+सवाल वाले वाक्य में सवाल बना रहना चाहिए, जवाब मत बना देना।
+Did he see you, इसमें पहले Were आगे आएगा, Were you seen by him?
+Who से शुरू हो, तो By whom से शुरू करो।
+और आखिर का सवाल का निशान बना रहे।
+# दो चीज़ें हों तो|r:He gave me a pen.=I was given a pen by him.;He gave me a pen.=A pen was given to me by him.;I know him.=He is known to me.
+He gave me a pen, यहां मुझे भी मिला और पेन भी दिया गया, यानी दो चीज़ें हैं।
+दोनों में से किसी को आगे ला सकते हो, दोनों जवाब सही हैं।
+आदमी को आगे लाना ज़्यादा अच्छा लगता है, I was given a pen।
+और हर जगह by नहीं आता, known के साथ to, surprised के साथ at।
+filled और covered के साथ with, The hills are covered with snow।
+विकल्प में by और to दोनों दिखें, तो यह जोड़ी याद करना।
+# साथ में हल करो|f:tense पहचानो>be चुनो>तीसरी form>विकल्प काटो
+सवाल है, The boys are making a kite, इसका passive चुनना है।
+सोचकर बताओ, are making में ing है, तो बीच में कौन-सा शब्द आएगा?
+being आएगा, और kite एक है, इसलिए A kite is being made by the boys।
+परीक्षा में पूरा वाक्य मत बनाओ, विकल्प काटो।
+सोचकर बताओ, being जिस विकल्प में नहीं है, उसका क्या करोगे?
+सीधे काट दोगे, अक्सर तीन में से दो वहीं निकल जाते हैं।
+# परीक्षा वाला निचोड़|r:ing=being;have, has, had=been;will, can, must=be;हुक्म=Let;happen=passive नहीं
+पहले tense पहचानो, वही be चुनवाएगा।
+ing हो तो being, have हो तो been, will हो तो be।
+तीसरी form के बिना passive बनता ही नहीं।
+was और were नए subject को देखकर लगाओ, पुराने को नहीं।
+known to, covered with, surprised at।
+और happen, occur, die का passive कभी नहीं।
+~ ing का being, have का been, will का be
+? Change into passive voice: The boys are making a kite.|A kite is being made by the boys.|A kite is made by the boys.|A kite was being made by the boys.|A kite has been made by the boys.|ing वाला वाक्य, इसलिए being।
+? Change into passive voice: Who broke this window?|By whom was this window broken?|Who was this window broken?|By whom is this window broken?|By whom this window was broken?|broke बीता समय है, और सवाल में was आगे आता है।
+? Choose the correct sentence about the accident.|The accident happened at night.|The accident was happened at night.|The accident is happened at night.|The accident has been happened at night.|happen का passive नहीं बनता।
+? Fill in the blank: The hills are covered ___ snow.|with|by|from|of|covered के साथ with।
+? Change into passive voice: They laughed at him.|He was laughed at by them.|He was laughed by them.|He is laughed at by them.|He laughed at them.|at नहीं छूटना चाहिए।
+@en-narration|Direct और Indirect speech|Direct and indirect speech|💬
+# किसी की बात आगे पहुंचाना|r:Direct=He said, "I am ill.";Indirect=He said that he was ill.
+तुम्हारे दोस्त ने कहा, मैं बीमार हूं, और तुम मास्टर जी को यह बात बता रहे हो।
+तुम यह नहीं कहोगे कि मैं बीमार हूं, तुम कहोगे कि वह बीमार है।
+बस यही indirect speech है, किसी की बात अपने मुंह से बताना।
+जगह बदली, बोलने वाला बदला, और समय बीत गया, इसलिए शब्द बदलते हैं।
+तीन चीज़ें बदलती हैं, आदमी, tense और समय बताने वाले शब्द।
+इन तीनों को अलग-अलग देखोगे, तो कभी गलती नहीं होगी।
+# आदमी कैसे बदलता है|r:I, we=बोलने वाले के हिसाब से;you=सुनने वाले के हिसाब से;he, she, they=नहीं बदलते
+I का मतलब है बोलने वाला, तो उसे बोलने वाले के हिसाब से बदलो।
+You का मतलब है सुनने वाला, तो उसे सुनने वाले के हिसाब से।
+He said to me, "You are late," यहां you कौन है, मैं।
+इसलिए बना He told me that I was late।
+he, she और they पहले से तीसरे आदमी हैं, वे नहीं बदलते।
+said to दिखे, तो told कर दो, और told के बाद to कभी नहीं आता।
+# काम का शब्द एक कदम पीछे|r:am, is=was;go=went;went=had gone;have gone=had gone;will=would;can=could;may=might
+said बीता हुआ है, इसलिए अंदर की बात भी एक कदम पीछे जाती है।
+सीढ़ी की तरह सोचो, go एक सीढ़ी नीचे went, और went एक सीढ़ी नीचे had gone।
+is का was, have का had, will का would, can का could।
+had gone सबसे नीचे है, उसके नीचे सीढ़ी नहीं, इसलिए वह वैसा ही रहता है।
+must का had to बनता है, जब मजबूरी की बात हो।
+और बाहर says या will say हो, तो अंदर कुछ पीछे नहीं जाता।
+# हमेशा सच वाली बात|r:The teacher said, "The earth moves round the sun."=The teacher said that the earth moves round the sun.
+मास्टर जी ने कहा, धरती सूरज के चारों ओर घूमती है।
+क्या यह बात आज बदल गई, नहीं, आज भी सच है।
+इसलिए हमेशा सच रहने वाली बात में tense पीछे नहीं जाता।
+moves, moves ही रहेगा, moved नहीं होगा।
+कहावत, विज्ञान का सच और रोज़ की पक्की आदत, तीनों में यही नियम है।
+विकल्प में moved दिखे, तो वही तुम्हें फंसाने के लिए रखा है।
+# सवाल को सीधा करो|r:हां या नहीं वाला=if या whether;what, where, why वाला=वही शब्द;क्रम=where I lived, where did I live नहीं
+सवाल में said to की जगह asked आता है।
+जिसका जवाब हां या नहीं हो, वहां if लगाओ, He asked me if I was ready।
+what, where या why पहले से हो, तो वही शब्द जोड़ेगा, that नहीं आएगा।
+अब असली पकड़, सवाल अब सवाल नहीं रहा, इसलिए क्रम सीधा हो जाता है।
+where do you live बन जाता है where I lived, do गायब।
+और आखिर में सवाल का निशान भी नहीं, पूर्ण विराम आता है।
+# हुक्म, विनती और खुशी|r:हुक्म=ordered him to go;विनती=requested him to help;मना=told him not to go;वाह=exclaimed with joy;दुख=exclaimed with sorrow
+हुक्म और विनती में that नहीं, to आता है।
+भाव देखकर शब्द चुनो, अफसर ने कहा तो ordered, please है तो requested।
+डॉक्टर ने कहा तो advised, और दोस्त ने टोका तो told।
+Do not हो, तो not to बनेगा, He told me not to run।
+Hurrah में exclaimed with joy, और Alas में exclaimed with sorrow।
+What a हटकर very बन जाता है, It was a very beautiful flower।
+# समय के शब्द, और एक सवाल|r:now=then;today=that day;tomorrow=the next day;yesterday=the previous day;here=there;this=that;ago=before
+आज की बात कल सुनाओगे, तो आज शब्द गलत हो जाएगा, इसलिए today का that day होता है।
+tomorrow का the next day, yesterday का the previous day, और here का there।
+सवाल है, She said, "I will meet you tomorrow," इसे बदलना है, सुनने वाला मैं हूं।
+सोचकर बताओ, I, will और tomorrow, तीनों का क्या बनेगा?
+I का she, will का would, और tomorrow का the next day।
+जवाब बना, She said that she would meet me the next day।
+# परीक्षा वाला निचोड़|c:said to=told;सवाल=asked, if;हुक्म=to;सच=tense वही;says=tense वही;क्रम=सीधा
+विकल्प काटने का क्रम याद रखो, पूरा वाक्य बनाने में समय जाता है।
+पहले बाहर देखो, said है या says।
+फिर देखो वाक्य बात है, सवाल है या हुक्म, इससे that, if या to तय होगा।
+फिर tomorrow और here जैसे शब्द देखो।
+told to दिखे तो काटो, asked that दिखे तो काटो।
+where did he live जैसा उल्टा क्रम दिखे, तो वह भी काटो।
+~ आदमी, tense, समय: तीन चीज़ें बदलो
+? Change into indirect speech: The teacher said, "The earth moves round the sun."|The teacher said that the earth moves round the sun.|The teacher said that the earth moved round the sun.|The teacher said that the earth had moved round the sun.|The teacher told that the earth moving round the sun.|हमेशा सच वाली बात में tense नहीं बदलता।
+? Change into indirect speech: She said to me, "I will meet you tomorrow."|She told me that she would meet me the next day.|She told me that I would meet her the next day.|She told to me that she will meet me tomorrow.|She told me that she will meet me the next day.|will का would और tomorrow का the next day।
+? Change into indirect speech: The doctor said to him, "Do not smoke."|The doctor advised him not to smoke.|The doctor advised him to not smoked.|The doctor advised that do not smoke.|The doctor asked him if he smoked.|Do not का not to बनता है।
+? Change into indirect speech: He said to me, "Are you ready?"|He asked me if I was ready.|He asked me that I was ready.|He asked me was I ready.|He told me if I am ready.|हां या नहीं वाले सवाल में if, और क्रम सीधा।
+? In indirect speech, the word 'yesterday' changes into ___.|the previous day|the next day|that day|then|बीता हुआ दिन।
+@en-errors|गलती पकड़ना और वाक्य सुधारना|Spotting errors|🕵️
+# जासूस की तरह पढ़ो|f:subject और verb>tense>noun और pronoun>article, preposition>जोड़ी वाले शब्द>फालतू शब्द
+गलती ढूंढने वाले सवाल में वाक्य चार टुकड़ों में मिलता है, और एक में गड़बड़ होती है।
+ज़्यादातर बच्चे पढ़कर सोचते हैं कि सुनने में ठीक लग रहा है, और no error भर देते हैं।
+सुनने में ठीक लगना सबूत नहीं है, हर टुकड़े से सवाल पूछो।
+एक पक्का क्रम बना लो, पहले subject और verb का मेल, फिर tense।
+उसके बाद noun और pronoun, फिर article और preposition, आखिर में जोड़ी और फालतू शब्द।
+यही छह सवाल हर वाक्य पर चलाओ, तीस सेकंड से कम लगेंगे।
+# एक ही बात दो बार|r:return back=return;repeat again=repeat;more better=better;free gift=gift;combine together=combine;final conclusion=conclusion
+अंग्रेज़ी को फालतू शब्द पसंद नहीं हैं।
+return का मतलब ही है वापस लौटना, तो back जोड़ना दोहराना हुआ।
+repeat again, more better, combine together, सबमें एक शब्द फालतू है।
+reason के साथ because भी यही गलती है, The reason is that सही है।
+Although के साथ but, और so के साथ because भी एक ही वाक्य में नहीं।
+सुनने में ये आम लगते हैं, इसीलिए परीक्षा इन्हें चुनती है।
+# जोड़ी टूटी है क्या|r:as=as;so=that;such=that;both=and;not only=but also;no sooner=than;prefer=to;different=from
+टुकड़े में जोड़ी का पहला शब्द दिखे, तो आगे दूसरा ढूंढो।
+both के साथ and आता है, as well as नहीं।
+No sooner के साथ than, when नहीं, और Hardly के साथ when, than नहीं।
+इनके बाद सवाल जैसा क्रम आता है, No sooner did he come, यह उल्टा क्रम सही है।
+not only जिस शब्द के आगे है, but also भी वैसे ही शब्द के आगे होना चाहिए।
+He speaks not only Hindi but also English, दोनों तरफ भाषा है, इसलिए बराबर है।
+# कौन-सी form आएगी|r:can, will, must=पहली form: can go;have, had=तीसरी form: have gone;to=पहली form: to go;enjoy, avoid, finish=ing: enjoy reading;look forward to=ing
+can, will, should और must के बाद सीधी पहली form, can goes और can went दोनों गलत।
+have और had के बाद तीसरी form, have went गलत है, have gone सही।
+did और does के बाद पहली form, He did not went में बीता समय दो बार आ गया।
+enjoy, avoid, finish, mind और stop के बाद ing, I enjoy reading।
+make और let के बाद to नहीं आता, He made me laugh।
+एक अनोखा है look forward to, जिसमें to के बाद भी ing आता है, I look forward to meeting you।
+# who, whose, which, that|r:who=आदमी, काम करने वाला;whom=आदमी, जिस पर काम;whose=किसका;which=चीज़ या जानवर;that=दोनों, और सबसे के बाद
+who और whom में फर्क करना है, तो आगे देखो।
+आगे सीधा काम हो, तो who, The man who came here।
+आगे कोई दूसरा आदमी काम कर रहा हो, तो whom, The man whom I met।
+आसान जांच, जवाब में he आए तो who, him आए तो whom।
+चीज़ के लिए which, और सबसे ऊपर वाले शब्द के बाद that, the best film that I saw।
+और verb उसी को देखता है जिसके लिए who आया है, It is I who am late।
+# वाक्य सुधारो|f:नियम पहचानो>सही टुकड़ा मन में बनाओ>फिर विकल्प देखो
+sentence improvement में एक टुकड़े के नीचे लकीर होती है, और उससे अच्छा चुनना होता है।
+विकल्प पहले मत पढ़ो, वे दिमाग उलझाने के लिए बने हैं।
+पहले खुद सोचो कि यहां क्या होना चाहिए, फिर वही ढूंढो।
+It is high time we leave, यहां एक खास नियम है, it is high time के बाद दूसरी form।
+सही है It is high time we left, मतलब अभी का है, पर form बीते समय की।
+ऐसे ही I wish I were taller, यह इच्छा है, सच नहीं, इसलिए were।
+# साथ में हल करो|f:पहला टुकड़ा>दूसरा>तीसरा>चौथा
+सवाल, The teacher[ / |, ]did not came[ / |, ]to school[ / |, ]yesterday, छह सवाल चलाओ।
+सोचकर बताओ, did के बाद came ठीक है क्या?
+नहीं, did के बाद पहली form, did not come।
+दूसरा, He is one of[ / |, ]the best player[ / |, ]in our[ / |, ]team।
+सोचकर बताओ, one of के बाद एक वाला नाम आता है या कई वाला?
+कई वाला, the best players, इसलिए गलती दूसरे टुकड़े में है।
+# परीक्षा वाला निचोड़|c:did not=पहली form;have=तीसरी form;enjoy, avoid=ing;one of=कई वाला नाम;high time=दूसरी form;return back=back हटाओ
+सारे लेक्चर के जाल यहां एक साथ काम आते हैं।
+did के बाद पहली, have के बाद तीसरी, enjoy के बाद ing।
+one of के बाद कई वाला नाम, पर एक वाला verb।
+फालतू शब्द ढूंढो, back, again, more।
+छह सवाल पूछकर भी कुछ न मिले, तभी no error भरो।
+और no error से डरो मत, वह भी कई बार सही जवाब होता है।
+~ मेल, समय, नाम, छोटे शब्द, जोड़ी, फालतू
+? Find the error: 'The teacher / did not came / to school / yesterday.'|did not came|The teacher|to school|yesterday|did के बाद पहली form come आती है।
+? Find the error: 'He is one of / the best player / in our / team.'|the best player|He is one of|in our|team|one of के बाद players आएगा।
+? Fill in the blank: I look forward to ___ you soon.|meeting|meet|met|have met|look forward to के बाद ing।
+? Fill in the blank: It is high time we ___ for the station.|left|leave|will leave|have left|high time के बाद दूसरी form।
+? Improve the sentence: 'Please return back my book.'|Please return my book.|Please return back to my book.|Please returning my book.|Please returned back my book.|return में वापस पहले से है।
+@en-vocabulary|शब्द भंडार: जड़ से याद करो|Vocabulary from roots|🌳
+# एक-एक शब्द मत रटो|f:जड़ याद करो>आगे का टुकड़ा>पीछे का टुकड़ा>मतलब खुद निकालो
+पांच हज़ार शब्द रटने बैठोगे, तो एक हफ्ते में छोड़ दोगे।
+अंग्रेज़ी के बहुत से शब्द टुकड़ों से बने हैं, जैसे हिंदी में उपसर्ग और प्रत्यय।
+एक जड़ पकड़ ली, तो दस शब्द अपने आप खुल जाते हैं।
+जैसे bio यानी जीवन, और graph यानी लिखना।
+biography यानी जीवन की कहानी, और आगे auto यानी खुद लगाओ, तो autobiography।
+अब telegraph, photograph और autograph में भी graph दिखने लगेगा।
+# काम की जड़ें|r:phil=प्यार: philanthropist;cide=मारना: homicide;vor=खाना: omnivore;aqua=पानी: aquarium;cred=भरोसा: incredible;voc=आवाज़: vocal;chron=समय: chronology
+phil यानी प्यार, anthrop यानी इंसान, philanthropist यानी इंसानों से प्यार करने वाला, जो दान करता है।
+cide यानी मारना, homicide इंसान को, suicide खुद को, pesticide कीड़े को।
+vor यानी खाना, herbivore घास खाने वाला, carnivore मांस खाने वाला, omnivore सब कुछ।
+cred यानी भरोसा, incredible यानी जिस पर भरोसा न हो।
+chron यानी समय, chronology यानी समय के हिसाब से क्रम।
+अनजान शब्द आए, तो डरने से पहले उसमें जड़ ढूंढो।
+# उल्टा करने वाले टुकड़े|c:un=unhappy;in, im=incorrect, impossible;il, ir=illegal, irregular;dis=dishonest;mis=misuse: गलत तरह से;anti=विरोध में
+antonym के सवाल में आगे लगे छोटे टुकड़े मदद करते हैं।
+un, in और dis लगते ही मतलब उल्टा हो जाता है।
+p और m से पहले in का im होता है, impossible, और l से पहले il, illegal।
+mis का मतलब उल्टा नहीं, गलत तरह से है, misuse यानी गलत इस्तेमाल।
+पर हर in उल्टा नहीं करता, invaluable का मतलब है बहुत ही कीमती।
+और flammable और inflammable दोनों का मतलब एक ही है, जल्दी जलने वाला।
+# One word: लोग और उनका काम|r:cardiologist=दिल का डॉक्टर;neurologist=दिमाग और नसों का;ophthalmologist=आंख का;geologist=धरती और पत्थर का;archaeologist=पुरानी खुदाई का;linguist=भाषाओं का जानकार
+logist या logy दिखे, तो समझो किसी विषय का जानकार या पढ़ाई।
+cardio यानी दिल, cardiologist दिल का डॉक्टर।
+derma यानी चमड़ी, dermatologist चमड़ी का डॉक्टर।
+geo यानी धरती, geology धरती की पढ़ाई, और geography भी वहीं से है।
+archaeologist ज़मीन खोदकर पुरानी चीज़ें निकालता है, उसे geologist से मत मिलाना।
+ये सब एक परिवार के शब्द हैं, इसलिए साथ में याद करोगे तो मिलेंगे नहीं।
+# One word: राज और डर|r:cracy=राज: democracy, bureaucracy;archy=शासन: monarchy, anarchy;phobia=डर: hydrophobia, claustrophobia;mania=पागलपन जैसा शौक
+cracy और archy दोनों का मतलब राज या शासन है।
+demo यानी लोग, democracy यानी लोगों का राज।
+mono यानी एक, monarchy यानी एक राजा का राज, और anarchy यानी कोई राज ही नहीं।
+phobia यानी डर, hydro यानी पानी, hydrophobia यानी पानी से डर।
+claustrophobia बंद जगह का डर है, जैसे लिफ्ट में घबराहट।
+acrophobia ऊंचाई का डर है, और xenophobia अनजान या विदेशी लोगों का।
+# मिलते-जुलते शब्द|r:principal=मुखिया;principle=उसूल;stationary=रुका हुआ;stationery=कागज़, कलम;affect=असर डालना;effect=असर;advice=सलाह;advise=सलाह देना
+ये सुनने या लिखने में मिलते हैं, पर मतलब अलग है, परीक्षा इन्हीं में उलझाती है।
+principal में pal है, यानी दोस्त, स्कूल का मुखिया, और principle यानी उसूल।
+stationery में e है, envelope वाला e, यानी कागज़ और कलम।
+affect काम है, effect नतीजा है, Smoking affects health, और its effect is bad।
+advice सलाह है, और advise सलाह देना, एक c से, एक s से।
+loose यानी ढीला, lose यानी खोना, इसमें भी बहुत बच्चे चूकते हैं।
+# साथ में हल करो|f:शब्द तोड़ो>जड़ पहचानो>भाव अच्छा या बुरा>विकल्प काटो
+सवाल है, BENEVOLENT का मिलता-जुलता शब्द चुनो, kind, cruel, lazy या angry।
+सोचकर बताओ, bene शुरू में आए, तो भाव अच्छा होगा या बुरा?
+bene यानी अच्छा, जैसे benefit, इसलिए cruel, lazy और angry कट गए, जवाब kind।
+और mal यानी बुरा, malnutrition, malpractice, तो malevolent इसका उल्टा है।
+सोचकर बताओ, मतलब बिलकुल न पता हो, तब क्या करोगे?
+शब्द का भाव अच्छा है या बुरा, इतना भी पता चला, तो दो विकल्प कट जाते हैं।
+# याद रखने का तरीका|f:आज 10 शब्द>कल दोहराओ>3 दिन बाद>7 दिन बाद>हर शब्द से अपना वाक्य
+दिमाग एक बार में नहीं, बार-बार मिलने पर याद रखता है।
+आज दस शब्द लिखो, कल दोहराओ, फिर तीन दिन बाद, फिर सात दिन बाद।
+हर शब्द से अपनी ज़िंदगी का एक वाक्य बनाओ, किताब का नहीं।
+My uncle is stingy, ऐसा वाक्य कभी नहीं भूलोगे।
+अंग्रेज़ी अखबार का एक छोटा पैराग्राफ रोज़ पढ़ो, वहां शब्द असली कपड़ों में मिलते हैं।
+और पुराने पेपर के शब्द पहले करो, वे बार-बार लौटकर आते हैं।
+~ bene अच्छा, mal बुरा, phil प्यार, cide मारना
+? Choose the synonym of BENEVOLENT.|Kind|Cruel|Lazy|Angry|bene यानी अच्छा।
+? One word for: a doctor who treats heart diseases.|Cardiologist|Neurologist|Geologist|Dermatologist|cardio यानी दिल।
+? One word for: fear of closed places.|Claustrophobia|Hydrophobia|Acrophobia|Xenophobia|लिफ्ट जैसी बंद जगह का डर।
+? Fill in the blank: Smoking badly ___ your health.|affects|effects|effect|affection|असर डालना काम है, इसलिए affect।
+? What is the meaning of 'invaluable'?|Extremely valuable|Without any value|Very cheap|Not available|यहां in उल्टा नहीं करता।
+@en-reading|Cloze, वाक्य जमाना और Comprehension|Cloze test, jumbled sentences and comprehension|📖
+# नंबर यहीं बचते हैं|r:Cloze=कहानी में खाली जगह;Jumbled=उल्टे-पुल्टे वाक्य जमाना;Comprehension=पढ़कर जवाब
+व्याकरण में अटक सकते हो, पर इस हिस्से का जवाब सामने लिखा होता है।
+फिर भी बच्चे इसे छोड़ देते हैं, क्योंकि लंबा पैराग्राफ देखकर डर लगता है।
+असल में यहां याद कुछ नहीं करना, बस पढ़ने का तरीका सीखना है।
+आज तीन चीज़ें सीखेंगे, cloze, वाक्य जमाना और comprehension।
+तीनों की जड़ एक है, लिखने वाला कहना क्या चाहता है।
+इसलिए शब्द के पीछे नहीं, बात के पीछे चलो।
+# Cloze: पहले पूरा पढ़ो|f:पूरा पढ़ो, खाली जगह छोड़कर>आसान वाले भरो>कठिन वाले भरो>एक बार फिर पढ़ो
+सबसे बड़ी गलती है, पहली खाली जगह आते ही विकल्प पर कूद जाना।
+पहले पूरा पैराग्राफ एक बार पढ़ो, खाली जगह को हूं बोलकर निकल जाओ।
+अब पता चल गया कि कहानी किस बारे में है, और भाव खुशी का है या दुख का।
+फिर जो आसान हैं, वे भरो, वे कठिन वालों का रास्ता खोल देंगे।
+अक्सर एक खाली जगह का इशारा अगले वाक्य में छुपा होता है।
+आखिर में भरा हुआ पूरा पैराग्राफ पढ़ो, जहां जीभ अटके, वहां दोबारा सोचो।
+# Cloze: इशारे पहचानो|r:but, however=बात पलटेगी;because, so=वजह या नतीजा;and, also=वैसी ही बात और;before, after=समय का क्रम
+जोड़ने वाले शब्द सड़क के बोर्ड जैसे हैं, आगे का मोड़ बता देते हैं।
+He was poor but [___|खाली जगह], यहां but है, तो आगे अच्छी बात आएगी, जैसे happy।
+He was poor and [___|खाली जगह], यहां and है, तो वैसी ही बात, जैसे weak।
+खाली जगह के आगे an हो, तो शब्द की पहली आवाज़ आ, ई जैसी होगी।
+पीछे of, in या to हो, तो देखो कौन-सा शब्द उसी के साथ चलता है।
+यानी आधे जवाब तो व्याकरण ही दे देता है, मतलब समझने से पहले।
+# वाक्य जमाना: पहला ढूंढो|c:पहला वाक्य=नाम या नई बात;पहला नहीं=he, it, this;पहला नहीं=but, so, therefore;आखिरी=नतीजा
+वाक्य उल्टे-पुल्टे दिए हों, तो पहले यह पूछो कि कहानी शुरू कौन कर सकता है?
+he, it या this वाला वाक्य पहला नहीं हो सकता, क्योंकि नाम तो आया ही नहीं।
+but, so और therefore वाला भी पहला नहीं, वे पीछे की बात से जुड़े हैं।
+पहले वाक्य में अक्सर किसी आदमी, जगह या चीज़ का पूरा नाम होता है।
+a dog वाला वाक्य पहले, the dog वाला बाद में, article भी मदद करता है।
+और नतीजा या सीख वाला वाक्य आमतौर पर आखिर में होता है।
+# वाक्य जमाना: जोड़ी बनाओ|f:नाम>फिर he या she>सवाल>फिर जवाब>वजह>फिर नतीजा
+पूरा क्रम एक साथ मत बनाओ, बस दो ऐसे वाक्य ढूंढो जो चिपके हुए हैं।
+एक में Dr. Kalam है, और दूसरे में He was born, तो दूसरा पहले के पीछे आएगा।
+साल या समय दिए हों, तो पुराना पहले, नया बाद में।
+एक पक्की जोड़ी मिल गई, तो विकल्प देखो, जिसमें वह जोड़ी नहीं है, उसे काट दो।
+अक्सर एक जोड़ी से दो विकल्प कट जाते हैं, और दूसरी जोड़ी से जवाब मिल जाता है।
+आखिर में चुना हुआ क्रम एक बार कहानी की तरह पढ़ लो।
+# Comprehension: सवाल पहले|f:सवाल पढ़ो>पैराग्राफ पढ़ो>सवाल का शब्द ढूंढो>ऊपर नीचे की लाइन देखो>जवाब
+पहले सवाल पढ़ो, विकल्प नहीं, ताकि पता हो कि ढूंढना क्या है।
+फिर पैराग्राफ पढ़ो, और नाम, साल और जगह पर नज़र टिकाओ।
+सवाल का कोई खास शब्द पैराग्राफ में ढूंढो, जवाब उसके आसपास ही होगा।
+ध्यान रखो, जवाब में वही बात दूसरे शब्दों में लिखी होती है।
+अपने मन की जानकारी मत मिलाओ, जवाब सिर्फ वही जो पैराग्राफ में लिखा है।
+title पूछे, तो वह चुनो जो पूरे पैराग्राफ पर बैठे, सिर्फ एक वाक्य पर नहीं।
+# साथ में हल करो|r:P=He was very thirsty.;Q=A crow was flying on a hot day.;R=At last he found a pot.;S=So he looked for water.
+चार वाक्य सामने हैं, P, Q, R और S, कौवे की कहानी है।
+सोचकर बताओ, शुरू कौन-सा वाक्य कर सकता है?
+Q, क्योंकि उसी में A crow है, बाकी में he है या So।
+अब सोचकर बताओ, So he looked for water से पहले क्या आएगा?
+पानी की तलाश की वजह प्यास है, इसलिए P, फिर S।
+आखिर में At last वाला R, पूरा क्रम बना Q, P, S, R।
+# परीक्षा वाला निचोड़|c:Cloze=पहले पूरा पढ़ो;but=बात पलटी;he, this=पहला वाक्य नहीं;At last=आखिर में;Comprehension=सवाल पहले
+cloze में पहले पूरा पढ़ो, फिर भरो।
+but बात पलटता है, and बात आगे बढ़ाता है।
+वाक्य जमाने में पहला और एक पक्की जोड़ी, बस इतना ढूंढो।
+comprehension में सवाल पहले, और जवाब पैराग्राफ से ही।
+रोज़ एक छोटा पैराग्राफ पढ़ने की आदत डालो, घड़ी लगाकर।
+एक महीने में यही हिस्सा तुम्हारा सबसे पक्का नंबर बन जाएगा।
+~ पहले पूरी बात, फिर खाली जगह
+? Arrange: P. He was very thirsty. Q. A crow was flying on a hot day. R. At last he found a pot. S. So he looked for water.|QPSR|PQSR|QSPR|RPSQ|Q में नाम है, प्यास वजह है, At last आखिर में।
+? Fill in the blank: He was poor ___ he was always happy.|but|so|because|or|गरीबी के बाद खुशी, यानी बात पलटी।
+? Which sentence can begin a story?|An old man lived in a small village.|He was very poor.|So he went to the city.|But no one helped him.|पहले वाक्य में नाम या नई बात आती है।
+? In a comprehension passage, the answer must come from ___.|the passage itself|your own opinion|the longest option|general knowledge|जवाब पैराग्राफ में लिखी बात से ही।
+? Which word shows a result?|therefore|however|although|but|therefore यानी इसलिए, यह नतीजा बताता है।
