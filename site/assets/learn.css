@@ -66,3 +66,6 @@
 @media(orientation:landscape) and (max-height:560px){.ln-wide .ln-screen{gap:4px 14px;padding:6px 12px}.ln-wide .ln-head{font-size:21px;border-bottom-width:3px}}
 @media(prefers-reduced-motion:reduce){.ln-wide .ln-head{animation:none}}
 /* A box is as wide as its longest word, so that no word is broken in two; only a long formula may break. */.ln-c b,.ln-c span,.ln-r b,.ln-r span{overflow-wrap:break-word}.ln-board .formula{overflow-wrap:anywhere}
+/* The writing starts at the top of the blackboard, and only its last lines stay, so that the writing and the picture are seen without scrolling. On an upright phone the picture is below the writing. */
+@media(orientation:portrait) and (max-width:699px){.ln-wide .ln-written{order:1;flex:none;min-height:30vh;padding-bottom:4px}.ln-wide .ln-picture{order:2}.ln-wide .ln-board{font-size:clamp(17px,4.9vw,30px);gap:7px}.ln-wide .ln-r div{padding-block:5px}.ln-wide .ln-c div{padding-block:8px}.ln-wide .ln-written li:not(:nth-last-child(-n+2)){display:none}}
+@media(min-width:700px),(orientation:landscape){.ln-wide .ln-written{align-content:start;align-self:flex-start}.ln-wide .ln-picture{align-self:flex-start}.ln-wide .ln-written li:not(:nth-last-child(-n+3)){display:none}}
