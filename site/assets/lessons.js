@@ -130,6 +130,12 @@ const LESSONS=[
  trick:"25 का 16% = 16 का 25%: जो आसान लगे, वही करो",
  quiz:[["200 का 15% कितना है?","30","15","20","45","10% = 20 और 5% = 10, कुल 30।"],["1/4 कितने प्रतिशत है?","25%","50%","20%","40%","100 का चौथाई 25 होता है।"],["₹500 का दाम 20% बढ़ा, नया दाम?","₹600","₹520","₹550","₹700","500 का 20% = 100, इसलिए 600।"],["₹800 की चीज़ पर 25% छूट, कितने में मिलेगी?","₹600","₹775","₹500","₹200","छूट 200, इसलिए 600।"],["100 को 10% बढ़ाकर फिर 10% घटाया, क्या मिला?","99","100","101","90","100 → 110 → 99।"]]}
 ];
-root.SmartLessons={LESSONS,shown,spoken};
+/* The text of a chapter from data/lessons comes with its subject (assets/chapters/<book>.js), when it is needed. */
+const fill=text=>{for(const l of LESSONS)if(text[l.id])Object.assign(l,text[l.id]);};
+const coming={};
+function load(book){return coming[book]||(coming[book]=new Promise((done,fail)=>{const s=root.document.createElement("script");s.src=`/assets/chapters/${book}.js`;s.onload=done;s.onerror=()=>{delete coming[book];s.remove();fail(Error("Could not load "+book));};root.document.head.append(s);}));}
+/* Every subject; one that cannot be fetched is left out. */
+const loadAll=()=>Promise.allSettled([...new Set(LESSONS.filter(l=>!l.parts).map(l=>l.book))].map(load));
+root.SmartLessons={LESSONS,shown,spoken,fill,load,loadAll};
 if(typeof module!=="undefined"&&module.exports)module.exports=root.SmartLessons;
 })(typeof globalThis!=="undefined"?globalThis:this);

@@ -76,7 +76,9 @@ with sync_playwright() as p:
     page.locator('#ln-question').fill('200 ka 15%');page.locator('#ln-askgo').click();expect(page.locator('#ln-answer')).to_contain_text('30');page.get_by_text('लेक्चर आगे चलाओ').click();expect(page.locator('#ln-play')).to_contain_text('रोकें');expect(page.locator('.ln-wide')).to_be_visible();page.locator('#ln-close').click();expect(page.locator('.ln-wide')).to_have_count(0);expect(page.locator('#ln-play')).to_contain_text('लेक्चर चलाओ')
     expect(page.locator('#ln-title')).to_contain_text('संधि');page.screenshot(path=str(shots/'hindi-learn-chapter.png'),full_page=True)
     page.locator('#ln-question').fill('बिरयानी की विधि');page.locator('#ln-askgo').click();expect(page.locator('#ln-answer')).to_contain_text('नहीं है')
-    wide=page.evaluate('''()=>{const bad=[],W=()=>document.documentElement.scrollWidth>390;for(const c of SmartCourses){for(const id of [c.id,...c.subjects.map((s,i)=>c.id+'.'+(i+1))]){SmartLearn.route(id);if(W()||!document.querySelector('#ln-courses a'))bad.push(id);}}for(const l of SmartLessons.LESSONS){SmartLearn.route(l.id);if(document.querySelectorAll('.ln-part').length!==l.parts.length||W())bad.push(l.id);}return bad;}''');assert not wide,wide
+    page.locator('#ln-question').fill('mock test kaise de');page.locator('#ln-askgo').click();expect(page.locator('#ln-answer a')).to_have_attribute('href','/hi/tools/mock-test/')
+    page.locator('#ln-question').fill('akbar kaun tha');page.locator('#ln-askgo').click();expect(page.locator('#ln-answer')).to_contain_text('अकबर')
+    wide=page.evaluate('''async()=>{await SmartLessons.loadAll();const bad=[],W=()=>document.documentElement.scrollWidth>390;for(const c of SmartCourses){for(const id of [c.id,...c.subjects.map((s,i)=>c.id+'.'+(i+1))]){SmartLearn.route(id);if(W()||!document.querySelector('#ln-courses a'))bad.push(id);}}for(const l of SmartLessons.LESSONS){SmartLearn.route(l.id);if(document.querySelectorAll('.ln-part').length!==l.parts.length||W())bad.push(l.id);}return bad;}''');assert not wide,wide
     # From a subject of a job to its video lectures, and Back to the job.
     page.goto(base+'/hi/tools/mock-test/#up');expect(page.locator('#mt-folder a')).to_have_text('🎬 UP का GK: वीडियो लेक्चर');page.locator('[data-exam=up-police-constable]').click();page.locator('[data-subject="up-police-constable.1"]').click()
     expect(page.locator('#mt-video a')).to_have_count(3);page.locator('#mt-video a').first.click();page.wait_for_url('**/hi/tools/learn/#up-gk');expect(items).to_have_count(4);page.locator('.back').first.click();page.wait_for_url('**/mock-test/#up-police-constable.1');expect(page.locator('#mt-papers')).to_be_visible()
@@ -141,9 +143,14 @@ with sync_playwright() as p:
     # Pictures of every part, for a person to look at; nothing may be wider than the phone.
     ctx,page=opened('/hi/tools/learn/#ssc-gd',fake(HINDI));page.screenshot(path=str(shots/'hindi-learn.png'),full_page=True)
     assert page.evaluate('document.documentElement.scrollWidth')<=390
+    # The text of a subject comes only when a chapter of it is opened; without a connection the page says so and can try again.
+    got=[];fresh=ctx.new_page();fresh.on('request',lambda r:got.append(r.url) if '/assets/chapters/' in r.url else None);fresh.goto(base+'/hi/tools/learn/#ssc-gd.1');expect(fresh.locator('#ln-courses a').first).to_be_visible();assert not got,got
+    fresh.route('**/assets/chapters/**',lambda r:r.abort());fresh.locator('#ln-courses a').first.click();fresh.get_by_role('button',name='फिर से कोशिश करो').wait_for();expect(fresh.locator('#ln-play')).to_be_hidden()
+    fresh.unroute('**/assets/chapters/**');fresh.get_by_role('button',name='फिर से कोशिश करो').click();expect(fresh.locator('#ln-title')).to_contain_text('संख्या पद्धति');expect(fresh.locator('#ln-courses')).to_be_hidden();assert set(u.rsplit('/',1)[1] for u in got)=={'ssc-gd-1.js'},got
+    fresh.locator('.back').first.click();expect(fresh.locator('main h1')).to_have_text('गणित');fresh.close()
     assert not errors,errors;assert not external,external
     page.evaluate('''()=>{const S=SmartLessons;document.body.innerHTML='<div id=sheet></div>';const d=document.getElementById('sheet');d.style.cssText='display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:6px;background:#fff';
-      for(const l of S.LESSONS)for(const p of l.parts)if(p.art)d.insertAdjacentHTML('beforeend','<svg viewBox="0 0 400 225" font-family="system-ui,sans-serif">'+p.art()+'</svg>');}''')
+      for(const l of S.LESSONS)for(const p of l.parts||[])if(p.art)d.insertAdjacentHTML('beforeend','<svg viewBox="0 0 400 225" font-family="system-ui,sans-serif">'+p.art()+'</svg>');}''')
     page.set_viewport_size({'width':1800,'height':900});page.screenshot(path=str(shots/'learn-pictures.png'),full_page=True)
     browser.close()
 print('PASS learn page: no errors, no outside requests')

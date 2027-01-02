@@ -79,7 +79,11 @@ function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Ma
 function questions(){quiz=lesson.quiz.map(q=>({q:q[0],right:q[1],why:q[5],options:shuffle(q.slice(1,5))}));const make=(n,t,c)=>{const e=document.createElement(n);if(t)e.textContent=t;if(c)e.className=c;return e;};
  const title=make("h3",H("Check yourself","अब तुम बताओ"));title.lang=hindi?"hi":"en";
  $("ln-quiz").replaceChildren(title,...quiz.map((q,i)=>{const f=make("fieldset","","ln-q");f.append(make("legend",`${i+1}. ${q.q}`));for(const o of q.options){const l=make("label"),r=make("input");r.type="radio";r.name=`ln-q${i}`;r.value=o;l.append(r,make("span",o));f.append(l);}const why=make("p","","ln-why");why.hidden=true;f.append(why);return f;}));}
-function open(id){halt();screen(false);picking(false);lesson=root.SmartLessons.LESSONS.find(l=>l.id===id)||root.SmartLessons.LESSONS.find(l=>l.id==="delhi-sultanate");part=0;row=0;broken=false;note(voice()===false&&!recorded()?noVoice():"");locate(lesson.id);heading(lesson.name);after();
+let opening=null; /* the chapter whose text is on its way */
+/* The text of this chapter is fetched first; the page shows its name meanwhile. */
+function fetchFirst(l){opening=l;pick([l.name,[node("p","ln-wait",H("Opening the lecture…","लेक्चर खुल रहा है…"))],true]);locate(l.id);const mine=()=>opening===l;
+ root.SmartLessons.load(l.book).then(()=>{if(!l.parts)throw Error("No text for "+l.id);if(mine())open(l.id);}).catch(()=>{if(!mine())return;const again=node("button","button",H("Try again","फिर से कोशिश करो"));again.type="button";again.addEventListener("click",()=>fetchFirst(l));$("ln-courses").replaceChildren(node("p","ln-wait",H("The lecture could not be loaded. Check your internet.","लेक्चर नहीं खुला। अपना इंटरनेट देखो।")),again);});}
+function open(id){const l=root.SmartLessons.LESSONS.find(l=>l.id===id)||root.SmartLessons.LESSONS.find(l=>l.id==="delhi-sultanate");if(!l.parts){fetchFirst(l);return;}opening=null;halt();screen(false);picking(false);lesson=l;part=0;row=0;broken=false;note(voice()===false&&!recorded()?noVoice():"");locate(lesson.id);heading(lesson.name);after();
  $("ln-points").hidden=!lesson.points.length;whole();$("ln-points").replaceChildren(...lesson.points.map(t=>{const li=document.createElement("li");li.textContent=t;return li;}));$("ln-trick").textContent=`🧠 ${lesson.trick}`;$("result").replaceChildren();$("status").textContent="";show();questions();button();}
 /* The next lecture of the same subject. */
 function after(){const all=course.subjects[subject].chapters.filter(ready),k=all[all.findIndex(x=>x[0]===lesson.id)+1],a=$("ln-after");a.hidden=!k;if(k){const l=ready(k);a.href="#"+k[0];a.textContent=`${H("Next lecture","अगला लेक्चर")}: ${hindi?k[1]:l.en} ▶`;}}
@@ -113,12 +117,12 @@ let trail=[]; /* the lists passed on the way here, for Back */
 function pick([name,items,rows]){halt();screen(false);lesson=null;$("result").replaceChildren();$("status").textContent="";heading(name);$("ln-courses").className="full "+(rows?"ln-rows":"mt-icons");$("ln-courses").replaceChildren(...items);picking(true);}
 /* The list one step up; "" is all lectures, null the home page. */
 function up(id){const [cid,n]=id.split(".");if(n)return cid;if(BOARD[id])return "board";if(id==="class-ten")return "class-x";if(!id||list(id))return null;locate(id);return `${course.id}.${subject+1}`;}
-function route(id){const l=list(id);if(l)pick(l);else open(id);}
+function route(id){opening=null;const l=list(id);if(l)pick(l);else open(id);}
 function choose(id){trail.push(root.location.hash.slice(1));history.pushState(null,"","#"+id);open(id);root.scrollTo(0,0);}
 /* The course and subject a chapter belongs to; the open course first. */
 function locate(id){for(const c of [course,...root.SmartCourses]){const i=c?c.subjects.findIndex(s=>s.chapters.some(k=>k[0]===id)):-1;if(i>=0){course=c;subject=i;return;}}}
 function setup(){course=root.SmartCourses[0];try{if(root.sessionStorage.getItem("from-test")){root.sessionStorage.removeItem("from-test");entry=root.location.hash;}}catch(e){/* no storage: Back goes one list up */}
- const go=()=>ask($("ln-question").value);$("ln-askgo").addEventListener("click",go);$("ln-question").addEventListener("focus",()=>{if(playing){halt();waiting=true;}});$("ln-question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();go();}});
+ const go=()=>ask($("ln-question").value);$("ln-askgo").addEventListener("click",go);$("ln-question").addEventListener("focus",()=>{root.SmartLessons.loadAll();if(playing){halt();waiting=true;}});$("ln-question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();go();}});
  for(const x of ["ln-play","ln-big"])$(x).addEventListener("click",()=>playing?halt():watch());$("ln-close").addEventListener("click",()=>{halt();screen(false);});
  if(root.ResizeObserver){const o=new ResizeObserver(follow);o.observe($("ln-player"));o.observe($("ln-written"));}$("ln-doubt").addEventListener("click",()=>{const was=playing;halt();screen(false);waiting=was;const go=()=>{$("ln-question").focus();$("ln-question").scrollIntoView({block:"center"});};if(document.fullscreenElement)document.addEventListener("fullscreenchange",go,{once:true});go();});
  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&wide){halt();screen(false);}});root.addEventListener("popstate",()=>{if(wide&&pushed){pushed=false;halt();screen(false);}});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&wide){halt();screen(false);}});
@@ -131,7 +135,14 @@ function setup(){course=root.SmartCourses[0];try{if(root.sessionStorage.getItem(
 /* "Ask the teacher": the part of a chapter that fits the question best, found on this device (teacher.js). */
 function read(lines){halt();const v=voice();if(v===false){note(noVoice());return;}synth.cancel();for(const t of lines){const u=new root.SpeechSynthesisUtterance(root.SmartLessons.spoken(t));u.lang="hi-IN";if(v)u.voice=v;u.rate=Number($("ln-speed").value);synth.speak(u);}}
 let waiting=false; /* the lecture stopped for a question */
-function ask(q){const box=$("ln-answer"),more=[];if(waiting){const on=node("button","button","▶ लेक्चर आगे चलाओ");on.type="button";on.addEventListener("click",watch);more.push(on);}if(!q.trim()){$("ln-question").focus();return;}const a=root.SmartTeacher.answer(q,root.SmartLessons.LESSONS);
+function ask(q){const box=$("ln-answer"),more=[];if(waiting){const on=node("button","button","▶ लेक्चर आगे चलाओ");on.type="button";on.addEventListener("click",watch);more.push(on);}if(!q.trim()){$("ln-question").focus();return;}const S=root.SmartLessons,sum=root.SmartTeacher.answer(q,[]),mine=asked={},home=hindi?"/hi/":"/";
+ /* Questions about the site itself: the page that has it. */
+ const place=/mock|मॉक/i.test(q)?["हर परीक्षा के मॉक टेस्ट यहां हैं। अपनी परीक्षा चुनो और पेपर शुरू करो।","📝 मॉक टेस्ट खोलो",home+"tools/mock-test/"]:/form|फॉर्म|फार्म/i.test(q)&&/bhar|apply|date|tarik|भर|तारीख/i.test(q)?["नए सरकारी फॉर्म, उनकी तारीख और भरने का तरीका यहां है।","📢 सरकारी फॉर्म देखो",home+"#forms"]:null;
+ if(place){const a=node("a","button",place[1]);a.href=place[2];box.replaceChildren(node("p","",place[0]),a,...more);return;}
+ if(sum){reply(sum,box,more);return;}if(S.LESSONS.some(l=>!l.parts))box.replaceChildren(node("p","","जवाब ढूंढ रहा हूं…"),...more);
+ S.loadAll().then(()=>{if(mine===asked)reply(root.SmartTeacher.answer(q,S.LESSONS.filter(l=>l.parts)),box,more);});}
+let asked=null; /* the newest question */
+function reply(a,box,more){
  if(!a){box.replaceChildren(node("p","","इसका जवाब अभी मेरे अध्यायों में नहीं है। सवाल को छोटे और आसान शब्दों में लिखकर देखो।"),...more);return;}
  const lines=a.sum||a.part.lines,listen=node("button","button","🔊 जवाब सुनो");listen.type="button";listen.addEventListener("click",()=>read(lines));const out=[node("h4","",a.sum?"हिसाब":a.part.title)];if(a.part&&a.part.board)out.push(board(a.part.board));out.push(...lines.map(t=>node("p","",root.SmartLessons.shown(t))),listen);
  for(const l of a.lessons||[]){const b=node("button","ln-more",`${l.icon} पूरा अध्याय: ${l.name}`);b.type="button";b.addEventListener("click",()=>choose(l.id));out.push(b);}
