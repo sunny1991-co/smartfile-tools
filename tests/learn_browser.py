@@ -69,7 +69,7 @@ with sync_playwright() as p:
     expect(page.locator('.ln-q.good')).to_have_count(3);expect(page.locator('.ln-why').nth(3)).to_contain_text('सही जवाब: ₹600')
     # Ask the teacher, then open the chapter it names; every chapter of every course opens.
     page.locator('#ln-question').fill('sandhi kya hai');page.keyboard.press('Enter');expect(page.locator('#ln-answer h4')).to_have_text('संधि यानी मेल')
-    page.locator('#ln-answer .button').click();assert 'विद्या और आलय' in ' '.join(t for t,_,_ in said(page)[-3:])
+    page.locator('#ln-answer .button').click();answer=page.locator('#ln-answer > p').all_inner_texts();assert len(answer)==6 and [t for t,_,_ in said(page)[-6:]]==answer and 'विद्या और आलय' in ' '.join(answer)
     page.locator('.ln-more').first.click();expect(page.locator('#ln-title')).to_contain_text('संधि')
     # A doubt during the lecture: it waits, answers in the same box, and goes on.
     page.locator('#ln-play').click();expect(page.locator('#ln-play')).to_contain_text('रोकें');page.locator('#ln-doubt').click();expect(page.locator('#ln-question')).to_be_focused();expect(page.locator('#ln-play')).to_contain_text('लेक्चर चलाओ')
